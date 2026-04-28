@@ -777,8 +777,16 @@ tbody tr:last-child td{border-bottom:none}
     <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
     <span class="sb-tx">Dashboard</span>
   </div>
+  <div class="sb-row" id="sb-offices" onclick="nav('offices',this)" data-perm="superadmin" style="display:none">
+    <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span class="sb-tx">Offices</span>
+  </div>
 
   <div class="sb-grp" id="sb-grp-crm"><span class="sb-gl">CRM</span></div>
+  <div class="sb-row" id="sb-hr" onclick="nav('hr',this)" data-perm="admin">
+    <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <span class="sb-tx">HR</span>
+  </div>
   <div class="sb-row" id="sb-customers" onclick="nav('customers',this)" data-perm="admin,sales">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
     <span class="sb-tx">Customers</span>
@@ -789,24 +797,20 @@ tbody tr:last-child td{border-bottom:none}
     <span class="sb-tx">Members</span>
     <span class="sb-num ng" id="nav-mem-count">0</span>
   </div>
-  <div class="sb-row" id="sb-hr" onclick="nav('hr',this)" data-perm="admin">
-    <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-    <span class="sb-tx">HR</span>
-  </div>
 
   <div class="sb-grp" id="sb-grp-ops"><span class="sb-gl">Operations</span></div>
-  <div class="sb-row" id="sb-helpline" onclick="nav('helpline',this)" data-perm="admin,helpline">
-    <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.5 19.79 19.79 0 0 1 1.61 .91 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg></div>
-    <span class="sb-tx">Helpline</span>
-    <span class="sb-num nr" id="nav-comp-count">0</span>
+  <div class="sb-row" id="sb-pos" onclick="nav('pos',this)" data-perm="admin,sales">
+    <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+    <span class="sb-tx">POS</span>
   </div>
   <div class="sb-row" id="sb-operations" onclick="nav('operations',this)" data-perm="admin,engineer">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
     <span class="sb-tx">My Tasks</span>
   </div>
-  <div class="sb-row" id="sb-pos" onclick="nav('pos',this)" data-perm="admin,sales">
-    <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-    <span class="sb-tx">POS</span>
+  <div class="sb-row" id="sb-helpline" onclick="nav('helpline',this)" data-perm="admin,helpline">
+    <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.5 19.79 19.79 0 0 1 1.61 .91 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg></div>
+    <span class="sb-tx">Helpline</span>
+    <span class="sb-num nr" id="nav-comp-count">0</span>
   </div>
 
   <div class="sb-grp" id="sb-grp-finance"><span class="sb-gl">Finance</span></div>
@@ -851,20 +855,24 @@ tbody tr:last-child td{border-bottom:none}
       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <div class="top-notif-dot" id="notif-dot"></div>
     </div>
-    <div class="top-icon-btn" title="Calendar">
+    <div class="top-icon-btn" title="Calendar" onclick="toggleCalendarPanel(this)" id="calendar-btn">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
     </div>
     <!-- Role badge -->
     <div class="top-role-badge" id="role-badge" style="display:none">🔒 Restricted</div>
-    <!-- User pill -->
-    <div class="top-user" onclick="doLogout()" title="Click to logout">
+    <!-- User pill with dropdown -->
+    <div class="top-user" id="user-pill" onclick="toggleUserMenu(this)" title="Account menu" style="position:relative">
       <div class="top-user-av" id="top-av" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">A</div>
       <div>
         <div class="top-user-name" id="top-user-name">Admin</div>
         <div class="top-user-role" id="top-user-role">Administrator</div>
       </div>
+      <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
-    <div class="top-logout-btn" onclick="doLogout()">⎋ Logout</div>
+    <!-- Return to super admin global view — only shown when super admin entered an office -->
+    <div id="return-super-btn" onclick="superAdminSwitchOffice(null)" style="display:none;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:12px;font-weight:700;cursor:pointer;border:none;white-space:nowrap;margin-left:4px" title="Return to Super Admin global view">
+      ← All Offices
+    </div>
   </div>
   <div id="cnt">
 
@@ -1444,13 +1452,14 @@ tbody tr:last-child td{border-bottom:none}
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input placeholder="Search employees..." id="emp-srch" oninput="renderEmployees()">
         </div>
-        <select class="fi" style="width:140px" id="emp-dept-filter" onchange="renderEmployees()">
+        <select class="fi" style="width:160px" id="emp-dept-filter" onchange="renderEmployees()">
           <option value="">All Departments</option>
           <option>Engineering</option><option>Sales</option><option>Operations</option><option>HR</option><option>Finance</option>
         </select>
         <select class="fi" style="width:140px" id="emp-role-filter" onchange="renderEmployees()">
-          <option value="">All Roles</option>
-          <option>Engineer</option><option>Salesperson</option><option>Manager</option><option>Helpline</option>
+          <option value="">All Status</option>
+          <option value="Active">🟢 Active</option>
+          <option value="On Leave">🟡 On Leave</option>
         </select>
       </div>
       <div class="tw"><table>
@@ -1513,9 +1522,18 @@ tbody tr:last-child td{border-bottom:none}
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input placeholder="Search employees..." id="access-srch" oninput="renderAccessTab()">
         </div>
-        <select class="fi" style="width:150px" id="access-role-filter" onchange="renderAccessTab()">
-          <option value="">All Roles</option>
-          <option>Engineer</option><option>Salesperson</option><option>Manager</option><option>Helpline</option><option>HR</option><option>Accountant</option>
+        <select class="fi" style="width:160px" id="access-role-filter" onchange="renderAccessTab()">
+          <option value="">All Departments</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Sales">Sales</option>
+          <option value="Operations">Operations</option>
+          <option value="HR">HR</option>
+          <option value="Finance">Finance</option>
+        </select>
+        <select class="fi" style="width:150px" id="access-login-filter" onchange="renderAccessTab()">
+          <option value="">All Login Status</option>
+          <option value="set">🟢 Login Set</option>
+          <option value="notset">🔴 No Login</option>
         </select>
         <button class="btn bg" onclick="exportCredentials()">⬇ Export List</button>
       </div>
@@ -1753,6 +1771,96 @@ tbody tr:last-child td{border-bottom:none}
       </table>
     </div>
   </div><!-- /#pos-installments-view -->
+  <!-- ╔══════════════════════════════════════════════╗ -->
+  <!-- ║  PAGE: OFFICES  (Super Admin only)           ║ -->
+  <!-- ╚══════════════════════════════════════════════╝ -->
+  <div class="page" id="page-offices">
+    <!-- Header -->
+    <div class="ph">
+      <div>
+        <div class="pt">🏢 Office Management</div>
+        <div class="ps">Create offices, manage admins, switch context, view all office data</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn bp" onclick="openModal('m-add-office')">＋ New Office</button>
+      </div>
+    </div>
+
+    <!-- Super Admin KPI strip -->
+    <div class="kg" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px" id="offices-kpi"></div>
+
+    <!-- Currently viewing banner -->
+    <div id="offices-viewing-banner"></div>
+
+    <!-- Office cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px" id="offices-grid"></div>
+  </div>
+
+  <!-- MODAL: Add Office -->
+  <div class="mbg" id="m-add-office">
+    <div class="mc" style="max-width:520px">
+      <div class="mhd">
+        <span class="mtit">🏢 Add New Office</span>
+        <button class="mcl" onclick="closeModal('m-add-office')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="mbd">
+        <div class="fg2">
+          <div class="fg"><label class="fl">Office Name</label><input class="fi" id="off-name" placeholder="e.g. Multan Branch"></div>
+          <div class="fg"><label class="fl">City</label><input class="fi" id="off-city" placeholder="e.g. Multan"></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Office ID <span style="color:var(--muted);font-size:10px">(short, no spaces)</span></label><input class="fi" id="off-id" placeholder="e.g. mtn" maxlength="8" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9]/g,'')"></div>
+          <div class="fg"><label class="fl">Brand Color</label><input class="fi" type="color" id="off-color" value="#7c3aed"></div>
+        </div>
+        <div class="fg"><label class="fl">Address</label><input class="fi" id="off-address" placeholder="Office address"></div>
+        <div class="fg"><label class="fl">Phone</label><input class="fi" id="off-phone" placeholder="Office phone number"></div>
+        <div style="margin:8px 0 14px;font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Admin Login Credentials</div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Admin Username</label><input class="fi" id="off-user" placeholder="e.g. admin_mtn"></div>
+          <div class="fg"><label class="fl">Admin Password</label><input class="fi" id="off-pass" placeholder="Secure password"></div>
+        </div>
+        <div style="background:var(--bluell);border:1px solid var(--blueb);border-radius:var(--r1);padding:10px 14px;font-size:11.5px;color:var(--blue);line-height:1.7">
+          💡 Each office has <b>completely isolated data</b>. The admin you create here will only see their own office. You (super admin) can view and manage all offices from this panel.
+        </div>
+      </div>
+      <div class="mft">
+        <button class="btn bg" onclick="closeModal('m-add-office')">Cancel</button>
+        <button class="btn bp" onclick="saveNewOffice()">🏢 Create Office</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Office -->
+  <div class="mbg" id="m-edit-office">
+    <div class="mc" style="max-width:520px">
+      <div class="mhd">
+        <span class="mtit">✏️ Edit Office</span>
+        <button class="mcl" onclick="closeModal('m-edit-office')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="mbd">
+        <input type="hidden" id="edit-off-id-field">
+        <div class="fg2">
+          <div class="fg"><label class="fl">Office Name</label><input class="fi" id="edit-off-name"></div>
+          <div class="fg"><label class="fl">City</label><input class="fi" id="edit-off-city"></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Address</label><input class="fi" id="edit-off-address"></div>
+          <div class="fg"><label class="fl">Phone</label><input class="fi" id="edit-off-phone"></div>
+        </div>
+        <div class="fg"><label class="fl">Brand Color</label><input class="fi" type="color" id="edit-off-color"></div>
+        <div style="margin:8px 0 14px;font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Admin Credentials</div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Admin Username</label><input class="fi" id="edit-off-user"></div>
+          <div class="fg"><label class="fl">Admin Password</label><input class="fi" id="edit-off-pass"></div>
+        </div>
+      </div>
+      <div class="mft">
+        <button class="btn bg" onclick="closeModal('m-edit-office')">Cancel</button>
+        <button class="btn bp" onclick="saveEditOffice()">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+
   <div class="page" id="page-reports">
     <div class="ph">
       <div><div class="pt">📊 Reports</div><div class="ps">Business analytics, summaries & exportable data</div></div>
@@ -2399,12 +2507,226 @@ var _API_TABLES = ['customers','employees','complaints','tasks','transactions',
   'products','pos_sales','attendance','leaves','salary_records',
   'reimbursements','installment_plans'];
 
-function ls(k,d=[]){try{return JSON.parse(localStorage.getItem('wfp_'+k))||d}catch{return d}}
+// ─── OFFICE / MULTI-TENANT SYSTEM ───────────────────────────────────────────
+let _activeOfficeId = null;
 
-function lsSave(k,v){
-  try{localStorage.setItem('wfp_'+k,JSON.stringify(v));}catch{}
-  if(_API_ON && _API && _API_TABLES.includes(k)) _apiUpsert(k,v);
+function getOffices(){
+  try{ return JSON.parse(localStorage.getItem('wfp_offices'))||[]; }catch{ return []; }
 }
+function saveOffices(arr){ localStorage.setItem('wfp_offices', JSON.stringify(arr)); }
+
+function ls(k, d=[]){
+  const prefix = _activeOfficeId ? 'wfp_'+_activeOfficeId+'_' : 'wfp_';
+  try{ return JSON.parse(localStorage.getItem(prefix+k))||d; }catch{ return d; }
+}
+function lsSave(k, v){
+  const prefix = _activeOfficeId ? 'wfp_'+_activeOfficeId+'_' : 'wfp_';
+  try{ localStorage.setItem(prefix+k, JSON.stringify(v)); }catch{}
+  if(_API_ON && _API && _API_TABLES.includes(k)) _apiUpsert(k, v);
+}
+function lsOffice(officeId, k, d=[]){
+  try{ return JSON.parse(localStorage.getItem('wfp_'+officeId+'_'+k))||d; }catch{ return d; }
+}
+function lsSaveOffice(officeId, k, v){
+  try{ localStorage.setItem('wfp_'+officeId+'_'+k, JSON.stringify(v)); }catch{}
+}
+
+// ─── VERSION GUARD — runs FIRST before anything else ─────────────────────────
+(function(){
+  const APP_VERSION = 'wfp_v17_pos_superadmin';
+  const storedVer   = localStorage.getItem('wfp_app_version');
+  if(storedVer !== APP_VERSION){
+    // Nuclear clear — wipe ALL wfp_ keys, no exceptions
+    Object.keys(localStorage)
+      .filter(k => k.startsWith('wfp_'))
+      .forEach(k => localStorage.removeItem(k));
+    localStorage.setItem('wfp_app_version', APP_VERSION);
+  }
+})();
+
+// ── Seed demo offices on very first load ─────────────────────────────────────
+(function seedOffices(){
+  if(localStorage.getItem('wfp_offices_seeded')) return;
+  const offices = [
+    {id:'fsd', name:'Faisalabad HQ',   city:'Faisalabad', color:'#4f46e5', adminUser:'admin_fsd', adminPass:'fsd123', phone:'041-1234567', address:'Susan Road, Faisalabad'},
+    {id:'lhr', name:'Lahore Branch',   city:'Lahore',      color:'#0891b2', adminUser:'admin_lhr', adminPass:'lhr123', phone:'042-1234567', address:'Gulberg III, Lahore'},
+    {id:'khi', name:'Karachi Branch',  city:'Karachi',     color:'#059669', adminUser:'admin_khi', adminPass:'khi123', phone:'021-1234567', address:'Clifton Block 5, Karachi'},
+    {id:'isl', name:'Islamabad Branch',city:'Islamabad',   color:'#d97706', adminUser:'admin_isl', adminPass:'isl123', phone:'051-1234567', address:'Blue Area, Islamabad'},
+    {id:'psh', name:'Peshawar Branch', city:'Peshawar',    color:'#dc2626', adminUser:'admin_psh', adminPass:'psh123', phone:'091-1234567', address:'Saddar Road, Peshawar'},
+  ];
+  saveOffices(offices);
+
+  // Seed realistic demo data per office
+  const demoData = {
+    fsd:{ employees:[
+        {id:'fe1',name:'Ahmed Raza',role:'Engineer',department:'Engineering',phone:'0300-1111001',email:'ahmed@atexco.pk',salary:65000,joinDate:'2024-01-10',expertise:'CNC Machines',username:'eng_fsd1',password:'fsd123',status:'Active'},
+        {id:'fe2',name:'Bilal Hassan',role:'Salesperson',department:'Sales',phone:'0300-1111002',email:'bilal@atexco.pk',salary:55000,joinDate:'2024-02-01',expertise:'B2B Sales',username:'sales_fsd1',password:'fsd123',status:'Active'},
+        {id:'fe3',name:'Sana Khan',role:'Helpline',department:'Operations',phone:'0300-1111003',email:'sana@atexco.pk',salary:38000,joinDate:'2024-03-15',expertise:'Customer Support',username:'help_fsd1',password:'fsd123',status:'Active'},
+      ], customers:[
+        {id:'fc1',name:'Sitara Textiles',phone:'041-9001001',city:'Faisalabad',machine:'CNC Plasma Cutter',price:850000,advance:250000,status:'Active',date:'2026-03-01',isMember:true,email:'info@sitara.pk',cnic:'33100-1234567-1',salesperson:'Bilal Hassan'},
+        {id:'fc2',name:'Al-Karam Mills',phone:'041-9001002',city:'Faisalabad',machine:'CNC Router',price:650000,advance:200000,status:'Active',date:'2026-03-15',isMember:false,email:'orders@alkaram.pk',cnic:'33100-2345678-2',salesperson:'Bilal Hassan'},
+        {id:'fc3',name:'Sapphire Group',phone:'041-9001003',city:'Faisalabad',machine:'CNC Laser Machine',price:1200000,advance:400000,status:'Prospect',date:'2026-04-01',isMember:true,email:'buy@sapphire.pk',cnic:'33100-3456789-3',salesperson:'Bilal Hassan'},
+      ], transactions:[
+        {id:'ftr1',date:'2026-03-01',description:'Advance — Sitara Textiles (CNC Plasma Cutter)',category:'Advance Payment',type:'Income',amount:250000,method:'Bank Transfer',ref:'TRF-FSD-001',notes:''},
+        {id:'ftr2',date:'2026-03-15',description:'Advance — Al-Karam Mills (CNC Router)',category:'Advance Payment',type:'Income',amount:200000,method:'Cheque',ref:'CHQ-FSD-001',notes:''},
+        {id:'ftr3',date:'2026-04-01',description:'Advance — Sapphire Group (CNC Laser)',category:'Advance Payment',type:'Income',amount:400000,method:'Bank Transfer',ref:'TRF-FSD-002',notes:''},
+        {id:'ftr4',date:'2026-04-01',description:'POS Sale — Sitara Textiles',category:'Parts Sale',type:'Income',amount:75000,method:'Cash',ref:'POS-0001',notes:''},
+        {id:'ftr5',date:'2026-04-10',description:'POS Sale — Al-Karam Mills',category:'Service Revenue',type:'Income',amount:45000,method:'Bank Transfer',ref:'POS-0002',notes:''},
+        {id:'ftr6',date:'2026-04-01',description:'April Salaries — FSD Office',category:'Salary',type:'Expense',amount:158000,method:'Bank Transfer',ref:'PAY-FSD-APR',notes:''},
+        {id:'ftr7',date:'2026-04-05',description:'Office Rent — April',category:'Rent',type:'Expense',amount:45000,method:'Bank Transfer',ref:'RENT-FSD-APR',notes:''},
+        {id:'ftr8',date:'2026-03-20',description:'Parts Purchase — Nozzles & Heads',category:'Parts Purchase',type:'Expense',amount:62000,method:'Cash',ref:'',notes:'Bulk purchase from supplier'},
+      ], complaints:[
+        {id:'fcp1',ticket:'TKT-FSD-001',customer:'Sitara Textiles',phone:'041-9001001',issue:'Plasma nozzle overheating after 2 hours of use',machine:'CNC Plasma Cutter',category:'Technical Issue',priority:'Urgent',assignedTo:'Ahmed Raza',assignedId:'fe1',status:'Open',date:'2026-04-22',dueDate:'2026-04-28',notes:''},
+        {id:'fcp2',ticket:'TKT-FSD-002',customer:'Al-Karam Mills',phone:'041-9001002',issue:'Router software needs recalibration',machine:'CNC Router',category:'Software',priority:'Medium',assignedTo:'Ahmed Raza',assignedId:'fe1',status:'In Progress',date:'2026-04-18',dueDate:'2026-04-30',notes:''},
+      ], tasks:[
+        {id:'ft1',title:'Monthly maintenance — Sitara Textiles',assignedTo:'Ahmed Raza',assignedId:'fe1',priority:'Medium',dueDate:'2026-04-30',status:'Pending',notes:'Regular check-up'},
+        {id:'ft2',title:'New installation — Sapphire Group',assignedTo:'Ahmed Raza',assignedId:'fe1',priority:'High',dueDate:'2026-04-28',status:'In Progress',notes:'CNC Laser setup'},
+      ], leaves:[
+        {id:'fl1',empId:'fe3',empName:'Sana Khan',type:'Casual',from:'2026-04-25',to:'2026-04-26',days:2,reason:'Family event',status:'Pending',date:'2026-04-20'},
+      ], reimbursements:[
+        {id:'frb1',refNo:'RB-FSD-001',clientName:'Sitara Textiles',amount:15000,paymentType:'Parts Refund',status:'Pending',date:'2026-04-18',receivedBy:'fe2',receivedByName:'Bilal Hassan',method:'Cash',notes:'Defective nozzle return'},
+      ], attendance:[
+        {id:'fat1',empId:'fe1',empName:'Ahmed Raza',date:'2026-04-28',status:'Present',checkIn:'08:55',checkOut:'17:05'},
+        {id:'fat2',empId:'fe2',empName:'Bilal Hassan',date:'2026-04-28',status:'Present',checkIn:'09:10',checkOut:'17:30'},
+        {id:'fat3',empId:'fe3',empName:'Sana Khan',date:'2026-04-28',status:'On Leave',checkIn:'',checkOut:''},
+      ], pos_sales:[
+        {id:'POS-0001',saleId:'POS-0001',date:'2026-04-01',customer:'Sitara Textiles',customerId:'fc1',items:'Plasma Nozzle(5)',subtotal:75000,discount:0,total:75000,paid:75000,payment:'Cash',status:'Paid',cartSnapshot:[{name:'Plasma Nozzle',qty:5,price:15000,icon:'🔩',category:'Parts'}]},
+        {id:'POS-0002',saleId:'POS-0002',date:'2026-04-10',customer:'Al-Karam Mills',customerId:'fc2',items:'Annual Maintenance Service(1)',subtotal:50000,discount:5000,total:45000,paid:45000,payment:'Bank Transfer',status:'Paid',cartSnapshot:[{name:'Annual Maintenance Service',qty:1,price:50000,icon:'🛠️',category:'Service'}]},
+      ]},
+    lhr:{ employees:[
+        {id:'le1',name:'Kamran Ali',role:'Engineer',department:'Engineering',phone:'0300-2221001',email:'kamran@atexco.pk',salary:62000,joinDate:'2024-01-20',expertise:'Laser Systems',username:'eng_lhr1',password:'lhr123',status:'Active'},
+        {id:'le2',name:'Nadia Malik',role:'Salesperson',department:'Sales',phone:'0300-2221002',email:'nadia@atexco.pk',salary:52000,joinDate:'2024-04-01',expertise:'Key Accounts',username:'sales_lhr1',password:'lhr123',status:'Active'},
+      ], customers:[
+        {id:'lc1',name:'Nishat Linen',phone:'042-3611001',city:'Lahore',machine:'CNC Laser Machine',price:1200000,advance:500000,status:'Active',date:'2026-02-15',isMember:true,email:'info@nishat.pk',salesperson:'Nadia Malik'},
+        {id:'lc2',name:'Gul Ahmed Group',phone:'042-3611002',city:'Lahore',machine:'Welding Machine',price:320000,advance:100000,status:'Active',date:'2026-03-20',isMember:false,salesperson:'Nadia Malik'},
+      ], transactions:[
+        {id:'ltr1',date:'2026-02-15',description:'Advance — Nishat Linen (CNC Laser)',category:'Advance Payment',type:'Income',amount:500000,method:'Bank Transfer',ref:'TRF-LHR-001',notes:''},
+        {id:'ltr2',date:'2026-03-20',description:'Advance — Gul Ahmed Group (Welding)',category:'Advance Payment',type:'Income',amount:100000,method:'Cash',ref:'',notes:''},
+        {id:'ltr3',date:'2026-04-05',description:'POS Sale — Nishat Linen Laser Head',category:'Parts Sale',type:'Income',amount:85000,method:'Cheque',ref:'CHQ-LHR-001',notes:''},
+        {id:'ltr4',date:'2026-04-01',description:'April Salaries — LHR Office',category:'Salary',type:'Expense',amount:114000,method:'Bank Transfer',ref:'PAY-LHR-APR',notes:''},
+        {id:'ltr5',date:'2026-04-03',description:'Office Rent — April',category:'Rent',type:'Expense',amount:55000,method:'Bank Transfer',ref:'RENT-LHR-APR',notes:''},
+      ], complaints:[
+        {id:'lcp1',ticket:'TKT-LHR-001',customer:'Nishat Linen',phone:'042-3611001',issue:'Laser alignment needs adjustment after relocation',machine:'CNC Laser Machine',category:'Maintenance',priority:'Medium',assignedTo:'Kamran Ali',assignedId:'le1',status:'Open',date:'2026-04-20',dueDate:'2026-04-29',notes:''},
+      ], tasks:[
+        {id:'lt1',title:'Quarterly service — Nishat Linen',assignedTo:'Kamran Ali',assignedId:'le1',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
+      ], leaves:[], reimbursements:[], attendance:[
+        {id:'lat1',empId:'le1',empName:'Kamran Ali',date:'2026-04-28',status:'Present',checkIn:'09:00',checkOut:'17:15'},
+        {id:'lat2',empId:'le2',empName:'Nadia Malik',date:'2026-04-28',status:'Present',checkIn:'09:20',checkOut:'17:00'},
+      ], pos_sales:[
+        {id:'POS-LHR-001',saleId:'POS-LHR-001',date:'2026-04-05',customer:'Nishat Linen',customerId:'lc1',items:'Laser Head(1)',subtotal:85000,discount:0,total:85000,paid:85000,payment:'Cheque',status:'Paid',cartSnapshot:[{name:'Laser Head',qty:1,price:85000,icon:'🎯',category:'Parts'}]},
+      ]},
+    khi:{ employees:[
+        {id:'ke1',name:'Zubair Ahmed',role:'Engineer',department:'Engineering',phone:'0300-3331001',email:'zubair@atexco.pk',salary:63000,joinDate:'2024-02-10',expertise:'CNC Routing',username:'eng_khi1',password:'khi123',status:'Active'},
+        {id:'ke2',name:'Rabia Noor',role:'Salesperson',department:'Sales',phone:'0300-3331002',email:'rabia@atexco.pk',salary:53000,joinDate:'2024-03-01',expertise:'Corporate Sales',username:'sales_khi1',password:'khi123',status:'Active'},
+      ], customers:[
+        {id:'kc1',name:'Interloop Ltd',phone:'021-3501001',city:'Karachi',machine:'CNC Plasma Cutter',price:850000,advance:300000,status:'Active',date:'2026-01-20',isMember:true,salesperson:'Rabia Noor'},
+        {id:'kc2',name:'Artistic Milliners',phone:'021-3501002',city:'Karachi',machine:'CNC Router',price:650000,advance:0,status:'Prospect',date:'2026-04-10',isMember:false,salesperson:'Rabia Noor'},
+      ], transactions:[
+        {id:'ktr1',date:'2026-01-20',description:'Advance — Interloop Ltd (CNC Plasma)',category:'Advance Payment',type:'Income',amount:300000,method:'Bank Transfer',ref:'TRF-KHI-001',notes:''},
+        {id:'ktr2',date:'2026-04-08',description:'POS Sale — Interloop Ltd parts + install',category:'Parts Sale',type:'Income',amount:70000,method:'Cash',ref:'POS-KHI-001',notes:''},
+        {id:'ktr3',date:'2026-04-01',description:'April Salaries — KHI Office',category:'Salary',type:'Expense',amount:116000,method:'Bank Transfer',ref:'PAY-KHI-APR',notes:''},
+        {id:'ktr4',date:'2026-04-02',description:'Office Utilities — March',category:'Utilities',type:'Expense',amount:18000,method:'Bank Transfer',ref:'UTIL-KHI-MAR',notes:''},
+      ], complaints:[
+        {id:'kcp1',ticket:'TKT-KHI-001',customer:'Interloop Ltd',phone:'021-3501001',issue:'Software configuration issue on CNC unit',machine:'CNC Plasma Cutter',category:'Software',priority:'Medium',assignedTo:'Zubair Ahmed',assignedId:'ke1',status:'Open',date:'2026-04-20',dueDate:'',notes:''},
+      ], tasks:[
+        {id:'kt1',title:'Installation demo — Artistic Milliners',assignedTo:'Zubair Ahmed',assignedId:'ke1',priority:'High',dueDate:'2026-04-28',status:'Pending',notes:'Demo setup for prospect'},
+      ], leaves:[], reimbursements:[], attendance:[
+        {id:'kat1',empId:'ke1',empName:'Zubair Ahmed',date:'2026-04-28',status:'Present',checkIn:'09:05',checkOut:'17:20'},
+        {id:'kat2',empId:'ke2',empName:'Rabia Noor',date:'2026-04-28',status:'Present',checkIn:'09:15',checkOut:'17:10'},
+      ], pos_sales:[
+        {id:'POS-KHI-001',saleId:'POS-KHI-001',date:'2026-04-08',customer:'Interloop Ltd',customerId:'kc1',items:'Installation Service(1), Plasma Nozzle(3)',subtotal:70000,discount:0,total:70000,paid:70000,payment:'Cash',status:'Paid',cartSnapshot:[{name:'Installation Service',qty:1,price:25000,icon:'🔧',category:'Service'},{name:'Plasma Nozzle',qty:3,price:15000,icon:'🔩',category:'Parts'}]},
+      ]},
+    isl:{ employees:[
+        {id:'ie1',name:'Asad Iqbal',role:'Engineer',department:'Engineering',phone:'0300-4441001',email:'asad@atexco.pk',salary:67000,joinDate:'2024-01-05',expertise:'CNC & Automation',username:'eng_isl1',password:'isl123',status:'Active'},
+        {id:'ie2',name:'Hira Baig',role:'Salesperson',department:'Sales',phone:'0300-4441002',email:'hira@atexco.pk',salary:51000,joinDate:'2024-05-01',expertise:'Government Sector',username:'sales_isl1',password:'isl123',status:'Active'},
+      ], customers:[
+        {id:'ic1',name:'Kohinoor Textile',phone:'051-2801001',city:'Islamabad',machine:'CNC Laser Machine',price:1200000,advance:600000,status:'Active',date:'2026-03-05',isMember:true,salesperson:'Hira Baig'},
+      ], transactions:[
+        {id:'itr1',date:'2026-03-05',description:'Advance — Kohinoor Textile (CNC Laser)',category:'Advance Payment',type:'Income',amount:600000,method:'Bank Transfer',ref:'TRF-ISL-001',notes:''},
+        {id:'itr2',date:'2026-04-15',description:'POS Sale — Kohinoor Textile service',category:'Service Revenue',type:'Income',amount:50000,method:'Bank Transfer',ref:'POS-ISL-001',notes:''},
+        {id:'itr3',date:'2026-04-01',description:'April Salaries — ISL Office',category:'Salary',type:'Expense',amount:118000,method:'Bank Transfer',ref:'PAY-ISL-APR',notes:''},
+        {id:'itr4',date:'2026-04-05',description:'Office Rent — April',category:'Rent',type:'Expense',amount:65000,method:'Bank Transfer',ref:'RENT-ISL-APR',notes:''},
+      ], complaints:[], tasks:[
+        {id:'it1',title:'Site Visit — Kohinoor Textile maintenance',assignedTo:'Asad Iqbal',assignedId:'ie1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Monthly maintenance'},
+      ], leaves:[
+        {id:'il1',empId:'ie2',empName:'Hira Baig',type:'Sick',from:'2026-04-27',to:'2026-04-27',days:1,reason:'Medical appointment',status:'Approved',date:'2026-04-25'},
+      ], reimbursements:[], attendance:[
+        {id:'iat1',empId:'ie1',empName:'Asad Iqbal',date:'2026-04-28',status:'Present',checkIn:'08:50',checkOut:'17:00'},
+        {id:'iat2',empId:'ie2',empName:'Hira Baig',date:'2026-04-28',status:'On Leave',checkIn:'',checkOut:''},
+      ], pos_sales:[
+        {id:'POS-ISL-001',saleId:'POS-ISL-001',date:'2026-04-15',customer:'Kohinoor Textile',customerId:'ic1',items:'Annual Maintenance Service(1)',subtotal:50000,discount:0,total:50000,paid:50000,payment:'Bank Transfer',status:'Paid',cartSnapshot:[{name:'Annual Maintenance Service',qty:1,price:50000,icon:'🛠️',category:'Service'}]},
+      ]},
+    psh:{ employees:[
+        {id:'pe1',name:'Waheed Khan',role:'Engineer',department:'Engineering',phone:'0300-5551001',email:'waheed@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'Welding Systems',username:'eng_psh1',password:'psh123',status:'Active'},
+      ], customers:[
+        {id:'pc1',name:'Gadoon Textile',phone:'091-2201001',city:'Peshawar',machine:'Welding Machine',price:320000,advance:80000,status:'Active',date:'2026-04-01',isMember:false,salesperson:''},
+      ], transactions:[
+        {id:'ptr1',date:'2026-04-01',description:'Advance — Gadoon Textile (Welding Machine)',category:'Advance Payment',type:'Income',amount:80000,method:'Cheque',ref:'CHQ-PSH-001',notes:''},
+        {id:'ptr2',date:'2026-04-10',description:'POS Sale — Installation Service',category:'Service Revenue',type:'Income',amount:25000,method:'Cash',ref:'POS-PSH-001',notes:''},
+        {id:'ptr3',date:'2026-04-01',description:'April Salary — PSH Office',category:'Salary',type:'Expense',amount:58000,method:'Bank Transfer',ref:'PAY-PSH-APR',notes:''},
+      ], complaints:[], tasks:[
+        {id:'pt1',title:'Welding Machine Service — Gadoon Textile',assignedTo:'Waheed Khan',assignedId:'pe1',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
+      ], leaves:[], reimbursements:[], attendance:[
+        {id:'pat1',empId:'pe1',empName:'Waheed Khan',date:'2026-04-28',status:'Present',checkIn:'09:00',checkOut:'17:00'},
+      ], pos_sales:[
+        {id:'POS-PSH-001',saleId:'POS-PSH-001',date:'2026-04-10',customer:'Gadoon Textile',customerId:'pc1',items:'Installation Service(1)',subtotal:25000,discount:0,total:25000,paid:25000,payment:'Cash',status:'Paid',cartSnapshot:[{name:'Installation Service',qty:1,price:25000,icon:'🔧',category:'Service'}]},
+      ]},
+  };
+
+  Object.keys(demoData).forEach(oid=>{
+    const d = demoData[oid];
+    const p = 'wfp_'+oid+'_';
+    if(!localStorage.getItem(p+'employees'))     localStorage.setItem(p+'employees',     JSON.stringify(d.employees||[]));
+    if(!localStorage.getItem(p+'customers'))     localStorage.setItem(p+'customers',     JSON.stringify(d.customers||[]));
+    if(!localStorage.getItem(p+'pos_sales'))     localStorage.setItem(p+'pos_sales',     JSON.stringify(d.pos_sales||[]));
+    if(!localStorage.getItem(p+'transactions'))  localStorage.setItem(p+'transactions',  JSON.stringify(d.transactions||[]));
+    if(!localStorage.getItem(p+'complaints'))    localStorage.setItem(p+'complaints',    JSON.stringify(d.complaints||[]));
+    if(!localStorage.getItem(p+'tasks'))         localStorage.setItem(p+'tasks',         JSON.stringify(d.tasks||[]));
+    if(!localStorage.getItem(p+'leaves'))        localStorage.setItem(p+'leaves',        JSON.stringify(d.leaves||[]));
+    if(!localStorage.getItem(p+'reimbursements'))localStorage.setItem(p+'reimbursements', JSON.stringify(d.reimbursements||[]));
+    if(!localStorage.getItem(p+'attendance'))    localStorage.setItem(p+'attendance',    JSON.stringify(d.attendance||[]));
+    if(!localStorage.getItem(p+'products'))    localStorage.setItem(p+'products',    JSON.stringify([
+      {id:'p1',name:'CNC Plasma Cutter',category:'Machines',price:850000,stock:3,icon:'🔥'},
+      {id:'p2',name:'CNC Laser Machine',category:'Machines',price:1200000,stock:2,icon:'🔴'},
+      {id:'p3',name:'CNC Router',category:'Machines',price:650000,stock:4,icon:'🏭'},
+      {id:'p4',name:'Welding Machine',category:'Machines',price:320000,stock:5,icon:'⚡'},
+      {id:'p30',name:'Flatbed Digital Printer',category:'Machines',price:2400000,stock:1,icon:'🖨️'},
+      {id:'p31',name:'Auto Fabric Spreader',category:'Machines',price:480000,stock:2,icon:'📏'},
+      {id:'p32',name:'Heat Press 60×80 cm',category:'Machines',price:175000,stock:6,icon:'🔥'},
+      {id:'p33',name:'Sublimation Printer A3+',category:'Machines',price:285000,stock:3,icon:'🎨'},
+      {id:'p5',name:'Plasma Nozzle',category:'Parts',price:15000,stock:20,icon:'🔩'},
+      {id:'p6',name:'Laser Head',category:'Parts',price:85000,stock:8,icon:'🎯'},
+      {id:'p34',name:'Stepper Motor NEMA 23',category:'Parts',price:8500,stock:30,icon:'⚙️'},
+      {id:'p35',name:'Laser Tube 80W CO2',category:'Parts',price:42000,stock:5,icon:'💡'},
+      {id:'p36',name:'Spindle Motor 2.2kW',category:'Parts',price:38000,stock:7,icon:'🔄'},
+      {id:'p37',name:'Ball Screw SFU1605',category:'Parts',price:12500,stock:15,icon:'🔗'},
+      {id:'p38',name:'Control Board GRBL',category:'Parts',price:9800,stock:22,icon:'🖥️'},
+      {id:'p39',name:'Timing Belt GT2 10m',category:'Parts',price:3200,stock:50,icon:'🪢'},
+      {id:'p40',name:'Linear Guide Rail HGR20',category:'Parts',price:18500,stock:12,icon:'📐'},
+      {id:'p41',name:'Power Supply 48V 20A',category:'Parts',price:7600,stock:18,icon:'🔌'},
+      {id:'p7',name:'Annual Maintenance Service',category:'Service',price:50000,stock:99,icon:'🛠️'},
+      {id:'p8',name:'Installation Service',category:'Service',price:25000,stock:99,icon:'🔧'},
+      {id:'p42',name:'Machine Calibration',category:'Service',price:18000,stock:99,icon:'📐'},
+      {id:'p43',name:'On-Site Repair (per visit)',category:'Service',price:15000,stock:99,icon:'🏠'},
+      {id:'p44',name:'Software Setup & Training',category:'Service',price:35000,stock:99,icon:'💻'},
+      {id:'p45',name:'Emergency Breakdown Service',category:'Service',price:30000,stock:99,icon:'🚨'},
+      {id:'p46',name:'Warranty Extension — 1 Year',category:'Service',price:65000,stock:99,icon:'🛡️'},
+      {id:'p47',name:'Safety Goggles (Laser)',category:'Accessories',price:4500,stock:40,icon:'🥽'},
+      {id:'p48',name:'Exhaust Fan System',category:'Accessories',price:28000,stock:10,icon:'🌀'},
+      {id:'p49',name:'Water Chiller CW-5000',category:'Accessories',price:55000,stock:6,icon:'❄️'},
+      {id:'p50',name:'Air Compressor 50L',category:'Accessories',price:32000,stock:8,icon:'💨'},
+      {id:'p51',name:'Machine Tool Kit (Pro)',category:'Accessories',price:12000,stock:25,icon:'🧰'},
+      {id:'p52',name:'Dust Collector System',category:'Accessories',price:45000,stock:4,icon:'🫧'},
+      {id:'p53',name:'Rotary Attachment',category:'Accessories',price:38000,stock:5,icon:'🔃'},
+      {id:'p54',name:'Honeycomb Work Table',category:'Accessories',price:15000,stock:14,icon:'🍯'},
+      {id:'p55',name:'USB Pendant Controller',category:'Accessories',price:8500,stock:20,icon:'🕹️'},
+      {id:'p56',name:'Clamp Set T-Slot (12pcs)',category:'Accessories',price:6500,stock:18,icon:'🗜️'},
+    ]));
+  });
+
+  localStorage.setItem('wfp_offices_seeded','1');
+})();
+
 
 async function _apiFetch(path, body){
   var url = _API.replace(/\/$/,'') + '/' + path;
@@ -2553,25 +2875,9 @@ function fmtDate(d){if(!d)return'—';const dt=new Date(d);return isNaN(dt)?d:dt
 function initials(n){return (n||'?').split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2)}
 function avatarColor(n){const colors=['#1d6fe8','#0a8a5c','#d42b2b','#6d28d9','#c97d10','#0e7fa8'];return colors[(n||'').charCodeAt(0)%colors.length]}
 
-// ─── VERSION GUARD — auto-clear stale localStorage ───────────────────────────
-(function(){
-  const APP_VERSION = 'wfp_v9';
-  const storedVer = localStorage.getItem('wfp_app_version');
-  if(storedVer !== APP_VERSION){
-    // Clear all wfp_ keys
-    Object.keys(localStorage).filter(k=>k.startsWith('wfp_')).forEach(k=>localStorage.removeItem(k));
-    localStorage.setItem('wfp_app_version', APP_VERSION);
-  }
-})();
-
-// ─── USERS ──────────────────────────────────────────────────────────────────
-const BUILTIN_USERS = [
-  {username:'admin',password:'admin123',role:'admin',name:'Admin User'},
-  {username:'eng1',password:'eng123',role:'engineer',name:'Bilal Ahmed',engineerId:'ENG001'},
-  {username:'eng2',password:'eng123',role:'engineer',name:'Hassan Raza',engineerId:'ENG002'},
-  {username:'sales1',password:'sales123',role:'sales',name:'Usman Malik'},
-  {username:'help1',password:'help123',role:'helpline',name:'Helpline Staff'},
-];
+// ─── USERS & AUTH ───────────────────────────────────────────────────────────
+// Super-admin: single master account, sees everything, can switch offices
+const SUPER_ADMIN = {username:'superadmin', password:'Atexco@2024', role:'superadmin', name:'Super Admin'};
 
 let currentUser = null;
 
@@ -2581,104 +2887,182 @@ function atxTogglePwd(){
 }
 
 function doLogin(){
-  const u = document.getElementById('l-user').value.trim();
-  const p = document.getElementById('l-pass').value.trim();
+  const u   = document.getElementById('l-user').value.trim();
+  const p   = document.getElementById('l-pass').value.trim();
   const err = document.getElementById('lc-err');
+  err.style.display='none';
 
-  // Check built-in + dynamic employees
-  let user = BUILTIN_USERS.find(x=>x.username===u&&x.password===p);
-  if(!user){
-    const emps = ls('employees');
-    const emp = emps.find(e=>e.username===u&&e.password===p);
-    if(emp) user = {username:u,password:p,role:emp.role==='Engineer'?'engineer':emp.role==='Salesperson'?'sales':'helpline',name:emp.name,engineerId:emp.id};
+  // 1️⃣ Super Admin
+  if(u===SUPER_ADMIN.username && p===SUPER_ADMIN.password){
+    _activeOfficeId = null;
+    currentUser = {...SUPER_ADMIN, isSuperAdmin:true};
+    _launchApp(); return;
   }
 
-  if(!user){err.style.display='block';return}
-  err.style.display='none';
-  currentUser = user;
+  // 2️⃣ Office Admin — check all offices
+  const offices = getOffices();
+  const matchOffice = offices.find(o=>o.adminUser===u && o.adminPass===p);
+  if(matchOffice){
+    _activeOfficeId = matchOffice.id;
+    currentUser = {username:u, password:p, role:'admin', name:'Admin — '+matchOffice.name,
+                   officeId:matchOffice.id, officeName:matchOffice.name};
+    _launchApp(); return;
+  }
+
+  // 3️⃣ Employee — search across all offices for matching credentials
+  let found = null, foundOffice = null;
+  for(const o of offices){
+    const emps = lsOffice(o.id, 'employees');
+    const emp  = emps.find(e=>e.username===u && e.password===p);
+    if(emp){ found=emp; foundOffice=o; break; }
+  }
+  if(found && foundOffice){
+    _activeOfficeId = foundOffice.id;
+    const roleMap = {Engineer:'engineer', Salesperson:'sales', Helpline:'helpline', Manager:'admin'};
+    currentUser = {username:u, password:p, role:roleMap[found.role]||'helpline',
+                   name:found.name, employeeId:found.id,
+                   officeId:foundOffice.id, officeName:foundOffice.name};
+    _launchApp(); return;
+  }
+
+  err.textContent='❌ Invalid username or password.';
+  err.style.display='block';
+}
+
+function _launchApp(){
   document.getElementById('login-screen').style.display='none';
   document.getElementById('app').style.display='flex';
   initApp();
 }
 
 function doLogout(){
-  currentUser=null;
+  currentUser=null; _activeOfficeId=null; _readNotifs.clear();
+  // Clean up any open panels
+  ['notif-panel','calendar-panel','user-menu-drop','search-results-drop','office-chip','office-banner'].forEach(id=>{
+    document.getElementById(id)?.remove();
+  });
+  document.getElementById('l-user').value='';
+  document.getElementById('l-pass').value='';
   document.getElementById('login-screen').style.display='flex';
   document.getElementById('app').style.display='none';
 }
 
 // ─── ROLE PERMISSIONS ───────────────────────────────────────────────────────
 const ROLE_PAGES = {
-  admin:    ['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports'],
-  engineer: ['dashboard','operations'],
-  sales:    ['dashboard','customers','members','pos'],
-  helpline: ['dashboard','helpline']
+  superadmin:['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports','offices'],
+  admin:     ['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports'],
+  engineer:  ['dashboard','operations'],
+  sales:     ['dashboard','customers','members','pos'],
+  helpline:  ['dashboard','helpline']
 };
-function canAccess(page){ return (ROLE_PAGES[currentUser.role]||[]).includes(page); }
+function canAccess(page){
+  return (ROLE_PAGES[currentUser?.role]||[]).includes(page);
+}
+
 
 // ─── APP INIT ────────────────────────────────────────────────────────────────
 function initApp(){
   const role = currentUser.role;
+  const isSuper = role==='superadmin';
 
-  // Update sidebar user info
+  // Sidebar user info
   document.getElementById('sb-av-txt').textContent = initials(currentUser.name);
-  document.getElementById('sb-name').textContent = currentUser.name;
+  document.getElementById('sb-name').textContent   = currentUser.name;
   document.getElementById('sb-role-lbl').textContent = {
-    admin:'Administrator', engineer:'Field Engineer',
-    sales:'Salesperson', helpline:'Helpline Staff'
+    superadmin:'Super Admin', admin:'Administrator',
+    engineer:'Field Engineer', sales:'Salesperson', helpline:'Helpline Staff'
   }[role]||role;
 
-  // Update topbar user info
+  // Topbar user info
   const topAv=document.getElementById('top-av');
   const topName=document.getElementById('top-user-name');
   const topRole=document.getElementById('top-user-role');
-  if(topAv) topAv.textContent=initials(currentUser.name);
-  if(topName) topName.textContent=currentUser.name;
-  if(topRole) topRole.textContent={admin:'Administrator',engineer:'Field Engineer',sales:'Salesperson',helpline:'Helpline Staff'}[role]||role;
+  if(topAv)   topAv.textContent   = initials(currentUser.name);
+  if(topName) topName.textContent = currentUser.name;
+  if(topRole) topRole.textContent = isSuper ? '🌐 All Offices' :
+    (currentUser.officeName||({admin:'Administrator',engineer:'Field Engineer',sales:'Salesperson',helpline:'Helpline Staff'}[role]||role));
 
-  // Show role badge for non-admin
+  // Role badge
   const badge=document.getElementById('role-badge');
   if(badge){
-    badge.style.display = role!=='admin' ? 'inline-flex' : 'none';
-    badge.textContent = role==='engineer'?'🔧 Engineer':role==='sales'?'💼 Sales':role==='helpline'?'📞 Helpline':'';
+    badge.style.display=(role!=='admin'&&!isSuper)?'inline-flex':'none';
+    badge.textContent=role==='engineer'?'🔧 Engineer':role==='sales'?'💼 Sales':role==='helpline'?'📞 Helpline':'';
   }
 
-  // Hide/show sidebar rows based on role
-  document.querySelectorAll('#sb .sb-row[data-perm]').forEach(row=>{
-    const perms = row.getAttribute('data-perm').split(',');
-    row.style.display = (perms.includes('all') || perms.includes(role)) ? 'flex' : 'none';
-  });
+  // Show/hide "← All Offices" return button — only when super admin is inside a specific office
+  const retBtn = document.getElementById('return-super-btn');
+  if(retBtn) retBtn.style.display = (isSuper && _activeOfficeId) ? 'inline-flex' : 'none';
+  document.getElementById('office-banner')?.remove();
+  if(currentUser.officeName || isSuper){
+    const banner = document.createElement('div');
+    banner.id = 'office-banner';
+    const offices = getOffices();
+    const off = offices.find(o=>o.id===_activeOfficeId);
+    banner.style.cssText=`position:fixed;top:0;left:0;right:0;z-index:9999;height:3px;background:${off?off.color:'linear-gradient(90deg,#4f46e5,#0891b2,#059669,#d97706,#dc2626)'}`;
+    document.body.appendChild(banner);
+  }
 
-  // Hide empty sidebar groups
+  // Office chip in topbar
+  document.getElementById('office-chip')?.remove();
+  const offices = getOffices();
+  const activeOff = offices.find(o=>o.id===_activeOfficeId);
+  const chip = document.createElement('div');
+  chip.id='office-chip';
+  chip.style.cssText=`display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid;transition:all .2s`;
+  if(activeOff){
+    chip.style.background=activeOff.color+'18';
+    chip.style.color=activeOff.color;
+    chip.style.borderColor=activeOff.color+'40';
+    chip.innerHTML=`🏢 ${activeOff.name}`;
+    chip.title='Click to switch office';
+    if(isSuper) chip.onclick=()=>nav('offices',document.getElementById('sb-offices'));
+  } else {
+    chip.style.background='linear-gradient(135deg,#dcfce7,#d1fae5)';
+    chip.style.color='#059669';
+    chip.style.borderColor='rgba(5,150,105,.25)';
+    chip.innerHTML='🌐 All Offices';
+    chip.title='Super Admin — all offices visible';
+    chip.onclick=()=>nav('offices',document.getElementById('sb-offices'));
+  }
+  const topCur=document.getElementById('top-cur');
+  if(topCur) topCur.after(chip);
+
+  // Sidebar visibility by role
+  document.querySelectorAll('#sb .sb-row[data-perm]').forEach(row=>{
+    const perms=row.getAttribute('data-perm').split(',');
+    const visible=perms.includes('all')||perms.includes(role)||(isSuper&&perms.includes('admin'));
+    row.style.display=visible?'flex':'none';
+  });
+  // Offices nav item only for superadmin
+  const sbOff=document.getElementById('sb-offices');
+  if(sbOff) sbOff.style.display=isSuper?'flex':'none';
+
+  // Hide empty groups
   document.querySelectorAll('#sb .sb-grp').forEach(grp=>{
-    let next=grp.nextElementSibling, hasVisible=false;
-    while(next && !next.classList.contains('sb-grp') && !next.classList.contains('sb-foot')){
-      if(next.classList.contains('sb-row') && next.style.display!=='none') hasVisible=true;
+    let next=grp.nextElementSibling, has=false;
+    while(next&&!next.classList.contains('sb-grp')&&!next.classList.contains('sb-foot')){
+      if(next.classList.contains('sb-row')&&next.style.display!=='none') has=true;
       next=next.nextElementSibling;
     }
-    grp.style.display = hasVisible ? '' : 'none';
+    grp.style.display=has?'':'none';
   });
 
-  // Seed demo data
+  // Seed data for active office
   seedDemoData();
 
-  // Force-ensure reimbursement demo data always exists
-  (function(){
-    const rb = ls('reimbursements');
-    if(!rb || !rb.length){
-      lsSave('reimbursements',[
-        {id:'rmb1',refNo:'RMB-0001',clientName:'Muhammad Arif',amount:150000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4451',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-04-02',status:'Cleared',clearedDate:'2026-04-03',notes:'First installment cheque for CNC Plasma Cutter'},
-        {id:'rmb2',refNo:'RMB-0002',clientName:'Tariq Hussain',amount:200000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-8821',bankName:'MCB',receivedBy:'Admin User',depositedBy:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Awaiting bank confirmation — CNC Laser Machine final payment'},
-        {id:'rmb3',refNo:'RMB-0003',clientName:'Zubair Steel Works',amount:80000,paymentType:'Cash',mode:'Advance',ref:'',bankName:'',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-28',status:'Cleared',clearedDate:'2026-03-28',notes:'Cash advance collected during site visit for Welding Machine'},
-        {id:'rmb4',refNo:'RMB-0004',clientName:'Muhammad Arif',amount:58333,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4452',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-05',status:'Cleared',clearedDate:'2026-03-06',notes:'2nd installment — Month 2 of 12'},
-        {id:'rmb5',refNo:'RMB-0005',clientName:'Iqbal Brothers',amount:35000,paymentType:'Cheque',mode:'Part Payment',ref:'CHQ-7712',bankName:'UBL',receivedBy:'Usman Malik',depositedBy:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Partial booking amount for CNC Router — cheque pending clearance'},
-        {id:'rmb6',refNo:'RMB-0006',clientName:'Tariq Hussain',amount:62500,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-5001',bankName:'MCB',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-01',status:'Cleared',clearedDate:'2026-03-02',notes:'Month 1 installment — CNC Laser Machine'},
-        {id:'rmb7',refNo:'RMB-0007',clientName:'Zubair Steel Works',amount:120000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-9954',bankName:'Allied Bank',receivedBy:'Admin User',depositedBy:'',date:'2026-04-03',status:'Pending',clearedDate:'',notes:'Remaining balance for Welding Machine — bank transfer initiated'},
-        {id:'rmb8',refNo:'RMB-0008',clientName:'Iqbal Brothers',amount:20000,paymentType:'Cash',mode:'Advance',ref:'',bankName:'',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-20',status:'Cleared',clearedDate:'2026-03-20',notes:'Initial token/booking cash advance'},
-        {id:'rmb9',refNo:'RMB-0009',clientName:'Muhammad Arif',amount:58333,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4453',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'',date:'2026-04-03',status:'Pending',clearedDate:'',notes:'Month 3 installment cheque — not yet deposited'},
-      ]);
-    }
-  })();
+  // Force-ensure reimbursement demo data — only when inside an office
+  if(_activeOfficeId){
+    (function(){
+      const rb = ls('reimbursements');
+      if(!rb || !rb.length){
+        lsSave('reimbursements',[
+          {id:'rmb1',refNo:'RMB-0001',clientName:'Muhammad Arif',amount:150000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4451',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-04-02',status:'Cleared',clearedDate:'2026-04-03',notes:'First installment cheque for CNC Plasma Cutter'},
+          {id:'rmb2',refNo:'RMB-0002',clientName:'Tariq Hussain',amount:200000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-8821',bankName:'MCB',receivedBy:'Admin User',depositedBy:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Awaiting bank confirmation — CNC Laser Machine final payment'},
+          {id:'rmb3',refNo:'RMB-0003',clientName:'Zubair Steel Works',amount:80000,paymentType:'Cash',mode:'Advance',ref:'',bankName:'',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-28',status:'Cleared',clearedDate:'2026-03-28',notes:'Cash advance collected during site visit for Welding Machine'},
+        ]);
+      }
+    })();
+  }
 
   // Init today's date on login input
   document.getElementById('att-date-filter').value = today();
@@ -2696,101 +3080,208 @@ function initApp(){
   // Navigate to dashboard (role-filtered rendering happens inside renderDashboard)
   nav('dashboard', document.getElementById('sb-dashboard'));
   updateNavBadges();
+  _updateNotifDot();
   setTimeout(_srvAutoConnect, 1000);
 }
 
 // ─── SEED DEMO DATA ──────────────────────────────────────────────────────────
 function seedDemoData(){
-  if(ls('seeded',[]).includes('v10')) return;
+  if(!_activeOfficeId) return;
+  const seedKey = 'seeded_v10';
+  if(ls(seedKey,[]).length) return;
 
-  const customers=[
-    {id:uid(),name:'Muhammad Arif',phone:'0301-1234567',email:'arif@gmail.com',city:'Lahore',cnic:'35201-1234567-1',machine:'CNC Plasma Cutter',salesperson:'Usman Malik',salespersonId:'SP001',price:850000,advance:150000,status:'Active',docs:[{name:'Agreement.pdf',size:'245 KB',date:today()}],notes:'Interested in 3 more units',date:today(),isMember:true},
-    {id:uid(),name:'Tariq Hussain',phone:'0302-2345678',email:'tariq@biz.com',city:'Karachi',cnic:'42201-2345678-2',machine:'CNC Laser Machine',salesperson:'Usman Malik',salespersonId:'SP001',price:1200000,advance:200000,status:'Active',docs:[],notes:'',date:today(),isMember:true},
-    {id:uid(),name:'Iqbal Brothers',phone:'0303-3456789',email:'iqbal@co.pk',city:'Faisalabad',cnic:'33101-3456789-3',machine:'CNC Router',salesperson:'Usman Malik',salespersonId:'SP001',price:650000,advance:0,status:'Prospect',docs:[{name:'Quotation.pdf',size:'180 KB',date:today()}],notes:'Needs financing',date:today(),isMember:false},
-    {id:uid(),name:'Zubair Steel Works',phone:'0304-4567890',email:'',city:'Sialkot',cnic:'',machine:'Welding Machine',salesperson:'Usman Malik',salespersonId:'SP001',price:320000,advance:80000,status:'Active',docs:[],notes:'',date:today(),isMember:true},
-  ];
-  lsSave('customers',customers);
+  const officeData = {
+    fsd:{
+      customers:[
+        {id:'fc1',name:'Sitara Textiles',phone:'041-9001001',email:'sitara@gmail.com',city:'Faisalabad',cnic:'33101-1111111-1',machine:'CNC Plasma Cutter',salesperson:'Bilal Hassan',salespersonId:'fe2',price:850000,advance:250000,status:'Active',docs:[],notes:'Long-term client',date:'2026-03-01',isMember:true},
+        {id:'fc2',name:'Al-Karam Mills',phone:'041-9001002',email:'alkaram@gmail.com',city:'Faisalabad',cnic:'33101-2222222-2',machine:'CNC Router',salesperson:'Bilal Hassan',salespersonId:'fe2',price:650000,advance:200000,status:'Active',docs:[],notes:'',date:'2026-03-15',isMember:false},
+        {id:'fc3',name:'Sapphire Group',phone:'041-9001003',email:'sapphire@gmail.com',city:'Faisalabad',cnic:'33101-3333333-3',machine:'CNC Laser Machine',salesperson:'Bilal Hassan',salespersonId:'fe2',price:1200000,advance:400000,status:'Prospect',docs:[],notes:'Needs financing',date:'2026-04-01',isMember:true},
+      ],
+      employees:[
+        {id:'fe1',name:'Ahmed Raza',role:'Engineer',department:'Engineering',phone:'0300-1111001',email:'ahmed@atexco.pk',salary:65000,joinDate:'2024-01-10',expertise:'CNC Machines',username:'eng_fsd1',password:'fsd123',status:'Active'},
+        {id:'fe2',name:'Bilal Hassan',role:'Salesperson',department:'Sales',phone:'0300-1111002',email:'bilal@atexco.pk',salary:55000,joinDate:'2024-02-01',expertise:'B2B Sales',username:'sales_fsd1',password:'fsd123',status:'Active'},
+        {id:'fe3',name:'Sana Khan',role:'Helpline',department:'Operations',phone:'0300-1111003',email:'sana@atexco.pk',salary:38000,joinDate:'2024-03-15',expertise:'Customer Support',status:'Active'},
+        {id:'fe4',name:'Umar Farooq',role:'Engineer',department:'Engineering',phone:'0300-1111004',email:'umar@atexco.pk',salary:60000,joinDate:'2023-11-01',expertise:'Laser Systems',status:'Active'},
+      ],
+      tasks:[
+        {id:'ft1',title:'Machine Installation — Sitara Textiles',assignedTo:'Ahmed Raza',assignedId:'fe1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Full setup + training'},
+        {id:'ft2',title:'Quarterly Service — Al-Karam Mills',assignedTo:'Umar Farooq',assignedId:'fe4',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
+      ],
+      complaints:[
+        {id:'fcp1',ticket:'TKT-FSD-001',customer:'Sitara Textiles',phone:'041-9001001',issue:'Plasma cutter nozzle replacement needed',machine:'CNC Plasma Cutter',category:'Maintenance',priority:'High',assignedTo:'Ahmed Raza',assignedId:'fe1',status:'In Progress',date:'2026-04-20',dueDate:'2026-04-27',notes:''},
+      ],
+      transactions:[
+        {id:'ftr1',date:'2026-04-01',description:'Advance — Sitara Textiles',category:'Advance Payment',type:'Income',amount:250000,method:'Bank Transfer',ref:'TRF-FSD-001',notes:''},
+        {id:'ftr2',date:'2026-04-01',description:'April Salaries — FSD Office',category:'Salary',type:'Expense',amount:218000,method:'Bank Transfer',ref:'PAY-FSD-APR',notes:''},
+      ],
+      pos_sales:[
+        {id:'fps1',saleId:'POS-FSD-001',date:'2026-04-01',customer:'Sitara Textiles',items:[{name:'Plasma Nozzle',qty:5,price:15000}],subtotal:75000,discount:0,total:75000,paid:75000,method:'Cash',status:'Paid'},
+        {id:'fps2',saleId:'POS-FSD-002',date:'2026-04-10',customer:'Al-Karam Mills',items:[{name:'Annual Maintenance Service',qty:1,price:50000}],subtotal:50000,discount:5000,total:45000,paid:45000,method:'Bank Transfer',status:'Paid'},
+      ],
+      reimbursements:[
+        {id:'frm1',refNo:'RMB-FSD-001',clientName:'Sitara Textiles',amount:250000,paymentType:'Cheque',mode:'Advance',ref:'CHQ-FSD-001',bankName:'HBL',receivedBy:'Bilal Hassan',depositedBy:'Admin FSD',date:'2026-04-02',status:'Cleared',clearedDate:'2026-04-03',notes:'Advance cheque for CNC Plasma Cutter'},
+      ],
+    },
+    lhr:{
+      customers:[
+        {id:'lc1',name:'Nishat Linen',phone:'042-3611001',email:'nishat@gmail.com',city:'Lahore',cnic:'35201-1111111-1',machine:'CNC Laser Machine',salesperson:'Nadia Malik',salespersonId:'le2',price:1200000,advance:500000,status:'Active',docs:[],notes:'Premium client',date:'2026-02-15',isMember:true},
+        {id:'lc2',name:'Gul Ahmed Group',phone:'042-3611002',email:'gulahmed@gmail.com',city:'Lahore',cnic:'35201-2222222-2',machine:'Welding Machine',salesperson:'Nadia Malik',salespersonId:'le2',price:320000,advance:100000,status:'Active',docs:[],notes:'',date:'2026-03-20',isMember:false},
+        {id:'lc3',name:'Chenone Stores',phone:'042-3611003',email:'chenone@gmail.com',city:'Lahore',cnic:'35201-3333333-3',machine:'CNC Plasma Cutter',salesperson:'Nadia Malik',salespersonId:'le2',price:850000,advance:0,status:'Prospect',docs:[],notes:'Demo scheduled',date:'2026-04-05',isMember:false},
+      ],
+      employees:[
+        {id:'le1',name:'Kamran Ali',role:'Engineer',department:'Engineering',phone:'0300-2221001',email:'kamran@atexco.pk',salary:62000,joinDate:'2024-01-20',expertise:'Laser Systems',username:'eng_lhr1',password:'lhr123',status:'Active'},
+        {id:'le2',name:'Nadia Malik',role:'Salesperson',department:'Sales',phone:'0300-2221002',email:'nadia@atexco.pk',salary:52000,joinDate:'2024-04-01',expertise:'Key Accounts',username:'sales_lhr1',password:'lhr123',status:'Active'},
+        {id:'le3',name:'Tariq Mehmood',role:'Engineer',department:'Engineering',phone:'0300-2221003',email:'tariq_lhr@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'CNC Routing',status:'Active'},
+      ],
+      tasks:[
+        {id:'lt1',title:'Laser Calibration — Nishat Linen',assignedTo:'Kamran Ali',assignedId:'le1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Monthly calibration'},
+        {id:'lt2',title:'Demo Setup — Chenone Stores',assignedTo:'Tariq Mehmood',assignedId:'le3',priority:'Medium',dueDate:'2026-04-20',status:'Pending',notes:'Bring CNC Plasma Cutter'},
+      ],
+      complaints:[
+        {id:'lcp1',ticket:'TKT-LHR-001',customer:'Nishat Linen',phone:'042-3611001',issue:'Laser alignment off by 2mm',machine:'CNC Laser Machine',category:'Technical Issue',priority:'Urgent',assignedTo:'Kamran Ali',assignedId:'le1',status:'Open',date:'2026-04-22',dueDate:'2026-04-27',notes:''},
+      ],
+      transactions:[
+        {id:'ltr1',date:'2026-04-05',description:'Advance — Nishat Linen',category:'Advance Payment',type:'Income',amount:500000,method:'Cheque',ref:'CHQ-LHR-001',notes:''},
+        {id:'ltr2',date:'2026-04-01',description:'April Salaries — LHR Office',category:'Salary',type:'Expense',amount:172000,method:'Bank Transfer',ref:'PAY-LHR-APR',notes:''},
+      ],
+      pos_sales:[
+        {id:'lps1',saleId:'POS-LHR-001',date:'2026-04-05',customer:'Nishat Linen',items:[{name:'Laser Head',qty:1,price:85000}],subtotal:85000,discount:0,total:85000,paid:85000,method:'Cheque',status:'Paid'},
+      ],
+      reimbursements:[
+        {id:'lrm1',refNo:'RMB-LHR-001',clientName:'Nishat Linen',amount:500000,paymentType:'Cheque',mode:'Advance',ref:'CHQ-LHR-001',bankName:'MCB',receivedBy:'Nadia Malik',depositedBy:'Admin LHR',date:'2026-04-05',status:'Cleared',clearedDate:'2026-04-06',notes:'Advance for CNC Laser Machine'},
+      ],
+    },
+    khi:{
+      customers:[
+        {id:'kc1',name:'Interloop Ltd',phone:'021-3501001',email:'interloop@gmail.com',city:'Karachi',cnic:'42201-1111111-1',machine:'CNC Plasma Cutter',salesperson:'Rabia Noor',salespersonId:'ke2',price:850000,advance:300000,status:'Active',docs:[],notes:'Large group order expected',date:'2026-01-20',isMember:true},
+        {id:'kc2',name:'Artistic Milliners',phone:'021-3501002',email:'artistic@gmail.com',city:'Karachi',cnic:'42201-2222222-2',machine:'CNC Router',salesperson:'Rabia Noor',salespersonId:'ke2',price:650000,advance:0,status:'Prospect',docs:[],notes:'Quotation sent',date:'2026-04-10',isMember:false},
+      ],
+      employees:[
+        {id:'ke1',name:'Zubair Ahmed',role:'Engineer',department:'Engineering',phone:'0300-3331001',email:'zubair@atexco.pk',salary:63000,joinDate:'2024-02-10',expertise:'CNC Routing',username:'eng_khi1',password:'khi123',status:'Active'},
+        {id:'ke2',name:'Rabia Noor',role:'Salesperson',department:'Sales',phone:'0300-3331002',email:'rabia@atexco.pk',salary:53000,joinDate:'2024-03-01',expertise:'Corporate Sales',username:'sales_khi1',password:'khi123',status:'Active'},
+        {id:'ke3',name:'Imran Shah',role:'Helpline',department:'Operations',phone:'0300-3331003',email:'imran_khi@atexco.pk',salary:36000,joinDate:'2024-05-01',expertise:'Customer Support',status:'Active'},
+      ],
+      tasks:[
+        {id:'kt1',title:'Installation — Interloop Ltd',assignedTo:'Zubair Ahmed',assignedId:'ke1',priority:'High',dueDate:'2026-04-27',status:'Pending',notes:'Full installation + training required'},
+      ],
+      complaints:[
+        {id:'kcp1',ticket:'TKT-KHI-001',customer:'Interloop Ltd',phone:'021-3501001',issue:'Software configuration issue on CNC unit',machine:'CNC Plasma Cutter',category:'Software',priority:'Medium',assignedTo:'Zubair Ahmed',assignedId:'ke1',status:'Open',date:'2026-04-20',dueDate:'',notes:''},
+      ],
+      transactions:[
+        {id:'ktr1',date:'2026-04-08',description:'Advance — Interloop Ltd',category:'Advance Payment',type:'Income',amount:300000,method:'Bank Transfer',ref:'TRF-KHI-001',notes:''},
+        {id:'ktr2',date:'2026-04-01',description:'April Salaries — KHI Office',category:'Salary',type:'Expense',amount:152000,method:'Bank Transfer',ref:'PAY-KHI-APR',notes:''},
+      ],
+      pos_sales:[
+        {id:'kps1',saleId:'POS-KHI-001',date:'2026-04-08',customer:'Interloop Ltd',items:[{name:'Installation Service',qty:1,price:25000},{name:'Plasma Nozzle',qty:3,price:15000}],subtotal:70000,discount:0,total:70000,paid:70000,method:'Cash',status:'Paid'},
+      ],
+      reimbursements:[
+        {id:'krm1',refNo:'RMB-KHI-001',clientName:'Interloop Ltd',amount:300000,paymentType:'Bank Transfer',mode:'Advance',ref:'TRF-KHI-001',bankName:'UBL',receivedBy:'Rabia Noor',depositedBy:'Admin KHI',date:'2026-04-08',status:'Cleared',clearedDate:'2026-04-09',notes:'Advance for CNC Plasma Cutter'},
+      ],
+    },
+    isl:{
+      customers:[
+        {id:'ic1',name:'Kohinoor Textile',phone:'051-2801001',email:'kohinoor@gmail.com',city:'Islamabad',cnic:'61101-1111111-1',machine:'CNC Laser Machine',salesperson:'Hira Baig',salespersonId:'ie2',price:1200000,advance:600000,status:'Active',docs:[],notes:'Government project',date:'2026-03-05',isMember:true},
+        {id:'ic2',name:'Pakistan Woolens',phone:'051-2801002',email:'pkwool@gmail.com',city:'Rawalpindi',cnic:'37101-2222222-2',machine:'CNC Router',salesperson:'Hira Baig',salespersonId:'ie2',price:650000,advance:0,status:'Prospect',docs:[],notes:'Follow up pending',date:'2026-04-12',isMember:false},
+      ],
+      employees:[
+        {id:'ie1',name:'Asad Iqbal',role:'Engineer',department:'Engineering',phone:'0300-4441001',email:'asad@atexco.pk',salary:67000,joinDate:'2024-01-05',expertise:'CNC & Automation',status:'Active'},
+        {id:'ie2',name:'Hira Baig',role:'Salesperson',department:'Sales',phone:'0300-4441002',email:'hira@atexco.pk',salary:51000,joinDate:'2024-05-01',expertise:'Government Sector',status:'Active'},
+      ],
+      tasks:[
+        {id:'it1',title:'Site Visit — Kohinoor Textile',assignedTo:'Asad Iqbal',assignedId:'ie1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Monthly maintenance visit'},
+      ],
+      complaints:[],
+      transactions:[
+        {id:'itr1',date:'2026-03-10',description:'Advance — Kohinoor Textile',category:'Advance Payment',type:'Income',amount:600000,method:'Bank Transfer',ref:'TRF-ISL-001',notes:''},
+        {id:'itr2',date:'2026-04-01',description:'April Salaries — ISL Office',category:'Salary',type:'Expense',amount:118000,method:'Bank Transfer',ref:'PAY-ISL-APR',notes:''},
+      ],
+      pos_sales:[],
+      reimbursements:[
+        {id:'irm1',refNo:'RMB-ISL-001',clientName:'Kohinoor Textile',amount:600000,paymentType:'Bank Transfer',mode:'Advance',ref:'TRF-ISL-001',bankName:'ABL',receivedBy:'Hira Baig',depositedBy:'Admin ISL',date:'2026-03-10',status:'Cleared',clearedDate:'2026-03-11',notes:'Advance for CNC Laser Machine — government project'},
+      ],
+    },
+    psh:{
+      customers:[
+        {id:'pc1',name:'Gadoon Textile Mills',phone:'091-2201001',email:'gadoon@gmail.com',city:'Peshawar',cnic:'17301-1111111-1',machine:'Welding Machine',salesperson:'Amna Bibi',salespersonId:'pe2',price:320000,advance:80000,status:'Active',docs:[],notes:'',date:'2026-04-01',isMember:false},
+        {id:'pc2',name:'Frontier Fabrics',phone:'091-2201002',email:'frontier@gmail.com',city:'Peshawar',cnic:'17301-2222222-2',machine:'CNC Router',salesperson:'Amna Bibi',salespersonId:'pe2',price:650000,advance:0,status:'Prospect',docs:[],notes:'Meeting scheduled',date:'2026-04-15',isMember:false},
+      ],
+      employees:[
+        {id:'pe1',name:'Waheed Khan',role:'Engineer',department:'Engineering',phone:'0300-5551001',email:'waheed@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'Welding Systems',status:'Active'},
+        {id:'pe2',name:'Amna Bibi',role:'Salesperson',department:'Sales',phone:'0300-5551002',email:'amna@atexco.pk',salary:48000,joinDate:'2024-07-01',expertise:'Regional Sales',status:'Active'},
+      ],
+      tasks:[
+        {id:'pt1',title:'Welding Machine Service — Gadoon Textile',assignedTo:'Waheed Khan',assignedId:'pe1',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
+      ],
+      complaints:[],
+      transactions:[
+        {id:'ptr1',date:'2026-04-01',description:'Advance — Gadoon Textile Mills',category:'Advance Payment',type:'Income',amount:80000,method:'Cheque',ref:'CHQ-PSH-001',notes:''},
+        {id:'ptr2',date:'2026-04-01',description:'April Salaries — PSH Office',category:'Salary',type:'Expense',amount:106000,method:'Bank Transfer',ref:'PAY-PSH-APR',notes:''},
+      ],
+      pos_sales:[
+        {id:'pps1',saleId:'POS-PSH-001',date:'2026-04-10',customer:'Gadoon Textile Mills',items:[{name:'Installation Service',qty:1,price:25000}],subtotal:25000,discount:0,total:25000,paid:25000,method:'Cash',status:'Paid'},
+      ],
+      reimbursements:[
+        {id:'prm1',refNo:'RMB-PSH-001',clientName:'Gadoon Textile Mills',amount:80000,paymentType:'Cheque',mode:'Advance',ref:'CHQ-PSH-001',bankName:'HBL',receivedBy:'Amna Bibi',depositedBy:'Admin PSH',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Advance for Welding Machine'},
+      ],
+    },
+  };
 
-  const employees=[
-    {id:'ENG001',name:'Bilal Ahmed',phone:'0311-1111111',email:'bilal@wfp.com',cnic:'35201-7777777-1',role:'Engineer',department:'Engineering',salary:55000,joinDate:'2024-01-15',expertise:'CNC Machines, Plasma Cutters',username:'eng1',password:'eng123',status:'Active'},
-    {id:'ENG002',name:'Hassan Raza',phone:'0322-2222222',email:'hassan@wfp.com',cnic:'35201-8888888-2',role:'Engineer',department:'Engineering',salary:50000,joinDate:'2024-03-01',expertise:'Laser Systems, Software',username:'eng2',password:'eng123',status:'Active'},
-    {id:'SP001',name:'Usman Malik',phone:'0333-3333333',email:'usman@wfp.com',cnic:'35201-9999999-3',role:'Salesperson',department:'Sales',salary:45000,joinDate:'2023-06-01',expertise:'B2B Sales',username:'sales1',password:'sales123',status:'Active'},
-    {id:'HL001',name:'Sana Fatima',phone:'0344-4444444',email:'sana@wfp.com',cnic:'35202-1111111-4',role:'Helpline',department:'Operations',salary:35000,joinDate:'2024-02-10',expertise:'Customer Support',username:'help1',password:'help123',status:'Active'},
-  ];
-  lsSave('employees',employees);
+  const d = officeData[_activeOfficeId];
+  if(!d){ lsSave(seedKey,['v10']); return; }
 
-  const complaints=[
-    {id:uid(),ticket:'TKT-0001',customer:'Muhammad Arif',phone:'0301-1234567',issue:'Machine making grinding noise during operation',machine:'CNC Plasma Cutter',category:'Technical Issue',priority:'Urgent',assignedTo:'Bilal Ahmed',assignedId:'ENG001',status:'In Progress',date:today(),dueDate:today(),notes:''},
-    {id:uid(),ticket:'TKT-0002',customer:'Tariq Hussain',phone:'0302-2345678',issue:'Laser alignment off by 2mm',machine:'CNC Laser Machine',category:'Maintenance',priority:'Medium',assignedTo:'Hassan Raza',assignedId:'ENG002',status:'Open',date:today(),dueDate:'',notes:''},
-    {id:uid(),ticket:'TKT-0003',customer:'Iqbal Brothers',phone:'0303-3456789',issue:'Software update needed',machine:'CNC Router',category:'Software',priority:'Low',assignedTo:'Hassan Raza',assignedId:'ENG002',status:'Open',date:today(),dueDate:'',notes:''},
-  ];
-  lsSave('complaints',complaints);
-
-  const tasks=[
-    {id:uid(),title:'Quarterly Machine Maintenance — Arif Client',assignedTo:'Bilal Ahmed',assignedId:'ENG001',priority:'High',dueDate:today(),status:'In Progress',notes:'Check all 5 plasma units'},
-    {id:uid(),title:'Software License Renewal',assignedTo:'Hassan Raza',assignedId:'ENG002',priority:'Medium',dueDate:'2026-04-10',status:'Pending',notes:'CNC Router software'},
-    {id:uid(),title:'New Installation — Zubair Steel',assignedTo:'Bilal Ahmed',assignedId:'ENG001',priority:'High',dueDate:'2026-04-05',status:'Pending',notes:'Full setup + training'},
-  ];
-  lsSave('tasks',tasks);
-
-  const transactions=[
-    {id:uid(),date:today(),description:'Advance Payment — Muhammad Arif (CNC Plasma Cutter)',category:'Advance Payment',type:'Income',amount:150000,method:'Bank Transfer',ref:'TRF-001',notes:''},
-    {id:uid(),date:today(),description:'Advance Payment — Tariq Hussain (CNC Laser Machine)',category:'Advance Payment',type:'Income',amount:200000,method:'Cash',ref:'',notes:''},
-    {id:uid(),date:today(),description:'Advance Payment — Zubair Steel Works',category:'Advance Payment',type:'Income',amount:80000,method:'Cheque',ref:'CHQ-2234',notes:''},
-    {id:uid(),date:'2026-04-01',description:'April Salaries',category:'Salary',type:'Expense',amount:185000,method:'Bank Transfer',ref:'PAY-APR',notes:'All staff'},
-  ];
-  lsSave('transactions',transactions);
-
-  const products=[
-    {id:uid(),name:'CNC Plasma Cutter',category:'Machines',price:850000,stock:3,icon:'🔥'},
-    {id:uid(),name:'CNC Laser Machine',category:'Machines',price:1200000,stock:2,icon:'🔴'},
-    {id:uid(),name:'CNC Router',category:'Machines',price:650000,stock:4,icon:'🏭'},
-    {id:uid(),name:'Welding Machine',category:'Machines',price:320000,stock:5,icon:'⚡'},
-    {id:uid(),name:'Plasma Nozzle',category:'Parts',price:15000,stock:20,icon:'🔩'},
-    {id:uid(),name:'Laser Head',category:'Parts',price:85000,stock:8,icon:'🎯'},
-    {id:uid(),name:'Annual Maintenance Service',category:'Service',price:50000,stock:99,icon:'🛠️'},
-    {id:uid(),name:'Installation Service',category:'Service',price:25000,stock:99,icon:'🔧'},
-  ];
-  lsSave('products',products);
-
-  const posSales=[];
-  lsSave('pos_sales',posSales);
-  lsSave('attendance',[]);
-  lsSave('leaves',[]);
-  lsSave('salary_records',[]);
-
-  // Seed reimbursements — rich demo data
-  const reimbursements=[
-    {id:uid(),refNo:'RMB-0001',clientId:'',clientName:'Muhammad Arif',amount:150000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4451',chequeDate:'2026-04-02',bankName:'HBL',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'Admin User',depositedById:'admin',date:'2026-04-02',status:'Cleared',clearedDate:'2026-04-03',notes:'First installment cheque for CNC Plasma Cutter'},
-    {id:uid(),refNo:'RMB-0002',clientId:'',clientName:'Tariq Hussain',amount:200000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-8821',chequeDate:'',bankName:'MCB',receivedBy:'Admin User',receivedById:'admin',depositedBy:'',depositedById:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Awaiting bank confirmation — CNC Laser Machine final payment'},
-    {id:uid(),refNo:'RMB-0003',clientId:'',clientName:'Zubair Steel Works',amount:80000,paymentType:'Cash',mode:'Advance',ref:'',chequeDate:'',bankName:'',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'Admin User',depositedById:'admin',date:'2026-03-28',status:'Cleared',clearedDate:'2026-03-28',notes:'Cash advance collected during site visit for Welding Machine'},
-    {id:uid(),refNo:'RMB-0004',clientId:'',clientName:'Muhammad Arif',amount:58333,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4452',chequeDate:'2026-03-05',bankName:'HBL',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'Admin User',depositedById:'admin',date:'2026-03-05',status:'Cleared',clearedDate:'2026-03-06',notes:'2nd installment — Month 2 of 12'},
-    {id:uid(),refNo:'RMB-0005',clientId:'',clientName:'Iqbal Brothers',amount:35000,paymentType:'Cheque',mode:'Part Payment',ref:'CHQ-7712',chequeDate:'2026-04-01',bankName:'UBL',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'',depositedById:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Partial booking amount for CNC Router — cheque pending clearance'},
-    {id:uid(),refNo:'RMB-0006',clientId:'',clientName:'Tariq Hussain',amount:62500,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-5001',chequeDate:'2026-03-01',bankName:'MCB',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'Admin User',depositedById:'admin',date:'2026-03-01',status:'Cleared',clearedDate:'2026-03-02',notes:'Month 1 installment — CNC Laser Machine plan INST-0002'},
-    {id:uid(),refNo:'RMB-0007',clientId:'',clientName:'Zubair Steel Works',amount:120000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-9954',chequeDate:'',bankName:'Allied Bank',receivedBy:'Admin User',receivedById:'admin',depositedBy:'',depositedById:'',date:'2026-04-03',status:'Pending',clearedDate:'',notes:'Remaining balance for Welding Machine — bank transfer initiated'},
-    {id:uid(),refNo:'RMB-0008',clientId:'',clientName:'Iqbal Brothers',amount:20000,paymentType:'Cash',mode:'Advance',ref:'',chequeDate:'',bankName:'',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'Admin User',depositedById:'admin',date:'2026-03-20',status:'Cleared',clearedDate:'2026-03-20',notes:'Initial token/booking cash advance'},
-    {id:uid(),refNo:'RMB-0009',clientId:'',clientName:'Muhammad Arif',amount:58333,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4453',chequeDate:'2026-04-05',bankName:'HBL',receivedBy:'Usman Malik',receivedById:'SP001',depositedBy:'',depositedById:'',date:'2026-04-03',status:'Pending',clearedDate:'',notes:'Month 3 installment cheque — not yet deposited'},
-  ];
-  lsSave('reimbursements', reimbursements);
-
-  // Seed installment plans
-  const custList = ls('customers');
-  const arif = custList[0];
-  const tariq = custList[1];
-  const installment_plans=[
-    {id:uid(),planId:'INST-0001',customerId:arif?arif.id:'',customerName:'Muhammad Arif',machine:'CNC Plasma Cutter',totalPrice:850000,downPayment:150000,remaining:700000,monthlyAmount:58333,totalMonths:12,paidMonths:2,totalPaid:266666,startDate:'2026-02-01',status:'Active',salesperson:'Usman Malik',salespersonId:'SP001',guarantor:'Ahmed Khan',guarantorPhone:'0300-1111111',notes:'12-month plan with 2 guarantors',createdDate:'2026-01-25',payments:[
-      {id:uid(),amount:150000,method:'Cash',date:'2026-01-25',ref:'Down Payment',receivedBy:'Usman Malik',notes:'Down payment at time of purchase'},
-      {id:uid(),amount:58333,method:'Cheque',date:'2026-02-01',ref:'CHQ-4001',receivedBy:'Usman Malik',notes:'Installment 1'},
-      {id:uid(),amount:58333,method:'Cheque',date:'2026-03-01',ref:'CHQ-4002',receivedBy:'Usman Malik',notes:'Installment 2'},
-    ]},
-    {id:uid(),planId:'INST-0002',customerId:tariq?tariq.id:'',customerName:'Tariq Hussain',machine:'CNC Laser Machine',totalPrice:1200000,downPayment:200000,remaining:1000000,monthlyAmount:62500,totalMonths:16,paidMonths:1,totalPaid:262500,startDate:'2026-03-01',status:'Active',salesperson:'Usman Malik',salespersonId:'SP001',guarantor:'',guarantorPhone:'',notes:'16-month installment plan',createdDate:'2026-02-20',payments:[
-      {id:uid(),amount:200000,method:'Bank Transfer',date:'2026-02-20',ref:'Down Payment',receivedBy:'Admin User',notes:'Down payment via bank'},
-      {id:uid(),amount:62500,method:'Cheque',date:'2026-03-01',ref:'CHQ-5001',receivedBy:'Usman Malik',notes:'Installment 1'},
-    ]},
-  ];
-  lsSave('installment_plans', installment_plans);
-
-  lsSave('seeded',['v10']);
+  lsSave('customers',        d.customers        || []);
+  lsSave('employees',        d.employees        || []);
+  lsSave('tasks',            d.tasks            || []);
+  lsSave('complaints',       d.complaints       || []);
+  lsSave('transactions',     d.transactions     || []);
+  lsSave('pos_sales',        d.pos_sales        || []);
+  lsSave('reimbursements',   d.reimbursements   || []);
+  lsSave('products', [
+    // ── Machines ──
+    {id:'p1',name:'CNC Plasma Cutter',category:'Machines',price:850000,stock:3,icon:'🔥'},
+    {id:'p2',name:'CNC Laser Machine',category:'Machines',price:1200000,stock:2,icon:'🔴'},
+    {id:'p3',name:'CNC Router',category:'Machines',price:650000,stock:4,icon:'🏭'},
+    {id:'p4',name:'Welding Machine',category:'Machines',price:320000,stock:5,icon:'⚡'},
+    {id:'p30',name:'Flatbed Digital Printer',category:'Machines',price:2400000,stock:1,icon:'🖨️'},
+    {id:'p31',name:'Auto Fabric Spreader',category:'Machines',price:480000,stock:2,icon:'📏'},
+    {id:'p32',name:'Heat Press 60×80 cm',category:'Machines',price:175000,stock:6,icon:'🔥'},
+    {id:'p33',name:'Sublimation Printer A3+',category:'Machines',price:285000,stock:3,icon:'🎨'},
+    // ── Parts ──
+    {id:'p5',name:'Plasma Nozzle',category:'Parts',price:15000,stock:20,icon:'🔩'},
+    {id:'p6',name:'Laser Head',category:'Parts',price:85000,stock:8,icon:'🎯'},
+    {id:'p34',name:'Stepper Motor NEMA 23',category:'Parts',price:8500,stock:30,icon:'⚙️'},
+    {id:'p35',name:'Laser Tube 80W CO2',category:'Parts',price:42000,stock:5,icon:'💡'},
+    {id:'p36',name:'Spindle Motor 2.2kW',category:'Parts',price:38000,stock:7,icon:'🔄'},
+    {id:'p37',name:'Ball Screw SFU1605',category:'Parts',price:12500,stock:15,icon:'🔗'},
+    {id:'p38',name:'Control Board GRBL',category:'Parts',price:9800,stock:22,icon:'🖥️'},
+    {id:'p39',name:'Timing Belt GT2 10m',category:'Parts',price:3200,stock:50,icon:'🪢'},
+    {id:'p40',name:'Linear Guide Rail HGR20',category:'Parts',price:18500,stock:12,icon:'📐'},
+    {id:'p41',name:'Power Supply 48V 20A',category:'Parts',price:7600,stock:18,icon:'🔌'},
+    // ── Service ──
+    {id:'p7',name:'Annual Maintenance Service',category:'Service',price:50000,stock:99,icon:'🛠️'},
+    {id:'p8',name:'Installation Service',category:'Service',price:25000,stock:99,icon:'🔧'},
+    {id:'p42',name:'Machine Calibration',category:'Service',price:18000,stock:99,icon:'📐'},
+    {id:'p43',name:'On-Site Repair (per visit)',category:'Service',price:15000,stock:99,icon:'🏠'},
+    {id:'p44',name:'Software Setup & Training',category:'Service',price:35000,stock:99,icon:'💻'},
+    {id:'p45',name:'Emergency Breakdown Service',category:'Service',price:30000,stock:99,icon:'🚨'},
+    {id:'p46',name:'Warranty Extension — 1 Year',category:'Service',price:65000,stock:99,icon:'🛡️'},
+    // ── Accessories ──
+    {id:'p47',name:'Safety Goggles (Laser)',category:'Accessories',price:4500,stock:40,icon:'🥽'},
+    {id:'p48',name:'Exhaust Fan System',category:'Accessories',price:28000,stock:10,icon:'🌀'},
+    {id:'p49',name:'Water Chiller CW-5000',category:'Accessories',price:55000,stock:6,icon:'❄️'},
+    {id:'p50',name:'Air Compressor 50L',category:'Accessories',price:32000,stock:8,icon:'💨'},
+    {id:'p51',name:'Machine Tool Kit (Pro)',category:'Accessories',price:12000,stock:25,icon:'🧰'},
+    {id:'p52',name:'Dust Collector System',category:'Accessories',price:45000,stock:4,icon:'🫧'},
+    {id:'p53',name:'Rotary Attachment',category:'Accessories',price:38000,stock:5,icon:'🔃'},
+    {id:'p54',name:'Honeycomb Work Table',category:'Accessories',price:15000,stock:14,icon:'🍯'},
+    {id:'p55',name:'USB Pendant Controller',category:'Accessories',price:8500,stock:20,icon:'🕹️'},
+    {id:'p56',name:'Clamp Set T-Slot (12pcs)',category:'Accessories',price:6500,stock:18,icon:'🗜️'},
+  ]);
+  lsSave('attendance',        []);
+  lsSave('leaves',            []);
+  lsSave('salary_records',    []);
+  lsSave('installment_plans', []);
+  lsSave(seedKey, ['v10']);
 }
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
@@ -2815,7 +3306,8 @@ function nav(page, el){
     dashboard:'Dashboard', customers:'Customers', members:'Members',
     helpline:'Helpline & Complaints', operations:'My Tasks',
     accounts:'Account Management', hr:'HR Management', pos:'Point of Sale',
-    reports:'Reports & Analytics', reimbursement:'Reimbursement & Recovery'
+    reports:'Reports & Analytics', reimbursement:'Reimbursement & Recovery',
+    offices:'🏢 Office Management'
   }[page]||page;
   const tcEl=document.getElementById('top-cur');
   if(tcEl) tcEl.textContent=pageTitle;
@@ -2830,9 +3322,20 @@ function nav(page, el){
   if(page==='pos') renderPOS();
   if(page==='reports') renderReports();
   if(page==='reimbursement'){try{renderReimbursements();}catch(e){console.error('Reimb render error:',e);toast('Error: '+e.message,'danger');}}
+  if(page==='offices') renderOfficesPage();
 }
 
 // ─── DROPDOWN POPULATION ─────────────────────────────────────────────────────
+// lsAll: for super admin global view, merges data from ALL offices (each record tagged with officeName/officeColor)
+// for office admin/employee, just returns ls(k) as normal
+function lsAll(k, d=[]){
+  if(!currentUser?.isSuperAdmin || _activeOfficeId) return ls(k,d);
+  const offices = getOffices();
+  return offices.flatMap(o=>{
+    const rows = lsOffice(o.id, k)||[];
+    return rows.map(r=>({...r, _officeName:o.name, _officeCity:o.city, _officeColor:o.color, _officeId:o.id}));
+  });
+}
 function populateDropdowns(){
   const emps = ls('employees');
   const engineers = emps.filter(e=>e.role==='Engineer');
@@ -2843,7 +3346,7 @@ function populateDropdowns(){
     const el=document.getElementById(id);
     if(!el)return;
     const defOpt=el.id.includes('filter')?'<option value="">All Salespersons</option>':'<option value="">Select salesperson</option>';
-    el.innerHTML=defOpt+sales.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')+BUILTIN_USERS.filter(u=>u.role==='sales').map(u=>`<option value="${u.username}">${u.name}</option>`).join('');
+    el.innerHTML=defOpt+sales.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
   });
 
   // Engineer dropdowns
@@ -2897,8 +3400,7 @@ function populateDropdowns(){
     if(!el)return;
     const cur=el.value;
     el.innerHTML='<option value="">— Select staff —</option>'+
-      allEmps.map(e=>`<option value="${e.id}">${e.name} (${e.role})</option>`).join('')+
-      BUILTIN_USERS.map(u=>`<option value="${u.username}">${u.name} (${u.role})</option>`).join('');
+      allEmps.map(e=>`<option value="${e.id}">${e.name} (${e.role})</option>`).join('');
     if(cur) el.value=cur;
   });
 
@@ -2917,14 +3419,256 @@ function populateDropdowns(){
   if(instSP){
     const spList=allEmps.filter(e=>e.role==='Salesperson');
     instSP.innerHTML='<option value="">— Select —</option>'+
-      spList.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')+
-      BUILTIN_USERS.filter(u=>u.role==='sales').map(u=>`<option value="${u.username}">${u.name}</option>`).join('');
+      spList.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
   }
 }
+
+// ─── SUPER ADMIN GLOBAL DASHBOARD ────────────────────────────────────────────
+let _origDashHTML = null;
+function _renderSuperAdminDashboard(){
+  const pg = document.getElementById('page-dashboard');
+  if(!pg) return;
+  // Save original dashboard HTML so we can restore it when entering an office
+  if(!_origDashHTML) _origDashHTML = pg.innerHTML;
+  const offices = getOffices();
+
+  let totalEmps=0,totalCusts=0,totalRevenue=0,totalComplaints=0,totalTasks=0,totalSales=0;
+  const officeRows = offices.map(o=>{
+    const emps  = lsOffice(o.id,'employees')   ||[];
+    const custs = lsOffice(o.id,'customers')   ||[];
+    const txns  = lsOffice(o.id,'transactions')||[];
+    const comps = lsOffice(o.id,'complaints')  ||[];
+    const tasks = lsOffice(o.id,'tasks')       ||[];
+    const sales = lsOffice(o.id,'pos_sales')   ||[];
+    const rev   = txns.filter(t=>t.type==='Income').reduce((a,t)=>a+(t.amount||0),0);
+    const exp   = txns.filter(t=>t.type==='Expense').reduce((a,t)=>a+(t.amount||0),0);
+    const open  = comps.filter(c=>c.status!=='Resolved').length;
+    const pend  = tasks.filter(t=>t.status!=='Completed').length;
+    totalEmps+=emps.length; totalCusts+=custs.length; totalRevenue+=rev;
+    totalComplaints+=open; totalTasks+=pend; totalSales+=sales.length;
+    return {o,emps,custs,rev,exp,open,pend,sales,txns};
+  });
+
+  const h=new Date().getHours();
+  const greet=h<12?'Good morning 🌅':h<17?'Good afternoon ☀️':'Good evening 🌙';
+  const dateStr=new Date().toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  // SVG donut chart generator
+  function donut(segments, size=120, stroke=18){
+    const r = (size-stroke)/2, cx=size/2, cy=size/2;
+    const circ = 2*Math.PI*r;
+    const total = segments.reduce((a,s)=>a+s.val,0)||1;
+    let offset=0;
+    const paths = segments.map(s=>{
+      const pct = s.val/total;
+      const dash = pct*circ;
+      const path = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.col}" stroke-width="${stroke}" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${-offset*circ}" stroke-linecap="round" style="transition:all .4s;filter:drop-shadow(0 2px 4px ${s.col}55)"/>`;
+      offset+=pct;
+      return path;
+    });
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg)">${paths.join('')}</svg>`;
+  }
+
+  // Horizontal bar chart
+  function barChart(rows, maxVal){
+    return rows.map(r=>`
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:11.5px;font-weight:700;color:var(--ink)">${r.label}</span>
+          <span style="font-size:11.5px;font-weight:800;color:${r.col}">${r.display}</span>
+        </div>
+        <div style="height:8px;background:var(--line2);border-radius:99px;overflow:hidden">
+          <div style="height:100%;width:${maxVal>0?Math.round((r.val/maxVal)*100):0}%;background:${r.col};border-radius:99px;transition:width .6s ease;box-shadow:0 0 6px ${r.col}60"></div>
+        </div>
+      </div>`).join('');
+  }
+
+  const revMax = Math.max(...officeRows.map(r=>r.rev),1);
+  const custMax = Math.max(...officeRows.map(r=>r.custs.length),1);
+  const empMax  = Math.max(...officeRows.map(r=>r.emps.length),1);
+
+  pg.innerHTML=`
+  <div style="padding:0 2px">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-family:var(--fh);font-size:22px;font-weight:800;color:var(--ink)">${greet}, Super Admin 👑</div>
+        <div style="color:var(--muted);font-size:12.5px;margin-top:3px">${dateStr} &nbsp;·&nbsp; 🌐 ${offices.length} Offices Active</div>
+      </div>
+      <button class="btn bp" onclick="nav('offices',document.getElementById('sb-offices'))">🏢 Manage Offices</button>
+    </div>
+
+    <!-- Global KPI Pills -->
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px">
+      ${[
+        {icon:'🏢',val:offices.length,         lbl:'Offices',        col:'#4f46e5',bg:'#ede9fe'},
+        {icon:'👥',val:totalEmps,              lbl:'Employees',      col:'#0891b2',bg:'#e0f2fe'},
+        {icon:'🤝',val:totalCusts,             lbl:'Customers',      col:'#059669',bg:'#dcfce7'},
+        {icon:'💰',val:fmtMoney(totalRevenue), lbl:'Total Revenue',  col:'#d97706',bg:'#fef9c3'},
+        {icon:'⚠️',val:totalComplaints,         lbl:'Open Issues',    col:'#dc2626',bg:'#fee2e2'},
+        {icon:'📋',val:totalTasks,             lbl:'Pending Tasks',  col:'#7c3aed',bg:'#f5f3ff'},
+      ].map(k=>`
+        <div style="background:${k.bg};border-radius:16px;padding:16px 14px;display:flex;align-items:center;gap:10px;border:1.5px solid ${k.col}25">
+          <div style="font-size:24px;flex-shrink:0">${k.icon}</div>
+          <div>
+            <div style="font-family:var(--fh);font-size:${k.lbl==='Total Revenue'?'13':'20'}px;font-weight:800;color:${k.col};line-height:1">${k.val}</div>
+            <div style="font-size:10px;color:${k.col}99;font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:.4px">${k.lbl}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <!-- Charts Row -->
+    <div style="display:grid;grid-template-columns:220px 1fr 1fr;gap:16px;margin-bottom:24px">
+
+      <!-- Revenue Donut -->
+      <div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;text-align:center">💰 Revenue Split</div>
+        <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px">
+          ${donut(officeRows.map(r=>({val:r.rev,col:r.o.color})))}
+          <div style="position:absolute;text-align:center">
+            <div style="font-family:var(--fh);font-size:11px;font-weight:800;color:var(--ink)">${fmtMoney(totalRevenue)}</div>
+            <div style="font-size:9px;color:var(--muted);font-weight:600">TOTAL</div>
+          </div>
+        </div>
+        <div style="width:100%">
+          ${officeRows.map(r=>`
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+              <div style="display:flex;align-items:center;gap:6px">
+                <div style="width:8px;height:8px;border-radius:50%;background:${r.o.color};flex-shrink:0"></div>
+                <span style="font-size:10.5px;color:var(--ink3)">${r.o.city}</span>
+              </div>
+              <span style="font-size:10.5px;font-weight:700;color:${r.o.color}">${fmtMoney(r.rev)}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- Revenue Bar Chart -->
+      <div class="card" style="padding:18px">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">📊 Revenue by Office</div>
+        ${barChart(officeRows.map(r=>({label:r.o.name,val:r.rev,col:r.o.color,display:fmtMoney(r.rev)})),revMax)}
+        <div style="border-top:1px solid var(--line2);margin-top:12px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${officeRows.map(r=>`
+            <div style="background:${r.o.color}10;border-radius:8px;padding:8px 10px;border:1px solid ${r.o.color}25">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${r.o.city}</div>
+              <div style="font-size:11px;font-weight:700;color:var(--green)">+${fmtMoney(r.rev)}</div>
+              <div style="font-size:10px;color:var(--red)">-${fmtMoney(r.exp)}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- Customers + Employees donut column -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- Customers Donut -->
+        <div class="card" style="padding:16px;flex:1">
+          <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">🤝 Customers</div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
+              ${donut(officeRows.map(r=>({val:r.custs.length,col:r.o.color})),90,14)}
+              <div style="position:absolute;text-align:center">
+                <div style="font-family:var(--fh);font-size:14px;font-weight:800;color:var(--ink)">${totalCusts}</div>
+              </div>
+            </div>
+            <div style="flex:1">
+              ${barChart(officeRows.map(r=>({label:r.o.city,val:r.custs.length,col:r.o.color,display:String(r.custs.length)})),custMax)}
+            </div>
+          </div>
+        </div>
+
+        <!-- Employees Donut -->
+        <div class="card" style="padding:16px;flex:1">
+          <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">👥 Employees</div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
+              ${donut(officeRows.map(r=>({val:r.emps.length,col:r.o.color})),90,14)}
+              <div style="position:absolute;text-align:center">
+                <div style="font-family:var(--fh);font-size:14px;font-weight:800;color:var(--ink)">${totalEmps}</div>
+              </div>
+            </div>
+            <div style="flex:1">
+              ${barChart(officeRows.map(r=>({label:r.o.city,val:r.emps.length,col:r.o.color,display:String(r.emps.length)})),empMax)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Office Cards Row — quick jump -->
+    <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">🏢 Offices — Click to Enter</div>
+    <div style="display:grid;grid-template-columns:repeat(${offices.length},1fr);gap:12px;margin-bottom:24px">
+      ${officeRows.map(({o,emps,custs,rev,open,pend,sales})=>`
+        <div onclick="superAdminSwitchOffice('${o.id}')" style="
+          border-radius:16px;padding:18px 14px;cursor:pointer;text-align:center;
+          background:linear-gradient(145deg,${o.color}18,${o.color}08);
+          border:2px solid ${o.color}35;transition:all .2s;
+        " onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px ${o.color}30'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="width:44px;height:44px;border-radius:12px;background:${o.color};margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px ${o.color}50">🏢</div>
+          <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:var(--ink);margin-bottom:2px">${o.city}</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:10px">${o.name}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+            ${[
+              {lbl:'Staff',val:emps.length,col:'#0891b2'},
+              {lbl:'Clients',val:custs.length,col:'#059669'},
+              {lbl:'Sales',val:sales.length,col:'#7c3aed'},
+              {lbl:'Issues',val:open,col:open>0?'#dc2626':'#059669'},
+            ].map(s=>`
+              <div style="background:rgba(0,0,0,.04);border-radius:8px;padding:5px 4px">
+                <div style="font-family:var(--fh);font-size:16px;font-weight:800;color:${s.col}">${s.val}</div>
+                <div style="font-size:9px;color:var(--muted);text-transform:uppercase">${s.lbl}</div>
+              </div>`).join('')}
+          </div>
+          <div style="font-family:var(--fh);font-size:13px;font-weight:800;color:${o.color}">${fmtMoney(rev)}</div>
+          <div style="font-size:9px;color:var(--muted);margin-top:1px">Revenue</div>
+        </div>`).join('')}
+    </div>
+
+    <!-- Recent Activity Table -->
+    <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">🕐 Recent Activity — All Offices</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table>
+          <thead><tr><th>Office</th><th>Type</th><th>Detail</th><th>Amount</th><th>Date</th></tr></thead>
+          <tbody>
+            ${officeRows.flatMap(({o,custs,sales})=>[
+              ...custs.slice(0,2).map(c=>`<tr>
+                <td><span style="padding:3px 10px;border-radius:20px;background:${o.color}18;color:${o.color};font-size:11px;font-weight:700;white-space:nowrap">🏢 ${o.name}</span></td>
+                <td><span class="tag tb" style="font-size:10px">Customer</span></td>
+                <td style="font-weight:600">${c.name}<br><span style="font-size:11px;color:var(--muted)">${c.machine}</span></td>
+                <td style="color:var(--green);font-weight:700">${fmtMoney(c.price)}</td>
+                <td style="color:var(--muted);font-size:11.5px">${c.date||''}</td>
+              </tr>`),
+              ...sales.slice(0,1).map(s=>`<tr>
+                <td><span style="padding:3px 10px;border-radius:20px;background:${o.color}18;color:${o.color};font-size:11px;font-weight:700;white-space:nowrap">🏢 ${o.name}</span></td>
+                <td><span class="tag tg" style="font-size:10px">POS Sale</span></td>
+                <td style="font-weight:600">${s.customer}<br><span style="font-size:11px;color:var(--muted)">${s.saleId}</span></td>
+                <td style="color:var(--green);font-weight:700">${fmtMoney(s.total)}</td>
+                <td style="color:var(--muted);font-size:11.5px">${s.date||''}</td>
+              </tr>`)
+            ]).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
 
 // ─── DASHBOARD ───────────────────────────────────────────────────────────────
 let dashCharts = {};
 function renderDashboard(){
+  // ── Restore original role-based dashboard HTML if it was overwritten by super admin view ──
+  if(_origDashHTML && !(currentUser?.isSuperAdmin && !_activeOfficeId)){
+    const pg = document.getElementById('page-dashboard');
+    if(pg && !document.getElementById('admin-dash')) pg.innerHTML = _origDashHTML;
+  }
+
+  // ── Super Admin Global Dashboard ─────────────────────────────────────────
+  if(currentUser?.isSuperAdmin && !_activeOfficeId){
+    _renderSuperAdminDashboard(); return;
+  }
+
   const custs=ls('customers');
   const comps=ls('complaints');
   const txns=ls('transactions');
@@ -3277,14 +4021,15 @@ function renderDashboard(){
 
 // ─── CUSTOMERS ───────────────────────────────────────────────────────────────
 function renderCustomers(){
-  const custs=ls('customers');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  const custs=lsAll('customers');
   const q=document.getElementById('cust-srch').value.toLowerCase();
   const spF=document.getElementById('cust-sp-filter').value;
   const stF=document.getElementById('cust-status-filter').value;
   const mF=document.getElementById('cust-machine-filter').value;
 
   let filtered=custs.filter(c=>{
-    const matchQ=!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)||(c.city||'').toLowerCase().includes(q);
+    const matchQ=!q||c.name.toLowerCase().includes(q)||(c.phone||'').includes(q)||(c.city||'').toLowerCase().includes(q);
     const matchSP=!spF||(c.salespersonId===spF||c.salesperson===spF);
     const matchSt=!stF||c.status===stF;
     const matchM=!mF||c.machine===mF;
@@ -3297,13 +4042,17 @@ function renderCustomers(){
   document.getElementById('c-kpi-rev').textContent=fmtMoney(custs.reduce((a,c)=>a+(c.advance||0),0));
 
   const tbody=document.getElementById('cust-tbody');
-  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="9"><div class="empty"><div class="eico">👥</div><div class="etit">No customers found</div><div class="esub">Add your first customer or adjust filters</div></div></td></tr>`;return}
+  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="${isSuper?10:9}"><div class="empty"><div class="eico">👥</div><div class="etit">No customers found</div><div class="esub">Add your first customer or adjust filters</div></div></td></tr>`;return}
   tbody.innerHTML=filtered.map(c=>`
     <tr>
       <td>
         <div style="display:flex;align-items:center;gap:8px">
           <div class="av" style="background:${avatarColor(c.name)};width:30px;height:30px;font-size:10px">${initials(c.name)}</div>
-          <div><div style="font-weight:700;font-size:12.5px">${c.name}</div><div style="font-size:10.5px;color:var(--muted)">${fmtDate(c.date)}</div></div>
+          <div>
+            <div style="font-weight:700;font-size:12.5px">${c.name}</div>
+            <div style="font-size:10.5px;color:var(--muted)">${fmtDate(c.date)}</div>
+            ${isSuper?`<span style="padding:1px 6px;border-radius:6px;background:${c._officeColor}18;color:${c._officeColor};font-size:9.5px;font-weight:700">🏢 ${c._officeName}</span>`:''}
+          </div>
         </div>
       </td>
       <td>${c.phone}</td>
@@ -3337,7 +4086,16 @@ function viewCustomer(id){
 }
 
 function openCustomerProfile(id){
-  const c=ls('customers').find(x=>x.id===id);
+  let c=ls('customers').find(x=>x.id===id);
+  // If super admin global, search across offices
+  if(!c && currentUser?.isSuperAdmin && !_activeOfficeId){
+    const offices=getOffices();
+    for(const o of offices){
+      const custs=lsOffice(o.id,'customers')||[];
+      c=custs.find(x=>x.id===id);
+      if(c){c._officeId=o.id; break;}
+    }
+  }
   if(!c)return;
   currentViewingCustomerId=id;
   document.getElementById('cust-profile-title').textContent='👥 '+c.name+(c.isMember?' ⭐':'');
@@ -3349,12 +4107,24 @@ function openCustomerProfile(id){
 function custProfileTab(tab, el){
   document.querySelectorAll('#cust-profile-tabs .tbn').forEach(b=>b.classList.remove('on'));
   if(el) el.classList.add('on');
-  const c=ls('customers').find(x=>x.id===currentViewingCustomerId);
+  // Find customer - check current office, then all offices for super admin
+  let c=ls('customers').find(x=>x.id===currentViewingCustomerId);
+  let _officeId = _activeOfficeId;
+  if(!c && currentUser?.isSuperAdmin && !_activeOfficeId){
+    const offices=getOffices();
+    for(const o of offices){
+      const custs=lsOffice(o.id,'customers')||[];
+      c=custs.find(x=>x.id===currentViewingCustomerId);
+      if(c){_officeId=o.id; break;}
+    }
+  }
   if(!c)return;
   const body=document.getElementById('cust-profile-body');
-  const allSales=ls('pos_sales').filter(s=>s.customerId===c.id||(s.customer===c.name&&!s.customerId));
-  const allTasks=ls('tasks').filter(t=>t.customerId===c.id||(t.notes&&t.notes.toLowerCase().includes(c.name.toLowerCase())));
-  const allComps=ls('complaints').filter(x=>x.customer===c.name||(x.phone&&x.phone===c.phone));
+  // Helper to get data from the right office
+  const _ls = (k) => _officeId ? (JSON.parse(localStorage.getItem('wfp_'+_officeId+'_'+k))||[]) : ls(k);
+  const allSales=_ls('pos_sales').filter(s=>s.customerId===c.id||(s.customer===c.name&&!s.customerId));
+  const allTasks=_ls('tasks').filter(t=>t.customerId===c.id||(t.notes&&t.notes.toLowerCase().includes(c.name.toLowerCase())));
+  const allComps=_ls('complaints').filter(x=>x.customer===c.name||(x.phone&&x.phone===c.phone));
   const allFeedback=(c.feedback||[]);
 
   if(tab==='about'){
@@ -3393,16 +4163,17 @@ function custProfileTab(tab, el){
         </div>
       </div>`;
   } else if(tab==='invoices'){
+    const formatItems = s => typeof s.items === 'string' ? s.items : (Array.isArray(s.items) ? s.items.map(i=>i.name+'('+i.qty+')').join(', ') : '—');
     body.innerHTML=allSales.length?`
       <div class="tw"><table>
         <thead><tr><th>Invoice #</th><th>Items</th><th>Subtotal</th><th>Discount</th><th>Total</th><th>Payment</th><th>Date</th><th>Action</th></tr></thead>
         <tbody>${allSales.map(s=>`<tr>
-          <td style="font-family:var(--fm);font-weight:700;color:var(--blue)">${s.id}</td>
-          <td style="font-size:11.5px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.items}</td>
+          <td style="font-family:var(--fm);font-weight:700;color:var(--blue)">${s.saleId||s.id}</td>
+          <td style="font-size:11.5px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${formatItems(s)}</td>
           <td>${fmtMoney(s.subtotal||s.total)}</td>
           <td style="color:var(--red)">${s.discount?fmtMoney(s.discount):'—'}</td>
           <td style="font-weight:700;color:var(--green)">${fmtMoney(s.total)}</td>
-          <td><span class="tag tm">${s.payment}</span></td>
+          <td><span class="tag tm">${s.payment||s.method||'—'}</span></td>
           <td>${fmtDate(s.date)}</td>
           <td><button class="btn bg xs" onclick="viewSaleInvoice('${s.id}')">🧾</button></td>
         </tr>`).join('')}</tbody>
@@ -3476,7 +4247,15 @@ function saveFeedback(){
 let currentViewingEmployeeId=null;
 function viewEmployee(id){
   currentViewingEmployeeId=id;
-  const e=ls('employees').find(x=>x.id===id);
+  let e=ls('employees').find(x=>x.id===id);
+  if(!e && currentUser?.isSuperAdmin && !_activeOfficeId){
+    const offices=getOffices();
+    for(const o of offices){
+      const emps=lsOffice(o.id,'employees')||[];
+      e=emps.find(x=>x.id===id);
+      if(e){e._officeId=o.id; break;}
+    }
+  }
   if(!e)return;
   document.getElementById('emp-profile-title').textContent='👤 '+e.name+' — '+e.role;
   document.getElementById('emp-profile-edit-btn').onclick=()=>{closeModal('m-emp-profile');editEmployee(id);};
@@ -3597,12 +4376,14 @@ function setMemberView(v){
 }
 
 function renderMembers(){
-  const custs=ls('customers');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  const custs=lsAll('customers').filter(x=>x.isMember||false);
+  const allCusts=lsAll('customers');
   const q=(document.getElementById('mem-srch').value||'').toLowerCase();
   const spF=document.getElementById('mem-sp-filter').value;
   const mF=document.getElementById('mem-mach-filter').value;
 
-  let members=custs.filter(c=>c.isMember).filter(c=>{
+  let members=custs.filter(c=>{
     const matchQ=!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)||(c.city||'').toLowerCase().includes(q);
     const matchSP=!spF||(c.salespersonId===spF||c.salesperson===spF);
     const matchM=!mF||c.machine===mF;
@@ -3709,8 +4490,8 @@ function renderComplaints(){
   // Load saved helpline number
   const hn=document.getElementById('helpline-number');
   if(hn){const saved=ls('helpline_number',['0800-WORKFORCE']);hn.value=saved[0]||'0800-WORKFORCE';}
-  let comps=ls('complaints');
-  // Engineers only see their assigned complaints
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  let comps=lsAll('complaints');
   if(currentUser.role==='engineer') comps=comps.filter(c=>c.assignedId===currentUser.engineerId);
   const q=(document.getElementById('comp-srch').value||'').toLowerCase();
   const stF=document.getElementById('comp-status-filter').value;
@@ -3743,7 +4524,7 @@ function renderComplaints(){
             <span class="tag ${c.status==='Resolved'?'tg':c.status==='In Progress'?'tb':'tr'}">${c.status}</span>
             <span class="tag tm">${c.category||'General'}</span>
           </div>
-          <div style="font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:4px">${c.customer}</div>
+          <div style="font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:4px">${c.customer}${c._officeName?` <span style="padding:1px 6px;border-radius:6px;background:${c._officeColor}18;color:${c._officeColor};font-size:10px;font-weight:700">🏢 ${c._officeName}</span>`:''}</div>
           <div style="font-size:12.5px;color:var(--ink3);margin-bottom:8px">${c.issue}</div>
           <div style="display:flex;align-items:center;gap:16px;font-size:11px;color:var(--muted)">
             <span>📞 ${c.phone}</span>
@@ -3849,7 +4630,8 @@ function deleteComplaint(id){
 
 // ─── OPERATIONS / TASKS ──────────────────────────────────────────────────────
 function renderTasks(){
-  let tasks=ls('tasks');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  let tasks=lsAll('tasks');
   const q=(document.getElementById('task-srch')||{}).value||'';
   const engFilterEl=document.getElementById('task-eng-filter');
   const stFilterEl=document.getElementById('task-status-filter');
@@ -3879,7 +4661,7 @@ function renderTasks(){
   tbody.innerHTML=filtered.map((t,i)=>`
     <tr>
       <td style="font-family:var(--fm);color:var(--muted2)">${i+1}</td>
-      <td><div style="font-weight:700">${t.title}</div>${t.notes?`<div style="font-size:11px;color:var(--muted);margin-top:2px">${t.notes}</div>`:''}</td>
+      <td><div style="font-weight:700">${t.title}${t._officeName?` <span style="padding:1px 6px;border-radius:6px;background:${t._officeColor}18;color:${t._officeColor};font-size:10px;font-weight:700">🏢 ${t._officeName}</span>`:''}</div>${t.notes?`<div style="font-size:11px;color:var(--muted);margin-top:2px">${t.notes}</div>`:''}</td>
       <td>
         <div style="display:flex;align-items:center;gap:6px">
           <div class="av" style="width:24px;height:24px;font-size:8px;background:var(--violet)">${initials(t.assignedTo)}</div>
@@ -4084,18 +4866,20 @@ function hrTab(tab,el){
 }
 
 function renderEmployees(){
-  const emps=ls('employees');
+  const emps=lsAll('employees');
   const q=(document.getElementById('emp-srch').value||'').toLowerCase();
   const dF=document.getElementById('emp-dept-filter').value;
   const rF=document.getElementById('emp-role-filter').value;
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
   let filtered=emps.filter(e=>{
-    return(!q||e.name.toLowerCase().includes(q)||e.phone.includes(q))&&(!dF||e.department===dF)&&(!rF||e.role===rF);
+    return(!q||e.name.toLowerCase().includes(q)||(e.phone||'').includes(q))&&(!dF||e.department===dF)&&(!rF||e.status===rF);
   });
   const tbody=document.getElementById('emp-tbody');
-  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="9"><div class="empty"><div class="eico">👤</div><div class="etit">No employees found</div></div></td></tr>`;return}
+  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="${isSuper?10:9}"><div class="empty"><div class="eico">👤</div><div class="etit">No employees found</div></div></td></tr>`;return}
   tbody.innerHTML=filtered.map(e=>`
     <tr>
       <td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:${avatarColor(e.name)};width:28px;height:28px;font-size:9px">${initials(e.name)}</div><div><div style="font-weight:700">${e.name}</div><div style="font-size:10.5px;color:var(--muted)">${e.email||'—'}</div></div></div></td>
+      ${isSuper?`<td><span style="padding:2px 8px;border-radius:8px;background:${e._officeColor}18;color:${e._officeColor};font-size:10.5px;font-weight:700;white-space:nowrap">🏢 ${e._officeName}</span></td>`:''}
       <td>${e.role}</td>
       <td>${e.department}</td>
       <td>${e.phone}</td>
@@ -4486,9 +5270,9 @@ function renderPOS(){
   // Populate customer dropdown
   const sel=document.getElementById('cart-cust-select');
   if(sel){
-    const custs=ls('customers');
+    const custs=lsAll('customers');
     const cur=sel.value;
-    sel.innerHTML='<option value="">— Walk-in / New Customer —</option>'+custs.map(c=>`<option value="${c.id}">${c.name}${c.isMember?' ⭐':''} — ${c.phone||c.city||''}</option>`).join('');
+    sel.innerHTML='<option value="">— Walk-in / New Customer —</option>'+custs.map(c=>`<option value="${c.id}">${c.name}${c.isMember?' ⭐':''}${c._officeName?' — 🏢 '+c._officeName:' — '+(c.phone||c.city||'')}</option>`).join('');
     if(cur) sel.value=cur;
   }
 }
@@ -4594,28 +5378,61 @@ function filterPOS(cat,el){
 }
 
 function renderProducts(){
-  const prods=ls('products').filter(p=>!posCategory||p.category===posCategory);
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  let prods;
+  if(isSuper){
+    // Aggregate products from all offices, merge by ID and sum stock
+    const offices = getOffices();
+    const prodMap = {};
+    offices.forEach(o=>{
+      const offProds = lsOffice(o.id,'products')||[];
+      offProds.forEach(p=>{
+        if(!prodMap[p.id]){
+          prodMap[p.id] = {...p, _totalStock: p.stock||0, _offices:[{name:o.name,color:o.color,stock:p.stock||0}]};
+        } else {
+          prodMap[p.id]._totalStock += (p.stock||0);
+          prodMap[p.id]._offices.push({name:o.name,color:o.color,stock:p.stock||0});
+        }
+      });
+    });
+    prods = Object.values(prodMap).filter(p=>!posCategory||p.category===posCategory);
+  } else {
+    prods = ls('products').filter(p=>!posCategory||p.category===posCategory);
+  }
   const grid=document.getElementById('pos-products');
   if(!prods.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)"><div style="font-size:32px;margin-bottom:8px">📦</div><div>No products found. Add one with + Product.</div></div>`;return;}
   grid.innerHTML=prods.map(p=>{
-    const oos=p.stock<=0;
+    const stock = isSuper ? p._totalStock : p.stock;
+    const oos=stock<=0;
     return`<div class="pos-product${oos?' pos-product-oos':''}" onclick="${oos?'toast(\'Out of stock\',\'warning\')':'addToCart(\''+p.id+'\')'}" style="${oos?'opacity:.5;cursor:not-allowed;':''}">
       <div class="pos-product-icon">${p.icon||'📦'}</div>
       <div class="pos-product-name">${p.name}</div>
       <div class="pos-product-price">${fmtMoney(p.price)}</div>
       <div style="font-size:10px;margin-top:5px;display:flex;align-items:center;justify-content:center;gap:4px">
-        <span style="background:${oos?'var(--redl)':p.stock<=3?'var(--amberl)':'var(--greenl)'};color:${oos?'var(--red)':p.stock<=3?'var(--amber)':'var(--green)'};padding:2px 7px;border-radius:99px;font-weight:700">${oos?'Out of Stock':'Stock: '+p.stock}</span>
+        <span style="background:${oos?'var(--redl)':stock<=3?'var(--amberl)':'var(--greenl)'};color:${oos?'var(--red)':stock<=3?'var(--amber)':'var(--green)'};padding:2px 7px;border-radius:99px;font-weight:700">${oos?'Out of Stock':isSuper?'Total: '+stock:'Stock: '+stock}</span>
       </div>
+      ${isSuper&&p._offices?`<div style="display:flex;gap:3px;justify-content:center;margin-top:5px;flex-wrap:wrap">${p._offices.map(o=>`<span style="font-size:8.5px;padding:1px 5px;border-radius:6px;background:${o.color}18;color:${o.color};font-weight:700" title="${o.name}: ${o.stock} in stock">${o.name.split(' ')[0]}:${o.stock}</span>`).join('')}</div>`:''}
       <div style="display:flex;gap:4px;justify-content:center;margin-top:6px" onclick="event.stopPropagation()">
-        <button class="btn bg xs" onclick="editProduct('${p.id}')" style="font-size:10px;padding:3px 7px">✏️</button>
-        <button class="btn bd xs" onclick="deleteProduct('${p.id}')" style="font-size:10px;padding:3px 7px">🗑</button>
+        ${isSuper?'':`<button class="btn bg xs" onclick="editProduct('${p.id}')" style="font-size:10px;padding:3px 7px">✏️</button>
+        <button class="btn bd xs" onclick="deleteProduct('${p.id}')" style="font-size:10px;padding:3px 7px">🗑</button>`}
       </div>
     </div>`;
   }).join('');
 }
 
 function addToCart(id){
-  const p=ls('products').find(x=>x.id===id);
+  let p;
+  if(currentUser?.isSuperAdmin && !_activeOfficeId){
+    // In super admin global view, find product from any office
+    const offices = getOffices();
+    for(const o of offices){
+      const offProds = lsOffice(o.id,'products')||[];
+      const found = offProds.find(x=>x.id===id);
+      if(found && found.stock > 0){ p = found; break; }
+    }
+  } else {
+    p = ls('products').find(x=>x.id===id);
+  }
   if(!p)return;
   const existing=cart.find(i=>i.id===id);
   if(existing){existing.qty++}else{cart.push({...p,qty:1})}
@@ -4839,13 +5656,30 @@ function printInvoice(){
 
 // Also add "View Invoice" button in recent sales table
 function viewSaleInvoice(saleId){
-  const sale=ls('pos_sales').find(s=>s.id===saleId);
-  if(!sale)return;
-  // Reconstruct items from snapshot or parse from string
-  const items=sale.cartSnapshot||sale.items.split(', ').map(s=>{
-    const m=s.match(/^(.+)\((\d+)\)$/);
-    return m?{name:m[1],qty:parseInt(m[2]),price:0,icon:'📦',category:''}:{name:s,qty:1,price:0,icon:'📦',category:''};
-  });
+  let sale=ls('pos_sales').find(s=>s.id===saleId);
+  // If super admin in global view, search across all offices
+  if(!sale && currentUser?.isSuperAdmin && !_activeOfficeId){
+    const offices=getOffices();
+    for(const o of offices){
+      const sales=lsOffice(o.id,'pos_sales')||[];
+      sale=sales.find(s=>s.id===saleId);
+      if(sale) break;
+    }
+  }
+  if(!sale){toast('Invoice not found','warning');return;}
+  let items;
+  if(sale.cartSnapshot && Array.isArray(sale.cartSnapshot)){
+    items = sale.cartSnapshot;
+  } else if(Array.isArray(sale.items)){
+    items = sale.items.map(i=>({name:i.name||'Item',qty:i.qty||1,price:i.price||0,icon:i.icon||'📦',category:i.category||''}));
+  } else if(typeof sale.items === 'string'){
+    items = sale.items.split(', ').map(s=>{
+      const m=s.match(/^(.+)\((\d+)\)$/);
+      return m?{name:m[1].trim(),qty:parseInt(m[2]),price:0,icon:'📦',category:''}:{name:s,qty:1,price:0,icon:'📦',category:''};
+    });
+  } else {
+    items = [{name:'Item',qty:1,price:sale.total||0,icon:'📦',category:''}];
+  }
   showInvoice({...sale,items});
 }
 
@@ -4891,18 +5725,21 @@ function deleteProduct(id){
 }
 
 function renderPOSSales(){
-  const sales=ls('pos_sales');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  const sales=lsAll('pos_sales');
   const tbody=document.getElementById('pos-sales-tbody');
   if(!sales.length){tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">No sales yet</td></tr>`;return}
-  tbody.innerHTML=sales.slice(0,20).map(s=>`<tr>
-    <td style="font-family:var(--fm);font-size:11px">${s.id}</td>
-    <td style="font-weight:600">${s.customer}</td>
-    <td style="font-size:11.5px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.items}</td>
+  tbody.innerHTML=sales.slice(0,20).map(s=>{
+    const itemsStr = typeof s.items === 'string' ? s.items : (Array.isArray(s.items) ? s.items.map(i=>i.name+'('+i.qty+')').join(', ') : '—');
+    return `<tr>
+    <td style="font-family:var(--fm);font-size:11px">${s.saleId||s.id}</td>
+    <td style="font-weight:600">${s.customer}${s._officeName?`<br><span style="padding:1px 6px;border-radius:6px;background:${s._officeColor}18;color:${s._officeColor};font-size:9.5px;font-weight:700">🏢 ${s._officeName}</span>`:''}</td>
+    <td style="font-size:11.5px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${itemsStr}</td>
     <td style="font-weight:700;color:var(--green);font-family:var(--fm)">${fmtMoney(s.total)}</td>
-    <td><span class="tag tm">${s.payment}</span></td>
+    <td><span class="tag tm">${s.payment||s.method||'—'}</span></td>
     <td style="font-size:11.5px;color:var(--muted)">${fmtDate(s.date)}</td>
     <td><button class="btn bg xs" onclick="viewSaleInvoice('${s.id}')">🧾 Invoice</button></td>
-  </tr>`).join('');
+  </tr>`}).join('');
 }
 
 // ─── EDIT CUSTOMER ───────────────────────────────────────────────────────────
@@ -4963,7 +5800,9 @@ function saveCustomer(){
   };
 
   const custs=ls('customers');
+  let wasEditing = false;
   if(editingCustomerId){
+    wasEditing = true;
     const idx=custs.findIndex(c=>c.id===editingCustomerId);
     if(idx>-1){custs[idx]={...custs[idx],...custData};}
     editingCustomerId=null;
@@ -4986,7 +5825,7 @@ function saveCustomer(){
   resetForm(['c-name','c-phone','c-email','c-city','c-cnic','c-addr','c-price','c-advance','c-notes']);
   renderCustomers();
   updateNavBadges();
-  const wasEditingCust=editingCustomerId!==null;
+  const wasEditingCust=wasEditing;
   editingCustomerId=null;
   toast(`Customer "${name}" ${wasEditingCust?'updated':'added'}${isMember&&!wasEditingCust?' — ⭐ enrolled as Member!':''}`,'success');
 }
@@ -5020,7 +5859,9 @@ function saveEmployee(){
   if(!name||!phone){toast('Name and phone required','warning');return}
   const empData={name,phone,email:document.getElementById('emp-email').value,cnic:document.getElementById('emp-cnic').value,role:document.getElementById('emp-role-field').value,department:document.getElementById('emp-dept-field').value,salary:parseFloat(document.getElementById('emp-salary').value)||0,joinDate:document.getElementById('emp-join').value,expertise:document.getElementById('emp-expertise').value,username:document.getElementById('emp-username').value,password:document.getElementById('emp-password').value,status:document.getElementById('emp-status-field').value};
   const emps=ls('employees');
+  let wasEditingEmp = false;
   if(editingEmployeeId){
+    wasEditingEmp = true;
     const idx=emps.findIndex(e=>e.id===editingEmployeeId);
     if(idx>-1) emps[idx]={...emps[idx],...empData};
     editingEmployeeId=null;
@@ -5033,9 +5874,8 @@ function saveEmployee(){
   document.querySelector('#m-add-emp .mft .btn.bp').textContent='Save Employee';
   closeModal('m-add-emp');
   resetForm(['emp-name','emp-phone','emp-email','emp-cnic','emp-salary','emp-expertise','emp-username','emp-password']);
-  const wasEditing=editingEmployeeId!==null;
   editingEmployeeId=null;
-  renderEmployees();toast(`Employee ${wasEditing?'updated':'added'}`,'success');
+  renderEmployees();toast(`Employee ${wasEditingEmp?'updated':'added'}`,'success');
 }
 
 // ─── CSV EXPORT ──────────────────────────────────────────────────────────────
@@ -5072,12 +5912,15 @@ function exportEmployees(){
 function renderAccessTab(){
   const emps = ls('employees');
   const q = (document.getElementById('access-srch')||{}).value?.toLowerCase()||'';
-  const rF = (document.getElementById('access-role-filter')||{}).value||'';
+  const dF = (document.getElementById('access-role-filter')||{}).value||'';   // now = department
+  const lF = (document.getElementById('access-login-filter')||{}).value||''; // login set/notset
 
   const filtered = emps.filter(e=>{
     const matchQ = !q || e.name.toLowerCase().includes(q) || (e.username||'').toLowerCase().includes(q) || e.role.toLowerCase().includes(q);
-    const matchR = !rF || e.role === rF;
-    return matchQ && matchR;
+    const matchD = !dF || e.department === dF;
+    const hasLogin = !!(e.username && e.password);
+    const matchL = !lF || (lF==='set' ? hasLogin : !hasLogin);
+    return matchQ && matchD && matchL;
   });
 
   const tbody = document.getElementById('access-tbody');
@@ -5313,6 +6156,7 @@ function exportCredentials(){
   toast('Note: passwords are not exported for security.','info');
 }
 
+let _readNotifs = new Set();
 function toggleNotifPanel(btn){
   const existing=document.getElementById('notif-panel');
   if(existing){existing.remove();return;}
@@ -5321,36 +6165,177 @@ function toggleNotifPanel(btn){
   const reimbs=ls('reimbursements').filter(r=>r.status==='Pending');
   const leaves=ls('leaves').filter(l=>l.status==='Pending');
   const all=[
-    ...comps.map(c=>({icon:'📞',color:'#dc2626',label:`Open complaint: ${c.ticket}`,sub:c.customer,action:"nav('helpline',document.getElementById('sb-helpline'))"})),
-    ...tasks.map(t=>({icon:'📋',color:'#d97706',label:`Pending task: ${t.title}`,sub:t.assignedTo,action:"nav('operations',document.getElementById('sb-operations'))"})),
-    ...reimbs.map(r=>({icon:'💸',color:'#7c3aed',label:`Payment pending: ${r.refNo}`,sub:fmtMoney(r.amount)+' — '+r.clientName,action:"nav('reimbursement',document.getElementById('sb-reimbursement'))"})),
-    ...leaves.map(l=>({icon:'🏖️',color:'#2563eb',label:`Leave request: ${l.empName}`,sub:l.type+' · '+l.days+' days',action:"nav('hr',document.getElementById('sb-hr'))"})),
+    ...comps.map(c=>({id:'c_'+c.id,icon:'📞',color:'#dc2626',label:`Open complaint: ${c.ticket}`,sub:c.customer,action:"nav('helpline',document.getElementById('sb-helpline'))"})),
+    ...tasks.map(t=>({id:'t_'+t.id,icon:'📋',color:'#d97706',label:`Pending task: ${t.title}`,sub:t.assignedTo,action:"nav('operations',document.getElementById('sb-operations'))"})),
+    ...reimbs.map(r=>({id:'r_'+r.id,icon:'💸',color:'#7c3aed',label:`Payment pending: ${r.refNo}`,sub:fmtMoney(r.amount)+' — '+r.clientName,action:"nav('reimbursement',document.getElementById('sb-reimbursement'))"})),
+    ...leaves.map(l=>({id:'l_'+l.id,icon:'🏖️',color:'#2563eb',label:`Leave request: ${l.empName}`,sub:l.type+' · '+l.days+' days',action:"nav('hr',document.getElementById('sb-hr'))"})),
   ];
+  const unread = all.filter(n=>!_readNotifs.has(n.id));
   const panel=document.createElement('div');
   panel.id='notif-panel';
-  panel.style.cssText='position:fixed;top:64px;right:16px;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.14);z-index:999;width:360px;max-height:440px;overflow-y:auto';
+  panel.style.cssText='position:fixed;top:64px;right:16px;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.14);z-index:999;width:380px;max-height:480px;overflow:hidden;display:flex;flex-direction:column';
   panel.innerHTML=`
-    <div style="padding:14px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between">
-      <div style="font-weight:700;font-size:14px;color:var(--ink)">🔔 Notifications <span style="background:#dc2626;color:#fff;border-radius:99px;font-size:10px;padding:1px 7px;margin-left:4px">${all.length}</span></div>
-      <span onclick="document.getElementById('notif-panel').remove()" style="cursor:pointer;color:var(--muted);font-size:18px;line-height:1">×</span>
+    <div style="padding:14px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+      <div style="font-weight:700;font-size:14px;color:var(--ink)">🔔 Notifications ${unread.length>0?`<span style="background:#dc2626;color:#fff;border-radius:99px;font-size:10px;padding:1px 7px;margin-left:4px">${unread.length}</span>`:''}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        ${unread.length>0?`<button onclick="markAllNotifsRead()" style="background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--brand);cursor:pointer;white-space:nowrap;transition:all .15s" onmouseover="this.style.background='var(--bluell)'" onmouseout="this.style.background='none'">✓ Mark all read</button>`:''}
+        <span onclick="document.getElementById('notif-panel').remove()" style="cursor:pointer;color:var(--muted);font-size:18px;line-height:1;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:background .12s" onmouseover="this.style.background='var(--redl)'" onmouseout="this.style.background=''">×</span>
+      </div>
     </div>
-    <div style="padding:8px">
-      ${all.length===0?`<div style="text-align:center;padding:24px;color:var(--muted)"><div style="font-size:28px;margin-bottom:8px">✅</div><div style="font-size:13px">All caught up!</div></div>`:
-        all.map(n=>`<div onclick="${n.action};document.getElementById('notif-panel')?.remove()"
-          style="display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:background .12s;border-bottom:1px solid var(--line2)"
-          onmouseover="this.style.background='var(--canvas)'" onmouseout="this.style.background=''">
+    <div style="overflow-y:auto;flex:1;padding:6px">
+      ${all.length===0?`<div style="text-align:center;padding:32px;color:var(--muted)"><div style="font-size:32px;margin-bottom:10px">✅</div><div style="font-size:13px;font-weight:600">All caught up!</div><div style="font-size:11.5px;color:var(--muted2);margin-top:4px">No pending items right now</div></div>`:
+        all.map(n=>{
+          const isRead = _readNotifs.has(n.id);
+          const bgDefault = isRead ? '' : 'rgba(79,70,229,.03)';
+          return `<div onclick="_readNotifs.add('${n.id}');${n.action};document.getElementById('notif-panel')?.remove();_updateNotifDot()"
+          style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all .12s;margin-bottom:2px;${isRead?'opacity:.55;':''}background:${bgDefault}"
+          onmouseover="this.style.background='var(--canvas)'" onmouseout="this.style.background='${bgDefault}'">
           <div style="font-size:20px;width:26px;flex-shrink:0;text-align:center;margin-top:1px">${n.icon}</div>
           <div style="flex:1;min-width:0">
-            <div style="font-size:12.5px;font-weight:600;color:var(--ink)">${n.label}</div>
+            <div style="font-size:12.5px;font-weight:${isRead?'500':'600'};color:var(--ink)">${n.label}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n.sub}</div>
           </div>
-          <div style="width:8px;height:8px;border-radius:50%;background:${n.color};flex-shrink:0;margin-top:4px"></div>
-        </div>`).join('')
+          ${isRead?'':`<div style="width:8px;height:8px;border-radius:50%;background:${n.color};flex-shrink:0;margin-top:6px"></div>`}
+        </div>`}).join('')
       }
     </div>`;
   document.body.appendChild(panel);
   setTimeout(()=>{
     function outside(e){if(!panel.contains(e.target)&&e.target.id!=='notif-btn'&&!btn.contains(e.target)){panel.remove();document.removeEventListener('click',outside);}}
+    document.addEventListener('click',outside);
+  },100);
+}
+
+function markAllNotifsRead(){
+  const comps=ls('complaints').filter(c=>c.status==='Open');
+  const tasks=ls('tasks').filter(t=>t.status==='Pending');
+  const reimbs=ls('reimbursements').filter(r=>r.status==='Pending');
+  const leaves=ls('leaves').filter(l=>l.status==='Pending');
+  comps.forEach(c=>_readNotifs.add('c_'+c.id));
+  tasks.forEach(t=>_readNotifs.add('t_'+t.id));
+  reimbs.forEach(r=>_readNotifs.add('r_'+r.id));
+  leaves.forEach(l=>_readNotifs.add('l_'+l.id));
+  _updateNotifDot();
+  document.getElementById('notif-panel')?.remove();
+  toast('All notifications marked as read','success');
+}
+
+function _updateNotifDot(){
+  const comps=ls('complaints').filter(c=>c.status==='Open');
+  const tasks=ls('tasks').filter(t=>t.status==='Pending');
+  const reimbs=ls('reimbursements').filter(r=>r.status==='Pending');
+  const leaves=ls('leaves').filter(l=>l.status==='Pending');
+  const all=[...comps.map(c=>'c_'+c.id),...tasks.map(t=>'t_'+t.id),...reimbs.map(r=>'r_'+r.id),...leaves.map(l=>'l_'+l.id)];
+  const unread=all.filter(id=>!_readNotifs.has(id)).length;
+  const dot=document.getElementById('notif-dot');
+  if(dot) dot.style.display=unread>0?'':'none';
+}
+
+// ─── CALENDAR PANEL ─────────────────────────────────────────────────────────
+let _calMonth, _calYear;
+function toggleCalendarPanel(btn){
+  const existing=document.getElementById('calendar-panel');
+  if(existing){existing.remove();return;}
+  const now=new Date();
+  _calMonth=now.getMonth(); _calYear=now.getFullYear();
+  _renderCalendar(btn);
+}
+
+function _renderCalendar(btn){
+  document.getElementById('calendar-panel')?.remove();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const firstDay=new Date(_calYear,_calMonth,1).getDay();
+  const daysInMonth=new Date(_calYear,_calMonth+1,0).getDate();
+  const prevDays=new Date(_calYear,_calMonth,0).getDate();
+  const today=new Date(); const todayD=today.getDate(); const todayM=today.getMonth(); const todayY=today.getFullYear();
+
+  // Gather events from data
+  const tasks=ls('tasks'); const comps=ls('complaints'); const leaves=ls('leaves');
+  const eventDays={};
+  tasks.forEach(t=>{if(t.dueDate){const d=new Date(t.dueDate);if(d.getMonth()===_calMonth&&d.getFullYear()===_calYear){const day=d.getDate();if(!eventDays[day])eventDays[day]=[];eventDays[day].push({type:'task',label:t.title,color:'var(--violet)'});}}});
+  comps.forEach(c=>{if(c.dueDate){const d=new Date(c.dueDate);if(d.getMonth()===_calMonth&&d.getFullYear()===_calYear){const day=d.getDate();if(!eventDays[day])eventDays[day]=[];eventDays[day].push({type:'complaint',label:c.ticket+' — '+c.customer,color:'var(--red)'});}}});
+  leaves.forEach(l=>{if(l.from){const d=new Date(l.from);if(d.getMonth()===_calMonth&&d.getFullYear()===_calYear){const day=d.getDate();if(!eventDays[day])eventDays[day]=[];eventDays[day].push({type:'leave',label:l.empName+' — '+l.type,color:'var(--blue)'});}}});
+
+  let cells='';
+  for(let i=0;i<firstDay;i++) cells+=`<div style="padding:6px;text-align:center;font-size:11px;color:var(--muted2)">${prevDays-firstDay+i+1}</div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const isToday=d===todayD&&_calMonth===todayM&&_calYear===todayY;
+    const hasEvents=eventDays[d];
+    cells+=`<div style="padding:4px 2px;text-align:center;font-size:11.5px;font-weight:${isToday?'800':'500'};color:${isToday?'#fff':'var(--ink)'};background:${isToday?'linear-gradient(135deg,#4f46e5,#7c3aed)':'transparent'};border-radius:8px;cursor:${hasEvents?'pointer':'default'};position:relative;transition:background .12s" ${hasEvents?`onmouseover="this.style.background='${isToday?'':'var(--bluell)'}'" onmouseout="this.style.background='${isToday?'linear-gradient(135deg,#4f46e5,#7c3aed)':''}'" title="${hasEvents.map(e=>e.label).join('\\n')}"`:''}>${d}${hasEvents?`<div style="display:flex;gap:2px;justify-content:center;margin-top:1px">${hasEvents.slice(0,3).map(e=>`<div style="width:4px;height:4px;border-radius:50%;background:${e.color}"></div>`).join('')}</div>`:''}</div>`;
+  }
+  const remaining=42-(firstDay+daysInMonth);
+  for(let i=1;i<=remaining;i++) cells+=`<div style="padding:6px;text-align:center;font-size:11px;color:var(--muted2)">${i}</div>`;
+
+  // Upcoming events list
+  const upcoming=[];
+  Object.entries(eventDays).sort((a,b)=>+a[0]-+b[0]).forEach(([day,evts])=>{
+    if(+day>=todayD||_calMonth>todayM||_calYear>todayY) evts.forEach(e=>upcoming.push({...e,day:+day}));
+  });
+
+  const panel=document.createElement('div');
+  panel.id='calendar-panel';
+  panel.style.cssText='position:fixed;top:64px;right:60px;background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(0,0,0,.14);z-index:999;width:340px;overflow:hidden';
+  panel.innerHTML=`
+    <div style="padding:14px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between">
+      <button onclick="_calMonth--;if(_calMonth<0){_calMonth=11;_calYear--}_renderCalendar(document.getElementById('calendar-btn'))" style="background:none;border:1px solid var(--line);border-radius:8px;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .12s" onmouseover="this.style.borderColor='var(--brand)';this.style.color='var(--brand)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--muted)'">‹</button>
+      <div style="font-family:var(--fh);font-weight:700;font-size:14px;color:var(--ink)">${months[_calMonth]} ${_calYear}</div>
+      <button onclick="_calMonth++;if(_calMonth>11){_calMonth=0;_calYear++}_renderCalendar(document.getElementById('calendar-btn'))" style="background:none;border:1px solid var(--line);border-radius:8px;width:28px;height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .12s" onmouseover="this.style.borderColor='var(--brand)';this.style.color='var(--brand)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--muted)'">›</button>
+    </div>
+    <div style="padding:8px 12px">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-bottom:4px">
+        ${days.map(d=>`<div style="text-align:center;font-size:10px;font-weight:700;color:var(--muted);padding:4px;text-transform:uppercase;letter-spacing:.5px">${d}</div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">${cells}</div>
+    </div>
+    ${upcoming.length?`<div style="padding:8px 14px 14px;border-top:1px solid var(--line2);max-height:140px;overflow-y:auto">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">Upcoming</div>
+      ${upcoming.slice(0,5).map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line2)">
+        <div style="width:6px;height:6px;border-radius:50%;background:${e.color};flex-shrink:0"></div>
+        <div style="flex:1;min-width:0;font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.label}</div>
+        <span style="font-size:10px;color:var(--muted);font-weight:700;flex-shrink:0">${months[_calMonth].slice(0,3)} ${e.day}</span>
+      </div>`).join('')}
+    </div>`:''}`;
+  document.body.appendChild(panel);
+  setTimeout(()=>{
+    function outside(e){if(!panel.contains(e.target)&&e.target.id!=='calendar-btn'){panel.remove();document.removeEventListener('click',outside);}}
+    document.addEventListener('click',outside);
+  },100);
+}
+
+// ─── USER MENU ──────────────────────────────────────────────────────────────
+function toggleUserMenu(btn){
+  const existing=document.getElementById('user-menu-drop');
+  if(existing){existing.remove();return;}
+  const menu=document.createElement('div');
+  menu.id='user-menu-drop';
+  menu.style.cssText='position:fixed;top:64px;right:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.14);z-index:999;width:220px;overflow:hidden';
+  menu.innerHTML=`
+    <div style="padding:14px 16px;border-bottom:1px solid var(--line2);background:var(--canvas)">
+      <div style="font-weight:700;font-size:13px;color:var(--ink)">${currentUser?.name||'User'}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">${currentUser?.officeName||({admin:'Administrator',engineer:'Field Engineer',sales:'Salesperson',helpline:'Helpline Staff',superadmin:'Super Admin'}[currentUser?.role]||'')}</div>
+    </div>
+    <div style="padding:6px">
+      <div onclick="document.getElementById('user-menu-drop').remove();nav('dashboard',document.getElementById('sb-dashboard'))"
+        style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:8px;transition:background .12s"
+        onmouseover="this.style.background='var(--canvas)'" onmouseout="this.style.background=''">
+        📊 Dashboard
+      </div>
+      <div onclick="document.getElementById('user-menu-drop').remove();nav('hr',document.getElementById('sb-hr'))"
+        style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:8px;transition:background .12s"
+        onmouseover="this.style.background='var(--canvas)'" onmouseout="this.style.background=''">
+        👤 My Profile
+      </div>
+      <div style="height:1px;background:var(--line2);margin:4px 8px"></div>
+      <div onclick="document.getElementById('user-menu-drop').remove();doLogout()"
+        style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--red);font-weight:600;display:flex;align-items:center;gap:8px;transition:background .12s"
+        onmouseover="this.style.background='var(--redl)'" onmouseout="this.style.background=''">
+        ⎋ Sign Out
+      </div>
+    </div>`;
+  document.body.appendChild(menu);
+  setTimeout(()=>{
+    function outside(e){if(!menu.contains(e.target)&&!btn.contains(e.target)){menu.remove();document.removeEventListener('click',outside);}}
     document.addEventListener('click',outside);
   },100);
 }
@@ -5461,8 +6446,8 @@ function posTab(tab, el){
 
 // ─── REIMBURSEMENT ───────────────────────────────────────────────────────────
 function renderReimbursements(){
-  // Ensure demo data exists even if seed was skipped
-  let reimbs = ls('reimbursements');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  let reimbs = lsAll('reimbursements');
   if(!reimbs || !reimbs.length){
     reimbs = [
       {id:'rmb1',refNo:'RMB-0001',clientName:'Muhammad Arif',amount:150000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4451',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-04-02',status:'Cleared',clearedDate:'2026-04-03',notes:'First installment cheque for CNC Plasma Cutter'},
@@ -6202,8 +7187,283 @@ function exportInstallments(){
   exportCSV(data,'InstallmentPlans',['PlanID','Customer','Machine','TotalPrice','DownPayment','Monthly','Months','TotalPaid','Outstanding','Status','StartDate','Salesperson']);
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// OFFICE MANAGEMENT — SUPER ADMIN
+// ═══════════════════════════════════════════════════════════════════
+
+function renderOfficesPage(){
+  _renderOfficeKPIs();
+  _renderViewingBanner();
+  _renderOfficeCards();
+}
+
+// ── KPI strip across all offices ─────────────────────────────────
+function _renderOfficeKPIs(){
+  const strip = document.getElementById('offices-kpi');
+  if(!strip) return;
+  const offices = getOffices();
+  let totalEmps=0, totalCusts=0, totalSales=0, totalRev=0;
+  offices.forEach(o=>{
+    totalEmps  += (lsOffice(o.id,'employees')||[]).length;
+    totalCusts += (lsOffice(o.id,'customers')||[]).length;
+    const sales = lsOffice(o.id,'pos_sales')||[];
+    totalSales += sales.length;
+    totalRev   += sales.reduce((s,x)=>s+(parseFloat(x.total)||0),0);
+  });
+  strip.innerHTML=`
+    <div class="kc"><div class="kt"><span class="klbl">Total Offices</span><div class="kico" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">🏢</div></div><div class="kval">${offices.length}</div><div class="ksub">Active locations</div></div>
+    <div class="kc"><div class="kt"><span class="klbl">Total Employees</span><div class="kico" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">👥</div></div><div class="kval" style="color:var(--blue)">${totalEmps}</div><div class="ksub">All offices combined</div></div>
+    <div class="kc"><div class="kt"><span class="klbl">Total Customers</span><div class="kico" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">🤝</div></div><div class="kval" style="color:var(--green)">${totalCusts}</div><div class="ksub">All offices combined</div></div>
+    <div class="kc"><div class="kt"><span class="klbl">Total Sales</span><div class="kico" style="background:linear-gradient(135deg,#fef9c3,#fef08a)">🛒</div></div><div class="kval" style="color:var(--gold)">${totalSales}</div><div class="ksub">All offices combined</div></div>
+    <div class="kc"><div class="kt"><span class="klbl">Total Revenue</span><div class="kico" style="background:linear-gradient(135deg,#dcfce7,#d1fae5)">💰</div></div><div class="kval" style="color:var(--green);font-size:18px">${fmtMoney(totalRev)}</div><div class="ksub">Combined revenue</div></div>
+  `;
+}
+
+// ── "Currently viewing" banner ────────────────────────────────────
+function _renderViewingBanner(){
+  const el = document.getElementById('offices-viewing-banner');
+  if(!el) return;
+  const offices = getOffices();
+  const activeOff = offices.find(o=>o.id===_activeOfficeId);
+  if(activeOff){
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:12px;margin-bottom:20px;border:2px solid ${activeOff.color}40;background:${activeOff.color}10">
+        <div style="width:12px;height:12px;border-radius:50%;background:${activeOff.color};flex-shrink:0;animation:pulse 2s infinite;box-shadow:0 0 8px ${activeOff.color}80"></div>
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:13px;color:${activeOff.color}">Currently viewing: ${activeOff.name} — ${activeOff.city}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">All pages (Dashboard, HR, POS etc.) are showing data from this office only</div>
+        </div>
+        <button class="btn bg sm" onclick="superAdminSwitchOffice(null)">🌐 Back to All Offices View</button>
+      </div>`;
+  } else {
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:12px;margin-bottom:20px;border:2px solid rgba(5,150,105,.25);background:linear-gradient(135deg,rgba(220,252,231,.4),rgba(209,250,229,.4))">
+        <div style="width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#34d399,#059669);flex-shrink:0"></div>
+        <div><div style="font-weight:800;font-size:13px;color:var(--green)">🌐 Viewing: All Offices (Global Mode)</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Click "Enter Office" on any card below to view and manage that office's data</div></div>
+      </div>`;
+  }
+}
+
+// ── Office cards ──────────────────────────────────────────────────
+function _renderOfficeCards(){
+  const grid = document.getElementById('offices-grid');
+  if(!grid) return;
+  const offices = getOffices();
+  if(!offices.length){
+    grid.innerHTML='<div class="empty"><div class="eico">🏢</div><div class="etit">No offices yet</div><div class="esub">Create your first office to get started</div></div>';
+    return;
+  }
+
+  grid.innerHTML = offices.map(o=>{
+    const emps   = lsOffice(o.id,'employees')||[];
+    const custs  = lsOffice(o.id,'customers')||[];
+    const sales  = lsOffice(o.id,'pos_sales')||[];
+    const rev    = sales.reduce((s,x)=>s+(parseFloat(x.total)||0),0);
+    const isActive = _activeOfficeId===o.id;
+    const activeEmps = emps.filter(e=>e.status==='Active').length;
+
+    return `
+    <div class="card" style="padding:0;overflow:hidden;border-top:4px solid ${o.color};${isActive?`box-shadow:0 0 0 2px ${o.color},0 8px 32px ${o.color}30`:''}">
+      <!-- Card Header -->
+      <div style="padding:18px 20px;display:flex;align-items:center;gap:14px">
+        <div style="width:50px;height:50px;border-radius:14px;background:${o.color}18;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:2px solid ${o.color}35">🏢</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-family:var(--fh);font-weight:800;font-size:15px;color:var(--ink)">${o.name}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">📍 ${o.city}${o.address?` · ${o.address}`:''}</div>
+          ${isActive?`<span style="display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 8px;border-radius:99px;background:${o.color}20;color:${o.color};font-size:10px;font-weight:700"><span style="width:6px;height:6px;border-radius:50%;background:${o.color};animation:pulse 2s infinite"></span>Currently Viewing</span>`:''}
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn bg xs" onclick="openEditOffice('${o.id}')" title="Edit">✏️</button>
+          <button class="btn bd xs" onclick="confirmDeleteOffice('${o.id}')" title="Delete">🗑</button>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)">
+        ${[
+          {icon:'👤',val:emps.length,   sub:'Employees',  col:activeEmps>0?'var(--blue)':'var(--ink)'},
+          {icon:'🤝',val:custs.length,  sub:'Customers',  col:'var(--green)'},
+          {icon:'🛒',val:sales.length,  sub:'Sales',      col:'var(--brand)'},
+          {icon:'✅',val:activeEmps,    sub:'Active Staff',col:'var(--green)'},
+        ].map(s=>`
+          <div style="padding:14px 10px;text-align:center;border-right:1px solid var(--line2)">
+            <div style="font-size:18px">${s.icon}</div>
+            <div style="font-family:var(--fh);font-size:20px;font-weight:800;color:${s.col};margin:3px 0">${s.val}</div>
+            <div style="font-size:10.5px;color:var(--muted)">${s.sub}</div>
+          </div>`).join('')}
+      </div>
+
+      <!-- Revenue + Credentials + Actions -->
+      <div style="padding:14px 20px;background:var(--canvas2);border-top:1px solid var(--line2)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div style="font-size:10.5px;color:var(--muted);margin-bottom:2px">Total Revenue</div>
+            <div style="font-family:var(--fh);font-size:17px;font-weight:800;color:var(--green)">${fmtMoney(rev)}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:10.5px;color:var(--muted);margin-bottom:4px">Admin Login</div>
+            <div style="font-family:var(--fm);font-size:11px;background:var(--canvas3,var(--canvas));padding:4px 10px;border-radius:8px;border:1px solid var(--line)">
+              <span style="color:var(--brand);font-weight:700">${o.adminUser}</span>
+              <span style="color:var(--muted);margin:0 4px">/</span>
+              <span style="color:var(--ink3)">${o.adminPass}</span>
+            </div>
+          </div>
+        </div>
+        <!-- Action Buttons -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn bp sm" onclick="superAdminSwitchOffice('${o.id}')" style="${isActive?'opacity:.5;pointer-events:none':''}">
+            ${isActive?'✅ Active View':'👁 Enter Office'}
+          </button>
+          <button class="btn bg sm" onclick="openOfficeEmployees('${o.id}')">👥 Manage Staff</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── Super Admin switches into an office (or back to global) ──────
+function superAdminSwitchOffice(officeId){
+  _activeOfficeId = officeId;
+  const offices = getOffices();
+  const off = offices.find(o=>o.id===officeId);
+
+  // Update office chip in topbar
+  document.getElementById('office-chip')?.remove();
+  const chip = document.createElement('div');
+  chip.id = 'office-chip';
+  chip.style.cssText = `display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid;transition:all .2s`;
+
+  if(off){
+    chip.style.background   = off.color+'18';
+    chip.style.color        = off.color;
+    chip.style.borderColor  = off.color+'40';
+    chip.innerHTML = `🏢 ${off.name}`;
+    chip.title = 'Currently viewing '+off.name+' — click to go to Offices page';
+    chip.onclick = ()=>nav('offices', document.getElementById('sb-offices'));
+    // Update top color bar
+    const banner = document.getElementById('office-banner');
+    if(banner) banner.style.background = off.color;
+    // Show "← All Offices" return button
+    const retBtn = document.getElementById('return-super-btn');
+    if(retBtn) retBtn.style.display = 'inline-flex';
+    toast(`Now viewing: ${off.name} (${off.city})`, 'info');
+  } else {
+    chip.style.background  = 'linear-gradient(135deg,#dcfce7,#d1fae5)';
+    chip.style.color       = '#059669';
+    chip.style.borderColor = 'rgba(5,150,105,.25)';
+    chip.innerHTML = '🌐 All Offices';
+    chip.title = 'Super Admin — viewing all offices';
+    chip.onclick = ()=>nav('offices', document.getElementById('sb-offices'));
+    // Update top color bar back to rainbow
+    const banner = document.getElementById('office-banner');
+    if(banner) banner.style.background = 'linear-gradient(90deg,#4f46e5,#0891b2,#059669,#d97706,#dc2626)';
+    // Hide return button
+    const retBtn = document.getElementById('return-super-btn');
+    if(retBtn) retBtn.style.display = 'none';
+    toast('Returned to Super Admin — all offices view', 'success');
+  }
+
+  const topCur = document.getElementById('top-cur');
+  if(topCur) topCur.after(chip);
+
+  // Seed demo data for this office if needed
+  if(_activeOfficeId) seedDemoData();
+
+  // Re-render offices page with updated state
+  renderOfficesPage();
+
+  // Navigate to dashboard so data refreshes for the new office context
+  nav('dashboard', document.getElementById('sb-dashboard'));
+}
+
+// ── Open employee manager for a specific office ───────────────────
+function openOfficeEmployees(officeId){
+  superAdminSwitchOffice(officeId);
+  setTimeout(()=>nav('hr', document.getElementById('sb-hr')), 200);
+}
+
+// ── Save new office ───────────────────────────────────────────────
+function saveNewOffice(){
+  const id      = (document.getElementById('off-id').value||'').trim();
+  const name    = document.getElementById('off-name').value.trim();
+  const city    = document.getElementById('off-city').value.trim();
+  const color   = document.getElementById('off-color').value;
+  const address = document.getElementById('off-address').value.trim();
+  const phone   = document.getElementById('off-phone').value.trim();
+  const user    = document.getElementById('off-user').value.trim();
+  const pass    = document.getElementById('off-pass').value.trim();
+
+  if(!id)   { toast('Office ID is required','warning'); return; }
+  if(!name) { toast('Office name is required','warning'); return; }
+  if(!city) { toast('City is required','warning'); return; }
+  if(!user||!pass){ toast('Admin username and password required','warning'); return; }
+
+  const offices = getOffices();
+  if(offices.find(o=>o.id===id)){ toast('Office ID already exists — use a unique ID','warning'); return; }
+
+  offices.push({id,name,city,color,address,phone,adminUser:user,adminPass:pass});
+  saveOffices(offices);
+  closeModal('m-add-office');
+  ['off-id','off-name','off-city','off-address','off-phone','off-user','off-pass'].forEach(i=>{ const el=document.getElementById(i); if(el) el.value=''; });
+  renderOfficesPage();
+  toast(`Office "${name}" created successfully ✅`, 'success');
+}
+
+// ── Open edit office modal ────────────────────────────────────────
+function openEditOffice(officeId){
+  const offices = getOffices();
+  const o = offices.find(x=>x.id===officeId);
+  if(!o) return;
+  document.getElementById('edit-off-id-field').value = o.id;
+  document.getElementById('edit-off-name').value     = o.name;
+  document.getElementById('edit-off-city').value     = o.city;
+  document.getElementById('edit-off-address').value  = o.address||'';
+  document.getElementById('edit-off-phone').value    = o.phone||'';
+  document.getElementById('edit-off-color').value    = o.color||'#4f46e5';
+  document.getElementById('edit-off-user').value     = o.adminUser;
+  document.getElementById('edit-off-pass').value     = o.adminPass;
+  openModal('m-edit-office');
+}
+
+function saveEditOffice(){
+  const id    = document.getElementById('edit-off-id-field').value;
+  const offices = getOffices();
+  const idx   = offices.findIndex(o=>o.id===id);
+  if(idx===-1) return;
+  offices[idx] = {
+    ...offices[idx],
+    name:    document.getElementById('edit-off-name').value.trim(),
+    city:    document.getElementById('edit-off-city').value.trim(),
+    address: document.getElementById('edit-off-address').value.trim(),
+    phone:   document.getElementById('edit-off-phone').value.trim(),
+    color:   document.getElementById('edit-off-color').value,
+    adminUser:document.getElementById('edit-off-user').value.trim(),
+    adminPass:document.getElementById('edit-off-pass').value.trim(),
+  };
+  saveOffices(offices);
+  closeModal('m-edit-office');
+  renderOfficesPage();
+  toast('Office updated ✅','success');
+}
+
+// ── Delete office ─────────────────────────────────────────────────
+function confirmDeleteOffice(officeId){
+  const offices = getOffices();
+  const o = offices.find(x=>x.id===officeId);
+  if(!o) return;
+  if(!confirm(`Delete "${o.name}" and ALL its data permanently?\n\nThis cannot be undone.`)) return;
+  // Remove all data keys for this office
+  Object.keys(localStorage).filter(k=>k.startsWith('wfp_'+officeId+'_')).forEach(k=>localStorage.removeItem(k));
+  saveOffices(offices.filter(x=>x.id!==officeId));
+  if(_activeOfficeId===officeId) _activeOfficeId=null;
+  renderOfficesPage();
+  toast(`Office "${o.name}" deleted`,'warning');
+}
+
 // Keyboard shortcut: Enter on login
 document.getElementById('l-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('l-pass').focus()});
+document.getElementById('l-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 </script>
 </body>
 </html>
