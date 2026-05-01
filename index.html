@@ -792,6 +792,10 @@ tbody tr:last-child td{border-bottom:none}
     <span class="sb-tx">Customers</span>
     <span class="sb-num ng" id="nav-cust-count">0</span>
   </div>
+  <div class="sb-row" id="sb-pos" onclick="nav('pos',this)" data-perm="admin,sales">
+    <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+    <span class="sb-tx">POS</span>
+  </div>
   <div class="sb-row" id="sb-members" onclick="nav('members',this)" data-perm="admin,sales">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
     <span class="sb-tx">Members</span>
@@ -799,17 +803,17 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 
   <div class="sb-grp" id="sb-grp-ops"><span class="sb-gl">Operations</span></div>
-  <div class="sb-row" id="sb-pos" onclick="nav('pos',this)" data-perm="admin,sales">
-    <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-    <span class="sb-tx">POS</span>
+  <div class="sb-row" id="sb-inventory" onclick="nav('inventory',this)" data-perm="admin">
+    <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+    <span class="sb-tx">Inventory</span>
   </div>
-  <div class="sb-row" id="sb-operations" onclick="nav('operations',this)" data-perm="admin,engineer">
+  <div class="sb-row" id="sb-operations" onclick="nav('operations',this)" data-perm="admin,engineer,assign_authority">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
     <span class="sb-tx">My Tasks</span>
   </div>
-  <div class="sb-row" id="sb-helpline" onclick="nav('helpline',this)" data-perm="admin,helpline">
+  <div class="sb-row" id="sb-helpline" onclick="nav('helpline',this)" data-perm="admin,helpline,assign_authority">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.5 19.79 19.79 0 0 1 1.61 .91 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg></div>
-    <span class="sb-tx">Helpline</span>
+    <span class="sb-tx">Helpline & Complaints</span>
     <span class="sb-num nr" id="nav-comp-count">0</span>
   </div>
 
@@ -844,11 +848,20 @@ tbody tr:last-child td{border-bottom:none}
 
 <div id="main">
   <div id="top">
+    <!-- Back button -->
+    <div id="top-back-btn" onclick="navBack()" title="Go back" style="display:none;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--muted);transition:all .12s;flex-shrink:0;margin-right:4px;border:1px solid var(--line)" onmouseover="this.style.background='var(--canvas)';this.style.color='var(--brand)'" onmouseout="this.style.background='';this.style.color='var(--muted)'">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
     <div class="top-page-title" id="top-cur">Dashboard</div>
     <!-- Search bar -->
     <div class="top-search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input placeholder="Search anything..." id="top-global-search" oninput="globalSearch(this.value)" onkeydown="if(event.key==='Escape')this.value='';globalSearch('')">
+    </div>
+    <!-- Currency toggle -->
+    <div style="display:flex;align-items:center;gap:0;flex-shrink:0">
+      <div onclick="toggleCurrency()" id="cur-toggle-label" title="Toggle PKR / USDT" style="padding:5px 12px;border-radius:8px 0 0 8px;border:1px solid var(--line);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;transition:all .12s" onmouseover="this.style.borderColor='var(--brand)';this.style.color='var(--brand)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--muted)'">🇵🇰 PKR</div>
+      <div onclick="editUsdtRate()" id="cur-rate-btn" title="Click to edit rate" style="padding:5px 8px;border-radius:0 8px 8px 0;border:1px solid var(--line);border-left:none;cursor:pointer;font-size:10px;font-weight:600;color:var(--muted2);white-space:nowrap;transition:all .12s;display:none" onmouseover="this.style.borderColor='var(--brand)';this.style.color='var(--brand)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--muted2)'">✏️</div>
     </div>
     <!-- Icon buttons -->
     <div class="top-icon-btn" title="Notifications" onclick="toggleNotifPanel(this)" id="notif-btn" style="position:relative">
@@ -1331,7 +1344,7 @@ tbody tr:last-child td{border-bottom:none}
         <div class="pt">📞 Helpline & Complaints</div>
         <div class="ps">Universal complaint number. Assign to the right engineer based on expertise.</div>
       </div>
-      <button class="btn bp" onclick="editingComplaintId=null;document.querySelector('#m-add-comp .mtit').textContent='📞 New Complaint';document.querySelector('#m-add-comp .mft .btn.bp').textContent='Submit Complaint';openModal('m-add-comp')">＋ New Complaint</button>
+      <button class="btn bp" onclick="editingComplaintId=null;document.querySelector('#m-add-comp .mtit').textContent='📞 New Complaint';document.querySelector('#m-add-comp .mft .btn.bp').textContent='Submit Complaint';var aw=document.getElementById('comp-assign-wrap');if(aw)aw.style.display=(currentUser?.role==='helpline')?'none':'';openModal('m-add-comp')">＋ New Complaint</button>
     </div>
 
     <div class="kg" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
@@ -1409,12 +1422,18 @@ tbody tr:last-child td{border-bottom:none}
   <!-- ╚══════════════════════════════╝ -->
   <div class="page" id="page-accounts">
     <div class="ph">
-      <div><div class="pt">💳 Account Management</div><div class="ps">Financial ledger, transactions & balance tracking</div></div>
+      <div><div class="pt">💳 Account Management</div><div class="ps">Financial ledger, transactions, company accounts & balance tracking</div></div>
       <div style="display:flex;gap:8px">
         <button class="btn bg" onclick="exportTransactions()">⬇ Export CSV</button>
         <button class="btn bp" onclick="openModal('m-add-txn')">＋ Add Transaction</button>
       </div>
     </div>
+    <!-- Accounts Tabs -->
+    <div class="tabs" style="margin-bottom:20px">
+      <button class="tbn on" onclick="accTab('ledger',this)">💰 Ledger</button>
+      <button class="tbn" onclick="accTab('company',this)">🏦 Company Accounts</button>
+    </div>
+    <div id="acc-ledger-view">
     <div class="kg" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
       <div class="kc"><div class="kt"><span class="klbl">Total Income</span><div class="kico" style="background:linear-gradient(135deg,#dcfce7,#d1fae5)">📈</div></div><div class="kval" id="acc-income" style="color:var(--green)">Rs.0</div><div class="ksub">All receipts</div></div>
       <div class="kc"><div class="kt"><span class="klbl">Total Expense</span><div class="kico" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">📉</div></div><div class="kval" id="acc-expense" style="color:var(--red)">Rs.0</div><div class="ksub">All payments</div></div>
@@ -1425,6 +1444,26 @@ tbody tr:last-child td{border-bottom:none}
       <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th>Reference</th><th>Actions</th></tr></thead>
       <tbody id="acc-tbody"></tbody>
     </table></div>
+    </div>
+    <div id="acc-company-view" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div style="font-size:14px;font-weight:700;color:var(--ink)">🏦 Company Accounts & Cash Overview</div>
+        <button class="btn bp sm" onclick="openModal('m-add-company-acc')">＋ Add Account</button>
+      </div>
+
+      <!-- Total Balance Summary -->
+      <div class="kg" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
+        <div class="kc" style="border-left:3px solid var(--green)"><div class="kt"><span class="klbl">Total in Banks</span><div class="kico" style="background:linear-gradient(135deg,#dcfce7,#d1fae5)">🏦</div></div><div class="kval" id="ca-total-bank" style="color:var(--green)">Rs.0</div><div class="ksub">All company accounts combined</div></div>
+        <div class="kc" style="border-left:3px solid var(--amber)"><div class="kt"><span class="klbl">Cash in Hand</span><div class="kico" style="background:linear-gradient(135deg,#fef9c3,#fef3c7)">💵</div></div><div class="kval" id="ca-total-cash" style="color:var(--amber)">Rs.0</div><div class="ksub">Cash payments received</div></div>
+        <div class="kc" style="border-left:3px solid var(--brand)"><div class="kt"><span class="klbl">Grand Total</span><div class="kico" style="background:linear-gradient(135deg,#eef2ff,#dbeafe)">💰</div></div><div class="kval" id="ca-grand-total" style="color:var(--brand)">Rs.0</div><div class="ksub">Banks + Cash</div></div>
+      </div>
+
+      <!-- Cash Card -->
+      <div id="ca-cash-card"></div>
+
+      <!-- Per-account balance cards -->
+      <div id="company-accounts-list"></div>
+    </div>
   </div>
 
   <!-- ╔══════════════════════════════╗ -->
@@ -1560,6 +1599,39 @@ tbody tr:last-child td{border-bottom:none}
   <!-- ╔══════════════════════════════╗ -->
   <!-- ║  PAGE: POS                   ║ -->
   <!-- ╚══════════════════════════════╝ -->
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║  PAGE: INVENTORY             ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <div class="page" id="page-inventory">
+    <div class="ph">
+      <div><div class="pt">📦 Inventory Management</div><div class="ps">Manage product catalog, stock levels & pricing across all categories</div></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn bg" onclick="exportInventory()">⬇ Export CSV</button>
+        <button class="btn bp" onclick="editingProductId=null;document.querySelector('#m-add-product .mtit').textContent='📦 Add Product';document.querySelector('#m-add-product .mft .btn.bp').textContent='Add Product';_prodPhotos=[];document.getElementById('prod-photo-preview').innerHTML='';openModal('m-add-product')">＋ Add Product</button>
+      </div>
+    </div>
+    <!-- Category tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap" id="inv-cats">
+      <button class="pos-cat-btn on" onclick="filterInventory('',this)">All</button>
+      <button class="pos-cat-btn" onclick="filterInventory('Machines',this)">🏭 Machines</button>
+      <button class="pos-cat-btn" onclick="filterInventory('Parts',this)">🔧 Parts</button>
+      <button class="pos-cat-btn" onclick="filterInventory('Service',this)">🛠️ Service</button>
+      <button class="pos-cat-btn" onclick="filterInventory('Accessories',this)">📦 Accessories</button>
+    </div>
+    <!-- KPIs -->
+    <div class="kg" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+      <div class="kc"><div class="kt"><span class="klbl">Total Products</span><div class="kico" style="background:linear-gradient(135deg,#eef2ff,#dbeafe)">📋</div></div><div class="kval" id="inv-kpi-total">0</div><div class="ksub">In catalog</div></div>
+      <div class="kc"><div class="kt"><span class="klbl">In Stock</span><div class="kico" style="background:linear-gradient(135deg,#dcfce7,#d1fae5)">✅</div></div><div class="kval" id="inv-kpi-instock">0</div><div class="ksub">Available</div></div>
+      <div class="kc"><div class="kt"><span class="klbl">Low Stock</span><div class="kico" style="background:linear-gradient(135deg,#fef9c3,#fef3c7)">⚠️</div></div><div class="kval" id="inv-kpi-low" style="color:var(--amber)">0</div><div class="ksub">Stock ≤ 3</div></div>
+      <div class="kc"><div class="kt"><span class="klbl">Out of Stock</span><div class="kico" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">🔴</div></div><div class="kval" id="inv-kpi-oos" style="color:var(--red)">0</div><div class="ksub">Need restock</div></div>
+    </div>
+    <!-- Inventory Table -->
+    <div class="tw"><table>
+      <thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="inv-tbody"></tbody>
+    </table></div>
+  </div>
+
   <div class="page" id="page-pos">
     <!-- POS Sub-tabs -->
     <div class="tabs" style="margin-bottom:0;border-radius:var(--r) var(--r) 0 0;border-bottom:none" id="pos-tabs">
@@ -1570,23 +1642,43 @@ tbody tr:last-child td{border-bottom:none}
     <!-- Sub-page: Sale -->
     <div id="pos-sale-view">
     <div class="pos-wrap">
-      <!-- Left: Products -->
+      <!-- Left: Product Selector + Recent Sales -->
       <div class="pos-left">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-          <div><div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--ink)">🖥️ Point of Sale</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Select products to add to cart</div></div>
-          <button class="btn bg sm" onclick="editingProductId=null;document.querySelector('#m-add-product .mtit').textContent='📦 Add Product';document.querySelector('#m-add-product .mft .btn.bp').textContent='Add Product';openModal('m-add-product')">＋ Product</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div><div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--ink)">🛒 New Sale</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Select products from inventory and add to cart</div></div>
         </div>
-        <!-- Categories -->
-        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap" id="pos-cats">
-          <button class="pos-cat-btn on" onclick="filterPOS('',this)">All</button>
-          <button class="pos-cat-btn" onclick="filterPOS('Machines',this)">🏭 Machines</button>
-          <button class="pos-cat-btn" onclick="filterPOS('Parts',this)">🔧 Parts</button>
-          <button class="pos-cat-btn" onclick="filterPOS('Service',this)">🛠️ Service</button>
-          <button class="pos-cat-btn" onclick="filterPOS('Accessories',this)">📦 Accessories</button>
+
+        <!-- Product Selector Card -->
+        <div class="card" style="margin-bottom:20px;border:2px solid var(--blueb);background:linear-gradient(135deg,#fafbff,#f0f4ff)">
+          <div style="font-weight:700;font-size:13px;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:6px">📦 Add Product to Cart</div>
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+            <div style="flex:1;min-width:200px">
+              <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Category</label>
+              <select class="fsl" id="pos-sel-cat" onchange="populatePOSProductSelect()" style="width:100%">
+                <option value="">All Categories</option>
+                <option value="Machines">🏭 Machines</option>
+                <option value="Parts">🔧 Parts</option>
+                <option value="Service">🛠️ Service</option>
+                <option value="Accessories">📦 Accessories</option>
+              </select>
+            </div>
+            <div style="flex:2;min-width:240px">
+              <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Product</label>
+              <select class="fsl" id="pos-sel-product" style="width:100%">
+                <option value="">— Select product —</option>
+              </select>
+            </div>
+            <div style="width:80px">
+              <label style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block">Qty</label>
+              <input type="number" class="fi" id="pos-sel-qty" value="1" min="1" style="width:100%;text-align:center">
+            </div>
+            <button class="btn bp" onclick="addSelectedToCart()" style="height:38px;white-space:nowrap">＋ Add to Cart</button>
+          </div>
+          <div id="pos-sel-info" style="margin-top:10px;display:none"></div>
         </div>
-        <div id="pos-products" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px"></div>
+
         <!-- Recent Sales -->
-        <div style="margin-top:24px">
+        <div>
           <div class="sh"><div class="ctit">Recent Sales</div></div>
           <div class="tw"><table><thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Date</th><th>Invoice</th></tr></thead><tbody id="pos-sales-tbody"></tbody></table></div>
         </div>
@@ -2002,10 +2094,11 @@ tbody tr:last-child td{border-bottom:none}
         <div class="fg"><label class="fl">Customer Phone *</label><input class="fi" id="comp-phone" placeholder="03XX-XXXXXXX"></div>
         <div class="fg" style="grid-column:1/-1"><label class="fl">Issue / Complaint *</label><textarea class="fta" id="comp-issue" rows="2" placeholder="Describe the problem in detail..."></textarea></div>
         <div class="fg"><label class="fl">Machine / Product</label><input class="fi" id="comp-machine" placeholder="Which machine has the issue?"></div>
-        <div class="fg"><label class="fl">Assign To (Engineer) *</label>
+        <div class="fg" id="comp-assign-wrap"><label class="fl">Assign To (Engineer) *</label>
           <select class="fsl" id="comp-assign">
             <option value="">— Auto-assign by expertise —</option>
           </select>
+          <div style="font-size:9.5px;color:var(--muted);margin-top:3px;font-style:italic">Only visible to Admin, Super Admin & Assignment Authority</div>
         </div>
         <div class="fg"><label class="fl">Category</label>
           <select class="fsl" id="comp-cat">
@@ -2075,7 +2168,7 @@ tbody tr:last-child td{border-bottom:none}
         <div class="fg"><label class="fl">CNIC</label><input class="fi" id="emp-cnic" placeholder="XXXXX-XXXXXXX-X"></div>
         <div class="fg"><label class="fl">Role *</label>
           <select class="fsl" id="emp-role-field">
-            <option>Engineer</option><option>Salesperson</option><option>Manager</option><option>Helpline</option><option>HR</option><option>Accountant</option>
+            <option>Engineer</option><option>Salesperson</option><option>Manager</option><option>Helpline</option><option>Assignment Authority</option><option>HR</option><option>Accountant</option>
           </select>
         </div>
         <div class="fg"><label class="fl">Department</label>
@@ -2112,16 +2205,26 @@ tbody tr:last-child td{border-bottom:none}
 
 <!-- Add Product (POS) -->
 <div class="mbg" id="m-add-product" onclick="if(event.target===this)closeModal('m-add-product')">
-  <div class="mc" style="max-width:480px">
+  <div class="mc" style="max-width:520px">
     <div class="mhd"><div class="mtit">📦 Add Product</div><button class="mcl" onclick="closeModal('m-add-product')"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button></div>
     <div class="mbd">
+      <div class="fg"><label class="fl">Category *</label><select class="fsl" id="prod-cat"><option>Machines</option><option>Parts</option><option>Service</option><option>Accessories</option></select></div>
       <div class="fg"><label class="fl">Product Name *</label><input class="fi" id="prod-name" placeholder="Product name"></div>
-      <div class="fg"><label class="fl">Category</label><select class="fsl" id="prod-cat"><option>Machines</option><option>Parts</option><option>Service</option><option>Accessories</option></select></div>
       <div class="fg2">
-        <div class="fg"><label class="fl">Price (Rs.) *</label><input class="fi" type="number" id="prod-price" placeholder="0"></div>
+        <div class="fg"><label class="fl">Price *</label><input class="fi" type="number" id="prod-price" placeholder="0"></div>
         <div class="fg"><label class="fl">Stock</label><input class="fi" type="number" id="prod-stock" value="1"></div>
       </div>
       <div class="fg"><label class="fl">Icon (emoji)</label><input class="fi" id="prod-icon" placeholder="🏭" maxlength="4"></div>
+      <div class="fg"><label class="fl">Product Photos (max 2)</label>
+        <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
+          <div id="prod-photo-preview" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+          <label style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border:2px dashed var(--line);border-radius:10px;cursor:pointer;transition:all .12s;flex-shrink:0" onmouseover="this.style.borderColor='var(--brand)'" onmouseout="this.style.borderColor='var(--line)'">
+            <span style="font-size:22px;color:var(--muted)">📷</span>
+            <input type="file" accept="image/*" multiple style="display:none" onchange="handleProductPhotos(this)">
+          </label>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">Click 📷 to add photos. Max 2 images.</div>
+      </div>
     </div>
     <div class="mft"><button class="btn bg" onclick="closeModal('m-add-product')">Cancel</button><button class="btn bp" onclick="saveProduct()">Add Product</button></div>
   </div>
@@ -2227,7 +2330,7 @@ tbody tr:last-child td{border-bottom:none}
 
 <!-- Add Reimbursement Payment -->
 <div class="mbg" id="m-add-reimb" onclick="if(event.target===this)closeModal('m-add-reimb')">
-  <div class="mc" style="max-width:680px">
+  <div class="mc" style="max-width:720px">
     <div class="mhd"><div class="mtit">💸 Log Payment / Reimbursement</div><button class="mcl" onclick="closeModal('m-add-reimb')"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button></div>
     <div class="mbd">
       <div class="fg2">
@@ -2237,9 +2340,9 @@ tbody tr:last-child td{border-bottom:none}
           </select>
         </div>
         <div class="fg"><label class="fl">Or type name</label><input class="fi" id="rb-cust-name" placeholder="Walk-in / manual name"></div>
-        <div class="fg"><label class="fl">Amount (Rs.) *</label><input class="fi" type="number" id="rb-amount" placeholder="0"></div>
+        <div class="fg"><label class="fl">Amount *</label><input class="fi" type="number" id="rb-amount" placeholder="0"></div>
         <div class="fg"><label class="fl">Payment Type *</label>
-          <select class="fsl" id="rb-type">
+          <select class="fsl" id="rb-type" onchange="onReimbTypeChange()">
             <option>Cheque</option><option>Bank Transfer</option><option>Cash</option><option>Online</option>
           </select>
         </div>
@@ -2248,9 +2351,26 @@ tbody tr:last-child td{border-bottom:none}
             <option>Full Payment</option><option>Installment Recovery</option><option>Advance</option><option>Part Payment</option>
           </select>
         </div>
+        <div class="fg"><label class="fl">Client's Paying Account/Bank</label><input class="fi" id="rb-client-account" placeholder="e.g. HBL A/C 1234-56789"></div>
+        <div class="fg"><label class="fl">Our Company Account (receiving)</label>
+          <select class="fsl" id="rb-company-account">
+            <option value="">— Select company account —</option>
+          </select>
+        </div>
         <div class="fg"><label class="fl">Cheque / TRF Reference #</label><input class="fi" id="rb-ref" placeholder="Cheque no. / transaction ID"></div>
         <div class="fg"><label class="fl">Cheque / Bank Date</label><input class="fi" type="date" id="rb-cheque-date"></div>
         <div class="fg"><label class="fl">Bank Name</label><input class="fi" id="rb-bank" placeholder="e.g. HBL, MCB, UBL"></div>
+        <!-- Cheque Series for installments -->
+        <div class="fg" id="rb-cheque-series-wrap" style="grid-column:1/-1;display:none">
+          <label class="fl">📋 Cheque Series (for installment cheques)</label>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
+            <input class="fi" type="number" id="rb-cheque-count" placeholder="No. of cheques" style="width:140px" min="1" max="36">
+            <input class="fi" id="rb-cheque-prefix" placeholder="Cheque prefix (e.g. CHQ-)" style="width:160px">
+            <input class="fi" type="number" id="rb-cheque-start" placeholder="Start no." style="width:120px">
+            <button class="btn bg sm" onclick="generateChequeSeries()">Generate Series</button>
+          </div>
+          <div id="rb-cheque-list" style="max-height:160px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:6px;display:none"></div>
+        </div>
         <div class="fg"><label class="fl">Received By *</label>
           <select class="fsl" id="rb-recv-by">
             <option value="">— Select staff —</option>
@@ -2266,6 +2386,14 @@ tbody tr:last-child td{border-bottom:none}
           <select class="fsl" id="rb-status">
             <option>Pending</option><option>Cleared</option><option>Bounced</option><option>Cancelled</option>
           </select>
+        </div>
+        <div class="fg"><label class="fl">📎 Deposit Slip / Receipt</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px dashed var(--line);border-radius:8px;cursor:pointer;transition:all .12s" onmouseover="this.style.borderColor='var(--brand)'" onmouseout="this.style.borderColor='var(--line)'">
+            <span style="font-size:16px">📎</span>
+            <span style="font-size:12px;color:var(--muted)" id="rb-slip-label">Click to attach slip image</span>
+            <input type="file" accept="image/*" style="display:none" onchange="handleSlipUpload(this)">
+          </label>
+          <div id="rb-slip-preview" style="margin-top:6px"></div>
         </div>
         <div class="fg" style="grid-column:1/-1"><label class="fl">Notes</label><textarea class="fta" id="rb-notes" rows="2" placeholder="Any additional remarks..."></textarea></div>
       </div>
@@ -2294,6 +2422,24 @@ tbody tr:last-child td{border-bottom:none}
       <div class="fg"><label class="fl">Remarks</label><textarea class="fta" id="rb-update-notes" rows="2" placeholder="Optional remarks..."></textarea></div>
     </div>
     <div class="mft"><button class="btn bg" onclick="closeModal('m-reimb-update')">Cancel</button><button class="btn bp" onclick="confirmReimbUpdate()">Update Status</button></div>
+  </div>
+</div>
+
+<!-- Company Account Modal -->
+<div class="mbg" id="m-add-company-acc" onclick="if(event.target===this)closeModal('m-add-company-acc')">
+  <div class="mc" style="max-width:480px">
+    <div class="mhd"><div class="mtit">🏦 Add Company Account</div><button class="mcl" onclick="closeModal('m-add-company-acc')"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button></div>
+    <div class="mbd">
+      <div class="fg"><label class="fl">Account Title *</label><input class="fi" id="ca-title" placeholder="e.g. Atexco Main Account"></div>
+      <div class="fg"><label class="fl">Bank Name *</label><input class="fi" id="ca-bank" placeholder="e.g. HBL, MCB, Allied Bank"></div>
+      <div class="fg"><label class="fl">Account Number *</label><input class="fi" id="ca-number" placeholder="e.g. 1234-5678901-01"></div>
+      <div class="fg"><label class="fl">IBAN</label><input class="fi" id="ca-iban" placeholder="PK00HBLL0000001234567890"></div>
+      <div class="fg"><label class="fl">Branch</label><input class="fi" id="ca-branch" placeholder="e.g. Susan Road, Faisalabad"></div>
+      <div class="fg"><label class="fl">Account Type</label>
+        <select class="fsl" id="ca-type"><option>Current</option><option>Savings</option><option>Business</option></select>
+      </div>
+    </div>
+    <div class="mft"><button class="btn bg" onclick="closeModal('m-add-company-acc')">Cancel</button><button class="btn bp" onclick="saveCompanyAccount()">Save Account</button></div>
   </div>
 </div>
 
@@ -2533,7 +2679,7 @@ function lsSaveOffice(officeId, k, v){
 
 // ─── VERSION GUARD — runs FIRST before anything else ─────────────────────────
 (function(){
-  const APP_VERSION = 'wfp_v17_pos_superadmin';
+  const APP_VERSION = 'wfp_v22_full_demo_data';
   const storedVer   = localStorage.getItem('wfp_app_version');
   if(storedVer !== APP_VERSION){
     // Nuclear clear — wipe ALL wfp_ keys, no exceptions
@@ -2583,8 +2729,24 @@ function lsSaveOffice(officeId, k, v){
         {id:'ft2',title:'New installation — Sapphire Group',assignedTo:'Ahmed Raza',assignedId:'fe1',priority:'High',dueDate:'2026-04-28',status:'In Progress',notes:'CNC Laser setup'},
       ], leaves:[
         {id:'fl1',empId:'fe3',empName:'Sana Khan',type:'Casual',from:'2026-04-25',to:'2026-04-26',days:2,reason:'Family event',status:'Pending',date:'2026-04-20'},
+        {id:'fl2',empId:'fe1',empName:'Ahmed Raza',type:'Sick',from:'2026-04-15',to:'2026-04-15',days:1,reason:'Fever',status:'Approved',date:'2026-04-14'},
       ], reimbursements:[
-        {id:'frb1',refNo:'RB-FSD-001',clientName:'Sitara Textiles',amount:15000,paymentType:'Parts Refund',status:'Pending',date:'2026-04-18',receivedBy:'fe2',receivedByName:'Bilal Hassan',method:'Cash',notes:'Defective nozzle return'},
+        {id:'frb1',refNo:'RB-FSD-001',clientId:'fc1',clientName:'Sitara Textiles',amount:250000,paymentType:'Bank Transfer',mode:'Part Payment',ref:'TRF-9981',chequeDate:'',bankName:'HBL',clientAccount:'HBL A/C 0012-34567890',companyAccountId:'ca_fsd1',receivedBy:'Bilal Hassan',receivedById:'fe2',depositedBy:'',depositedById:'',date:'2026-04-18',status:'Cleared',clearedDate:'2026-04-19',depositSlip:'',notes:'Against CNC Plasma Cutter'},
+        {id:'frb2',refNo:'RB-FSD-002',clientId:'fc2',clientName:'Al-Karam Mills',amount:100000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-44501',chequeDate:'2026-05-01',bankName:'MCB',clientAccount:'MCB A/C 9988-77665544',companyAccountId:'ca_fsd2',receivedBy:'Bilal Hassan',receivedById:'fe2',depositedBy:'Ahmed Raza',depositedById:'fe1',date:'2026-04-22',status:'Pending',clearedDate:'',depositSlip:'',notes:'1st installment cheque — awaiting clearance'},
+        {id:'frb3',refNo:'RB-FSD-003',clientId:'fc3',clientName:'Sapphire Group',amount:400000,paymentType:'Bank Transfer',mode:'Advance',ref:'TRF-FSD-7788',chequeDate:'',bankName:'Allied Bank',clientAccount:'ABL A/C 0099-1122334455',companyAccountId:'ca_fsd1',receivedBy:'Bilal Hassan',receivedById:'fe2',depositedBy:'',depositedById:'',date:'2026-04-01',status:'Cleared',clearedDate:'2026-04-02',depositSlip:'',notes:'Advance for CNC Laser Machine'},
+      ], salary_records:[
+        {id:'fsr1',month:'2026-04',empId:'fe1',empName:'Ahmed Raza',baseSalary:65000,overtime:5000,bonus:0,deductions:0,netPay:70000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'fsr2',month:'2026-04',empId:'fe2',empName:'Bilal Hassan',baseSalary:55000,overtime:0,bonus:3000,deductions:0,netPay:58000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'fsr3',month:'2026-04',empId:'fe3',empName:'Sana Khan',baseSalary:38000,overtime:0,bonus:0,deductions:2000,netPay:36000,status:'Paid',paidDate:'2026-04-30'},
+      ], installment_plans:[
+        {id:'fip1',planId:'INST-FSD-0001',customerId:'fc2',customerName:'Al-Karam Mills',machine:'CNC Router',totalPrice:650000,downPayment:200000,remaining:450000,monthlyAmount:37500,totalMonths:12,paidMonths:2,totalPaid:275000,startDate:'2026-03-15',status:'Active',salesperson:'Bilal Hassan',salespersonId:'fe2',guarantor:'Muhammad Akram',guarantorPhone:'0321-6677889',notes:'12-month plan for CNC Router',createdDate:'2026-03-15',payments:[
+          {id:'fip1p1',amount:200000,method:'Bank Transfer',date:'2026-03-15',ref:'Down Payment',receivedBy:'Bilal Hassan',notes:'Down payment'},
+          {id:'fip1p2',amount:37500,method:'Bank Transfer',date:'2026-04-15',ref:'Month 1',receivedBy:'Bilal Hassan',notes:''},
+          {id:'fip1p3',amount:37500,method:'Cheque',date:'2026-05-15',ref:'Month 2 — CHQ-44502',receivedBy:'Bilal Hassan',notes:''}
+        ]},
+      ], company_accounts:[
+        {id:'ca_fsd1',title:'Atexco Main Account',bank:'HBL',number:'0012-34567890-01',iban:'PK36HABB0012345678901',branch:'Susan Road, Faisalabad',type:'Current',createdAt:'2026-01-01'},
+        {id:'ca_fsd2',title:'Atexco Collection Account',bank:'MCB',number:'9988-77665544-03',iban:'PK22MUCB9988776655443',branch:'D-Ground, Faisalabad',type:'Business',createdAt:'2026-01-01'},
       ], attendance:[
         {id:'fat1',empId:'fe1',empName:'Ahmed Raza',date:'2026-04-28',status:'Present',checkIn:'08:55',checkOut:'17:05'},
         {id:'fat2',empId:'fe2',empName:'Bilal Hassan',date:'2026-04-28',status:'Present',checkIn:'09:10',checkOut:'17:30'},
@@ -2596,6 +2758,7 @@ function lsSaveOffice(officeId, k, v){
     lhr:{ employees:[
         {id:'le1',name:'Kamran Ali',role:'Engineer',department:'Engineering',phone:'0300-2221001',email:'kamran@atexco.pk',salary:62000,joinDate:'2024-01-20',expertise:'Laser Systems',username:'eng_lhr1',password:'lhr123',status:'Active'},
         {id:'le2',name:'Nadia Malik',role:'Salesperson',department:'Sales',phone:'0300-2221002',email:'nadia@atexco.pk',salary:52000,joinDate:'2024-04-01',expertise:'Key Accounts',username:'sales_lhr1',password:'lhr123',status:'Active'},
+        {id:'le3',name:'Fatima Zahra',role:'Helpline',department:'Operations',phone:'0300-2221003',email:'fatima@atexco.pk',salary:35000,joinDate:'2024-06-10',expertise:'Customer Support',username:'help_lhr1',password:'lhr123',status:'Active'},
       ], customers:[
         {id:'lc1',name:'Nishat Linen',phone:'042-3611001',city:'Lahore',machine:'CNC Laser Machine',price:1200000,advance:500000,status:'Active',date:'2026-02-15',isMember:true,email:'info@nishat.pk',salesperson:'Nadia Malik'},
         {id:'lc2',name:'Gul Ahmed Group',phone:'042-3611002',city:'Lahore',machine:'Welding Machine',price:320000,advance:100000,status:'Active',date:'2026-03-20',isMember:false,salesperson:'Nadia Malik'},
@@ -2609,9 +2772,24 @@ function lsSaveOffice(officeId, k, v){
         {id:'lcp1',ticket:'TKT-LHR-001',customer:'Nishat Linen',phone:'042-3611001',issue:'Laser alignment needs adjustment after relocation',machine:'CNC Laser Machine',category:'Maintenance',priority:'Medium',assignedTo:'Kamran Ali',assignedId:'le1',status:'Open',date:'2026-04-20',dueDate:'2026-04-29',notes:''},
       ], tasks:[
         {id:'lt1',title:'Quarterly service — Nishat Linen',assignedTo:'Kamran Ali',assignedId:'le1',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
-      ], leaves:[], reimbursements:[], attendance:[
+      ], leaves:[
+        {id:'ll1',empId:'le1',empName:'Kamran Ali',type:'Annual',from:'2026-05-05',to:'2026-05-07',days:3,reason:'Family trip',status:'Approved',date:'2026-04-25'},
+        {id:'ll2',empId:'le3',empName:'Fatima Zahra',type:'Sick',from:'2026-04-27',to:'2026-04-27',days:1,reason:'Migraine',status:'Approved',date:'2026-04-27'},
+      ], reimbursements:[
+        {id:'lrb1',refNo:'RB-LHR-001',clientId:'lc1',clientName:'Nishat Linen',amount:85000,paymentType:'Cheque',mode:'Full Payment',ref:'CHQ-LHR-7701',chequeDate:'2026-04-10',bankName:'UBL',clientAccount:'UBL A/C 4455-11223344',companyAccountId:'ca_lhr1',receivedBy:'Nadia Malik',receivedById:'le2',depositedBy:'Kamran Ali',depositedById:'le1',date:'2026-04-05',status:'Cleared',clearedDate:'2026-04-12',depositSlip:'',notes:'Laser Head purchase payment'},
+        {id:'lrb2',refNo:'RB-LHR-002',clientId:'lc2',clientName:'Gul Ahmed Group',amount:50000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-LHR-8802',chequeDate:'2026-05-05',bankName:'ABL',clientAccount:'ABL A/C 6677-88990011',companyAccountId:'ca_lhr1',receivedBy:'Nadia Malik',receivedById:'le2',depositedBy:'',depositedById:'',date:'2026-04-25',status:'Pending',clearedDate:'',depositSlip:'',notes:'2nd installment cheque'},
+      ], salary_records:[
+        {id:'lsr1',month:'2026-04',empId:'le1',empName:'Kamran Ali',baseSalary:62000,overtime:4000,bonus:0,deductions:0,netPay:66000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'lsr2',month:'2026-04',empId:'le2',empName:'Nadia Malik',baseSalary:52000,overtime:0,bonus:5000,deductions:0,netPay:57000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'lsr3',month:'2026-04',empId:'le3',empName:'Fatima Zahra',baseSalary:35000,overtime:0,bonus:0,deductions:1000,netPay:34000,status:'Paid',paidDate:'2026-04-30'},
+      ], installment_plans:[
+        {id:'lip1',planId:'INST-LHR-0001',customerId:'lc2',customerName:'Gul Ahmed Group',machine:'Welding Machine',totalPrice:320000,downPayment:100000,remaining:220000,monthlyAmount:36667,totalMonths:6,paidMonths:1,totalPaid:136667,startDate:'2026-04-01',status:'Active',salesperson:'Nadia Malik',salespersonId:'le2',guarantor:'Ali Hamza',guarantorPhone:'0333-4455667',notes:'6-month plan',createdDate:'2026-03-20',payments:[{id:'lip1p1',amount:100000,method:'Cash',date:'2026-03-20',ref:'Down Payment',receivedBy:'Nadia Malik',notes:''},{id:'lip1p2',amount:36667,method:'Bank Transfer',date:'2026-04-01',ref:'Month 1',receivedBy:'Nadia Malik',notes:''}]},
+      ], company_accounts:[
+        {id:'ca_lhr1',title:'Atexco Lahore Account',bank:'UBL',number:'1122-33445566-01',iban:'PK44UNIL1122334455661',branch:'Gulberg III, Lahore',type:'Current',createdAt:'2026-01-01'},
+      ], attendance:[
         {id:'lat1',empId:'le1',empName:'Kamran Ali',date:'2026-04-28',status:'Present',checkIn:'09:00',checkOut:'17:15'},
         {id:'lat2',empId:'le2',empName:'Nadia Malik',date:'2026-04-28',status:'Present',checkIn:'09:20',checkOut:'17:00'},
+        {id:'lat3',empId:'le3',empName:'Fatima Zahra',date:'2026-04-28',status:'Present',checkIn:'09:30',checkOut:'17:00'},
       ], pos_sales:[
         {id:'POS-LHR-001',saleId:'POS-LHR-001',date:'2026-04-05',customer:'Nishat Linen',customerId:'lc1',items:'Laser Head(1)',subtotal:85000,discount:0,total:85000,paid:85000,payment:'Cheque',status:'Paid',cartSnapshot:[{name:'Laser Head',qty:1,price:85000,icon:'🎯',category:'Parts'}]},
       ]},
@@ -2630,15 +2808,30 @@ function lsSaveOffice(officeId, k, v){
         {id:'kcp1',ticket:'TKT-KHI-001',customer:'Interloop Ltd',phone:'021-3501001',issue:'Software configuration issue on CNC unit',machine:'CNC Plasma Cutter',category:'Software',priority:'Medium',assignedTo:'Zubair Ahmed',assignedId:'ke1',status:'Open',date:'2026-04-20',dueDate:'',notes:''},
       ], tasks:[
         {id:'kt1',title:'Installation demo — Artistic Milliners',assignedTo:'Zubair Ahmed',assignedId:'ke1',priority:'High',dueDate:'2026-04-28',status:'Pending',notes:'Demo setup for prospect'},
-      ], leaves:[], reimbursements:[], attendance:[
+      ], leaves:[
+        {id:'kl1',empId:'ke2',empName:'Rabia Noor',type:'Casual',from:'2026-04-26',to:'2026-04-26',days:1,reason:'Personal work',status:'Approved',date:'2026-04-24'},
+      ], reimbursements:[
+        {id:'krb1',refNo:'RB-KHI-001',clientId:'kc1',clientName:'Interloop Ltd',amount:150000,paymentType:'Bank Transfer',mode:'Part Payment',ref:'TRF-KHI-5501',chequeDate:'',bankName:'MCB',clientAccount:'MCB A/C 7788-99001122',companyAccountId:'ca_khi1',receivedBy:'Rabia Noor',receivedById:'ke2',depositedBy:'',depositedById:'',date:'2026-04-15',status:'Cleared',clearedDate:'2026-04-16',depositSlip:'',notes:'Partial payment against Plasma Cutter'},
+        {id:'krb2',refNo:'RB-KHI-002',clientId:'kc1',clientName:'Interloop Ltd',amount:100000,paymentType:'Cheque',mode:'Part Payment',ref:'CHQ-KHI-3301',chequeDate:'2026-05-10',bankName:'MCB',clientAccount:'MCB A/C 7788-99001122',companyAccountId:'ca_khi1',receivedBy:'Rabia Noor',receivedById:'ke2',depositedBy:'',depositedById:'',date:'2026-04-25',status:'Pending',clearedDate:'',depositSlip:'',notes:'Post-dated cheque'},
+      ], salary_records:[
+        {id:'ksr1',month:'2026-04',empId:'ke1',empName:'Zubair Ahmed',baseSalary:63000,overtime:3000,bonus:0,deductions:0,netPay:66000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'ksr2',month:'2026-04',empId:'ke2',empName:'Rabia Noor',baseSalary:53000,overtime:0,bonus:2000,deductions:0,netPay:55000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'ksr3',month:'2026-04',empId:'ke3',empName:'Imran Shah',baseSalary:36000,overtime:0,bonus:0,deductions:0,netPay:36000,status:'Paid',paidDate:'2026-04-30'},
+      ], installment_plans:[
+        {id:'kip1',planId:'INST-KHI-0001',customerId:'kc1',customerName:'Interloop Ltd',machine:'CNC Plasma Cutter',totalPrice:850000,downPayment:300000,remaining:550000,monthlyAmount:55000,totalMonths:10,paidMonths:3,totalPaid:465000,startDate:'2026-02-01',status:'Active',salesperson:'Rabia Noor',salespersonId:'ke2',guarantor:'Faisal Mehmood',guarantorPhone:'0321-1234567',notes:'10-month plan',createdDate:'2026-01-20',payments:[{id:'kip1p1',amount:300000,method:'Bank Transfer',date:'2026-01-20',ref:'Down Payment',receivedBy:'Rabia Noor',notes:''},{id:'kip1p2',amount:55000,method:'Bank Transfer',date:'2026-02-01',ref:'Month 1',receivedBy:'Rabia Noor',notes:''},{id:'kip1p3',amount:55000,method:'Bank Transfer',date:'2026-03-01',ref:'Month 2',receivedBy:'Rabia Noor',notes:''},{id:'kip1p4',amount:55000,method:'Cheque',date:'2026-04-01',ref:'Month 3',receivedBy:'Rabia Noor',notes:''}]},
+      ], company_accounts:[
+        {id:'ca_khi1',title:'Atexco Karachi Account',bank:'MCB',number:'3344-55667788-01',iban:'PK55MUCB3344556677881',branch:'Clifton Block 5, Karachi',type:'Current',createdAt:'2026-01-01'},
+      ], attendance:[
         {id:'kat1',empId:'ke1',empName:'Zubair Ahmed',date:'2026-04-28',status:'Present',checkIn:'09:05',checkOut:'17:20'},
         {id:'kat2',empId:'ke2',empName:'Rabia Noor',date:'2026-04-28',status:'Present',checkIn:'09:15',checkOut:'17:10'},
+        {id:'kat3',empId:'ke3',empName:'Imran Shah',date:'2026-04-28',status:'Present',checkIn:'09:00',checkOut:'17:00'},
       ], pos_sales:[
         {id:'POS-KHI-001',saleId:'POS-KHI-001',date:'2026-04-08',customer:'Interloop Ltd',customerId:'kc1',items:'Installation Service(1), Plasma Nozzle(3)',subtotal:70000,discount:0,total:70000,paid:70000,payment:'Cash',status:'Paid',cartSnapshot:[{name:'Installation Service',qty:1,price:25000,icon:'🔧',category:'Service'},{name:'Plasma Nozzle',qty:3,price:15000,icon:'🔩',category:'Parts'}]},
       ]},
     isl:{ employees:[
         {id:'ie1',name:'Asad Iqbal',role:'Engineer',department:'Engineering',phone:'0300-4441001',email:'asad@atexco.pk',salary:67000,joinDate:'2024-01-05',expertise:'CNC & Automation',username:'eng_isl1',password:'isl123',status:'Active'},
         {id:'ie2',name:'Hira Baig',role:'Salesperson',department:'Sales',phone:'0300-4441002',email:'hira@atexco.pk',salary:51000,joinDate:'2024-05-01',expertise:'Government Sector',username:'sales_isl1',password:'isl123',status:'Active'},
+        {id:'ie3',name:'Ayesha Tariq',role:'Helpline',department:'Operations',phone:'0300-4441003',email:'ayesha@atexco.pk',salary:34000,joinDate:'2024-07-01',expertise:'Customer Support',username:'help_isl1',password:'isl123',status:'Active'},
       ], customers:[
         {id:'ic1',name:'Kohinoor Textile',phone:'051-2801001',city:'Islamabad',machine:'CNC Laser Machine',price:1200000,advance:600000,status:'Active',date:'2026-03-05',isMember:true,salesperson:'Hira Baig'},
       ], transactions:[
@@ -2646,11 +2839,23 @@ function lsSaveOffice(officeId, k, v){
         {id:'itr2',date:'2026-04-15',description:'POS Sale — Kohinoor Textile service',category:'Service Revenue',type:'Income',amount:50000,method:'Bank Transfer',ref:'POS-ISL-001',notes:''},
         {id:'itr3',date:'2026-04-01',description:'April Salaries — ISL Office',category:'Salary',type:'Expense',amount:118000,method:'Bank Transfer',ref:'PAY-ISL-APR',notes:''},
         {id:'itr4',date:'2026-04-05',description:'Office Rent — April',category:'Rent',type:'Expense',amount:65000,method:'Bank Transfer',ref:'RENT-ISL-APR',notes:''},
-      ], complaints:[], tasks:[
+      ], complaints:[
+        {id:'icp1',ticket:'TKT-ISL-001',customer:'Kohinoor Textile',phone:'051-2801001',issue:'Laser tube power dropping below specification',machine:'CNC Laser Machine',category:'Technical Issue',priority:'High',assignedTo:'Asad Iqbal',assignedId:'ie1',status:'In Progress',date:'2026-04-22',dueDate:'2026-04-30',notes:'May need tube replacement'},
+      ], tasks:[
         {id:'it1',title:'Site Visit — Kohinoor Textile maintenance',assignedTo:'Asad Iqbal',assignedId:'ie1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Monthly maintenance'},
       ], leaves:[
         {id:'il1',empId:'ie2',empName:'Hira Baig',type:'Sick',from:'2026-04-27',to:'2026-04-27',days:1,reason:'Medical appointment',status:'Approved',date:'2026-04-25'},
-      ], reimbursements:[], attendance:[
+      ], reimbursements:[
+        {id:'irb1',refNo:'RB-ISL-001',clientId:'ic1',clientName:'Kohinoor Textile',amount:200000,paymentType:'Bank Transfer',mode:'Part Payment',ref:'TRF-ISL-4455',chequeDate:'',bankName:'HBL',clientAccount:'HBL A/C 8899-00112233',companyAccountId:'ca_isl1',receivedBy:'Hira Baig',receivedById:'ie2',depositedBy:'',depositedById:'',date:'2026-04-15',status:'Cleared',clearedDate:'2026-04-16',depositSlip:'',notes:'2nd payment against CNC Laser'},
+      ], salary_records:[
+        {id:'isr1',month:'2026-04',empId:'ie1',empName:'Asad Iqbal',baseSalary:67000,overtime:6000,bonus:0,deductions:0,netPay:73000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'isr2',month:'2026-04',empId:'ie2',empName:'Hira Baig',baseSalary:51000,overtime:0,bonus:0,deductions:1000,netPay:50000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'isr3',month:'2026-04',empId:'ie3',empName:'Ayesha Tariq',baseSalary:34000,overtime:0,bonus:0,deductions:0,netPay:34000,status:'Paid',paidDate:'2026-04-30'},
+      ], installment_plans:[
+        {id:'iip1',planId:'INST-ISL-0001',customerId:'ic1',customerName:'Kohinoor Textile',machine:'CNC Laser Machine',totalPrice:1200000,downPayment:600000,remaining:600000,monthlyAmount:50000,totalMonths:12,paidMonths:2,totalPaid:700000,startDate:'2026-03-15',status:'Active',salesperson:'Hira Baig',salespersonId:'ie2',guarantor:'Naveed Akhtar',guarantorPhone:'0300-9988776',notes:'12-month plan for CNC Laser',createdDate:'2026-03-05',payments:[{id:'iip1p1',amount:600000,method:'Bank Transfer',date:'2026-03-05',ref:'Down Payment',receivedBy:'Hira Baig',notes:''},{id:'iip1p2',amount:50000,method:'Bank Transfer',date:'2026-03-15',ref:'Month 1',receivedBy:'Hira Baig',notes:''},{id:'iip1p3',amount:50000,method:'Bank Transfer',date:'2026-04-15',ref:'Month 2',receivedBy:'Hira Baig',notes:''}]},
+      ], company_accounts:[
+        {id:'ca_isl1',title:'Atexco Islamabad Account',bank:'HBL',number:'5566-77889900-01',iban:'PK33HABB5566778899001',branch:'Blue Area, Islamabad',type:'Current',createdAt:'2026-01-01'},
+      ], attendance:[
         {id:'iat1',empId:'ie1',empName:'Asad Iqbal',date:'2026-04-28',status:'Present',checkIn:'08:50',checkOut:'17:00'},
         {id:'iat2',empId:'ie2',empName:'Hira Baig',date:'2026-04-28',status:'On Leave',checkIn:'',checkOut:''},
       ], pos_sales:[
@@ -2658,6 +2863,7 @@ function lsSaveOffice(officeId, k, v){
       ]},
     psh:{ employees:[
         {id:'pe1',name:'Waheed Khan',role:'Engineer',department:'Engineering',phone:'0300-5551001',email:'waheed@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'Welding Systems',username:'eng_psh1',password:'psh123',status:'Active'},
+        {id:'pe2',name:'Noman Afridi',role:'Helpline',department:'Operations',phone:'0300-5551002',email:'noman@atexco.pk',salary:32000,joinDate:'2024-08-01',expertise:'Customer Support',username:'help_psh1',password:'psh123',status:'Active'},
       ], customers:[
         {id:'pc1',name:'Gadoon Textile',phone:'091-2201001',city:'Peshawar',machine:'Welding Machine',price:320000,advance:80000,status:'Active',date:'2026-04-01',isMember:false,salesperson:''},
       ], transactions:[
@@ -2666,8 +2872,22 @@ function lsSaveOffice(officeId, k, v){
         {id:'ptr3',date:'2026-04-01',description:'April Salary — PSH Office',category:'Salary',type:'Expense',amount:58000,method:'Bank Transfer',ref:'PAY-PSH-APR',notes:''},
       ], complaints:[], tasks:[
         {id:'pt1',title:'Welding Machine Service — Gadoon Textile',assignedTo:'Waheed Khan',assignedId:'pe1',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
-      ], leaves:[], reimbursements:[], attendance:[
+      ], complaints:[
+        {id:'pcp1',ticket:'TKT-PSH-001',customer:'Gadoon Textile',phone:'091-2201001',issue:'Welding torch flame inconsistent',machine:'Welding Machine',category:'Technical Issue',priority:'Medium',assignedTo:'Waheed Khan',assignedId:'pe1',status:'Open',date:'2026-04-25',dueDate:'2026-05-02',notes:'Check gas regulator'},
+      ], leaves:[
+        {id:'pl1',empId:'pe1',empName:'Waheed Khan',type:'Emergency',from:'2026-04-20',to:'2026-04-20',days:1,reason:'Family emergency',status:'Approved',date:'2026-04-20'},
+      ], reimbursements:[
+        {id:'prb1',refNo:'RB-PSH-001',clientId:'pc1',clientName:'Gadoon Textile',amount:80000,paymentType:'Cheque',mode:'Advance',ref:'CHQ-PSH-001',chequeDate:'2026-04-05',bankName:'NBP',clientAccount:'NBP A/C 2233-44556677',companyAccountId:'ca_psh1',receivedBy:'Waheed Khan',receivedById:'pe1',depositedBy:'Waheed Khan',depositedById:'pe1',date:'2026-04-01',status:'Cleared',clearedDate:'2026-04-06',depositSlip:'',notes:'Advance for Welding Machine'},
+      ], salary_records:[
+        {id:'psr1',month:'2026-04',empId:'pe1',empName:'Waheed Khan',baseSalary:58000,overtime:2000,bonus:0,deductions:0,netPay:60000,status:'Paid',paidDate:'2026-04-30'},
+        {id:'psr2',month:'2026-04',empId:'pe2',empName:'Noman Afridi',baseSalary:32000,overtime:0,bonus:0,deductions:0,netPay:32000,status:'Paid',paidDate:'2026-04-30'},
+      ], installment_plans:[
+        {id:'pip1',planId:'INST-PSH-0001',customerId:'pc1',customerName:'Gadoon Textile',machine:'Welding Machine',totalPrice:320000,downPayment:80000,remaining:240000,monthlyAmount:40000,totalMonths:6,paidMonths:0,totalPaid:80000,startDate:'2026-05-01',status:'Active',salesperson:'',salespersonId:'',guarantor:'Khan Sahib',guarantorPhone:'0345-6677889',notes:'6-month plan starting May',createdDate:'2026-04-01',payments:[{id:'pip1p1',amount:80000,method:'Cheque',date:'2026-04-01',ref:'Down Payment — CHQ-PSH-001',receivedBy:'Waheed Khan',notes:''}]},
+      ], company_accounts:[
+        {id:'ca_psh1',title:'Atexco Peshawar Account',bank:'NBP',number:'6677-88990011-01',iban:'PK11NBPA6677889900111',branch:'Saddar Road, Peshawar',type:'Current',createdAt:'2026-01-01'},
+      ], attendance:[
         {id:'pat1',empId:'pe1',empName:'Waheed Khan',date:'2026-04-28',status:'Present',checkIn:'09:00',checkOut:'17:00'},
+        {id:'pat2',empId:'pe2',empName:'Noman Afridi',date:'2026-04-28',status:'Present',checkIn:'09:15',checkOut:'17:00'},
       ], pos_sales:[
         {id:'POS-PSH-001',saleId:'POS-PSH-001',date:'2026-04-10',customer:'Gadoon Textile',customerId:'pc1',items:'Installation Service(1)',subtotal:25000,discount:0,total:25000,paid:25000,payment:'Cash',status:'Paid',cartSnapshot:[{name:'Installation Service',qty:1,price:25000,icon:'🔧',category:'Service'}]},
       ]},
@@ -2676,15 +2896,20 @@ function lsSaveOffice(officeId, k, v){
   Object.keys(demoData).forEach(oid=>{
     const d = demoData[oid];
     const p = 'wfp_'+oid+'_';
-    if(!localStorage.getItem(p+'employees'))     localStorage.setItem(p+'employees',     JSON.stringify(d.employees||[]));
-    if(!localStorage.getItem(p+'customers'))     localStorage.setItem(p+'customers',     JSON.stringify(d.customers||[]));
-    if(!localStorage.getItem(p+'pos_sales'))     localStorage.setItem(p+'pos_sales',     JSON.stringify(d.pos_sales||[]));
-    if(!localStorage.getItem(p+'transactions'))  localStorage.setItem(p+'transactions',  JSON.stringify(d.transactions||[]));
-    if(!localStorage.getItem(p+'complaints'))    localStorage.setItem(p+'complaints',    JSON.stringify(d.complaints||[]));
-    if(!localStorage.getItem(p+'tasks'))         localStorage.setItem(p+'tasks',         JSON.stringify(d.tasks||[]));
-    if(!localStorage.getItem(p+'leaves'))        localStorage.setItem(p+'leaves',        JSON.stringify(d.leaves||[]));
-    if(!localStorage.getItem(p+'reimbursements'))localStorage.setItem(p+'reimbursements', JSON.stringify(d.reimbursements||[]));
-    if(!localStorage.getItem(p+'attendance'))    localStorage.setItem(p+'attendance',    JSON.stringify(d.attendance||[]));
+    if(!localStorage.getItem(p+'employees'))       localStorage.setItem(p+'employees',       JSON.stringify(d.employees||[]));
+    if(!localStorage.getItem(p+'customers'))       localStorage.setItem(p+'customers',       JSON.stringify(d.customers||[]));
+    if(!localStorage.getItem(p+'pos_sales'))       localStorage.setItem(p+'pos_sales',       JSON.stringify(d.pos_sales||[]));
+    if(!localStorage.getItem(p+'transactions'))    localStorage.setItem(p+'transactions',    JSON.stringify(d.transactions||[]));
+    if(!localStorage.getItem(p+'complaints'))      localStorage.setItem(p+'complaints',      JSON.stringify(d.complaints||[]));
+    if(!localStorage.getItem(p+'tasks'))           localStorage.setItem(p+'tasks',           JSON.stringify(d.tasks||[]));
+    if(!localStorage.getItem(p+'leaves'))          localStorage.setItem(p+'leaves',          JSON.stringify(d.leaves||[]));
+    if(!localStorage.getItem(p+'reimbursements'))  localStorage.setItem(p+'reimbursements',  JSON.stringify(d.reimbursements||[]));
+    if(!localStorage.getItem(p+'attendance'))      localStorage.setItem(p+'attendance',      JSON.stringify(d.attendance||[]));
+    if(!localStorage.getItem(p+'salary_records'))  localStorage.setItem(p+'salary_records',  JSON.stringify(d.salary_records||[]));
+    if(!localStorage.getItem(p+'installment_plans'))localStorage.setItem(p+'installment_plans',JSON.stringify(d.installment_plans||[]));
+    if(!localStorage.getItem(p+'company_accounts'))localStorage.setItem(p+'company_accounts',JSON.stringify(d.company_accounts||[]));
+    // Mark as seeded so seedDemoData() doesn't overwrite
+    if(!localStorage.getItem(p+'seeded_v10')) localStorage.setItem(p+'seeded_v10', JSON.stringify(['v10']));
     if(!localStorage.getItem(p+'products'))    localStorage.setItem(p+'products',    JSON.stringify([
       {id:'p1',name:'CNC Plasma Cutter',category:'Machines',price:850000,stock:3,icon:'🔥'},
       {id:'p2',name:'CNC Laser Machine',category:'Machines',price:1200000,stock:2,icon:'🔴'},
@@ -2869,8 +3094,81 @@ function _srvAutoConnect(){
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function today(){return new Date().toISOString().split('T')[0]}
-function fmtMoney(n){return 'Rs.'+(Number(n)||0).toLocaleString()}
-function fmtMoneyShort(n){const v=Number(n)||0;if(v>=10000000)return'Rs.'+(v/10000000).toFixed(1)+'Cr';if(v>=100000)return'Rs.'+(v/100000).toFixed(1)+'L';if(v>=1000)return'Rs.'+(v/1000).toFixed(0)+'K';return'Rs.'+v.toLocaleString()}
+function fmtMoney(n){const v=Number(n)||0;if(_currency==='USDT'){return '$'+(v/_usdtRate).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}return 'Rs.'+(v).toLocaleString()}
+function fmtMoneyShort(n){const v=Number(n)||0;if(_currency==='USDT'){const u=v/_usdtRate;if(u>=1000000)return'$'+(u/1000000).toFixed(1)+'M';if(u>=1000)return'$'+(u/1000).toFixed(1)+'K';return'$'+u.toFixed(2)}if(v>=10000000)return'Rs.'+(v/10000000).toFixed(1)+'Cr';if(v>=100000)return'Rs.'+(v/100000).toFixed(1)+'L';if(v>=1000)return'Rs.'+(v/1000).toFixed(0)+'K';return'Rs.'+v.toLocaleString()}
+var _currency='PKR';
+var _usdtRate=278.75;
+var _rateLastFetched=0;
+async function _fetchUsdtRate(){
+  if(Date.now()-_rateLastFetched<1800000 && _usdtRate>0) return _usdtRate;
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD');
+    const j=await r.json();
+    if(j&&j.rates&&j.rates.PKR){
+      _usdtRate=j.rates.PKR;
+      _rateLastFetched=Date.now();
+      localStorage.setItem('wfp_usdt_rate',JSON.stringify({rate:_usdtRate,time:_rateLastFetched}));
+      return _usdtRate;
+    }
+  }catch(e){console.warn('Rate fetch failed:',e.message)}
+  try{
+    const r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+    const j2=await r2.json();
+    if(j2&&j2.rates&&j2.rates.PKR){
+      _usdtRate=j2.rates.PKR;
+      _rateLastFetched=Date.now();
+      localStorage.setItem('wfp_usdt_rate',JSON.stringify({rate:_usdtRate,time:_rateLastFetched}));
+      return _usdtRate;
+    }
+  }catch(e2){}
+  try{const cached=JSON.parse(localStorage.getItem('wfp_usdt_rate'));if(cached&&cached.rate){_usdtRate=cached.rate;return _usdtRate}}catch(e){}
+  return _usdtRate;
+}
+(function(){try{const c=JSON.parse(localStorage.getItem('wfp_usdt_rate'));if(c&&c.rate){_usdtRate=c.rate;_rateLastFetched=c.time||0}}catch(e){}})();
+
+function _refreshAllViews(){
+  try{renderDashboard()}catch(e){}
+  try{renderAccounts()}catch(e){}
+  try{renderReimbursements()}catch(e){}
+  try{renderPOS()}catch(e){}
+  try{renderInventory()}catch(e){}
+}
+
+async function toggleCurrency(){
+  const btn=document.getElementById('cur-toggle-label');
+  const rateBtn=document.getElementById('cur-rate-btn');
+  if(_currency==='PKR'){
+    if(btn) btn.textContent='⏳ Fetching rate...';
+    await _fetchUsdtRate();
+    _currency='USDT';
+    if(btn) btn.textContent='💲 USDT (1$='+_usdtRate.toFixed(2)+')';
+    if(rateBtn) rateBtn.style.display='block';
+    toast('💲 USDT — Rate: 1 USD = '+_usdtRate.toFixed(2)+' PKR','success');
+  } else {
+    _currency='PKR';
+    if(btn) btn.textContent='🇵🇰 PKR';
+    if(rateBtn) rateBtn.style.display='none';
+    toast('🇵🇰 Switched to PKR','success');
+  }
+  _refreshAllViews();
+}
+
+function editUsdtRate(){
+  const newRate=prompt('Enter current USD to PKR rate:\n\nCurrent: 1 USD = '+_usdtRate.toFixed(2)+' PKR\n\nYou can set the exact rate you want to use for conversion.',_usdtRate.toFixed(2));
+  if(newRate===null) return;
+  const parsed=parseFloat(newRate);
+  if(!parsed||parsed<=0){toast('Invalid rate','warning');return}
+  _usdtRate=parsed;
+  _rateLastFetched=Date.now();
+  localStorage.setItem('wfp_usdt_rate',JSON.stringify({rate:_usdtRate,time:_rateLastFetched}));
+  const btn=document.getElementById('cur-toggle-label');
+  if(btn) btn.textContent='💲 USDT (1$='+_usdtRate.toFixed(2)+')';
+  _refreshAllViews();
+  toast('✅ Rate updated: 1 USD = '+_usdtRate.toFixed(2)+' PKR','success');
+}
+var _navHistory=[];
+function navBack(){if(_navHistory.length<2)return;_navHistory.pop();const prev=_navHistory[_navHistory.length-1];const el=document.getElementById('sb-'+prev);nav(prev,el,true)}
+
 function fmtDate(d){if(!d)return'—';const dt=new Date(d);return isNaN(dt)?d:dt.toLocaleDateString('en-PK',{day:'2-digit',month:'short',year:'numeric'})}
 function initials(n){return (n||'?').split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2)}
 function avatarColor(n){const colors=['#1d6fe8','#0a8a5c','#d42b2b','#6d28d9','#c97d10','#0e7fa8'];return colors[(n||'').charCodeAt(0)%colors.length]}
@@ -2918,7 +3216,7 @@ function doLogin(){
   }
   if(found && foundOffice){
     _activeOfficeId = foundOffice.id;
-    const roleMap = {Engineer:'engineer', Salesperson:'sales', Helpline:'helpline', Manager:'admin'};
+    const roleMap = {Engineer:'engineer', Salesperson:'sales', Helpline:'helpline', Manager:'admin', 'Assignment Authority':'assign_authority'};
     currentUser = {username:u, password:p, role:roleMap[found.role]||'helpline',
                    name:found.name, employeeId:found.id,
                    officeId:foundOffice.id, officeName:foundOffice.name};
@@ -2949,8 +3247,9 @@ function doLogout(){
 
 // ─── ROLE PERMISSIONS ───────────────────────────────────────────────────────
 const ROLE_PAGES = {
-  superadmin:['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports','offices'],
-  admin:     ['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports'],
+  superadmin:['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports','offices','inventory'],
+  admin:     ['dashboard','customers','members','hr','helpline','operations','pos','accounts','reimbursement','reports','inventory'],
+  assign_authority:['dashboard','helpline','operations'],
   engineer:  ['dashboard','operations'],
   sales:     ['dashboard','customers','members','pos'],
   helpline:  ['dashboard','helpline']
@@ -2986,7 +3285,7 @@ function initApp(){
   const badge=document.getElementById('role-badge');
   if(badge){
     badge.style.display=(role!=='admin'&&!isSuper)?'inline-flex':'none';
-    badge.textContent=role==='engineer'?'🔧 Engineer':role==='sales'?'💼 Sales':role==='helpline'?'📞 Helpline':'';
+    badge.textContent=role==='engineer'?'🔧 Engineer':role==='sales'?'💼 Sales':role==='helpline'?'📞 Helpline':role==='assign_authority'?'🎯 Assignment Authority':'';
   }
 
   // Show/hide "← All Offices" return button — only when super admin is inside a specific office
@@ -3100,7 +3399,7 @@ function seedDemoData(){
       employees:[
         {id:'fe1',name:'Ahmed Raza',role:'Engineer',department:'Engineering',phone:'0300-1111001',email:'ahmed@atexco.pk',salary:65000,joinDate:'2024-01-10',expertise:'CNC Machines',username:'eng_fsd1',password:'fsd123',status:'Active'},
         {id:'fe2',name:'Bilal Hassan',role:'Salesperson',department:'Sales',phone:'0300-1111002',email:'bilal@atexco.pk',salary:55000,joinDate:'2024-02-01',expertise:'B2B Sales',username:'sales_fsd1',password:'fsd123',status:'Active'},
-        {id:'fe3',name:'Sana Khan',role:'Helpline',department:'Operations',phone:'0300-1111003',email:'sana@atexco.pk',salary:38000,joinDate:'2024-03-15',expertise:'Customer Support',status:'Active'},
+        {id:'fe3',name:'Sana Khan',role:'Helpline',department:'Operations',phone:'0300-1111003',email:'sana@atexco.pk',salary:38000,joinDate:'2024-03-15',expertise:'Customer Support',username:'help_fsd1',password:'fsd123',status:'Active'},
         {id:'fe4',name:'Umar Farooq',role:'Engineer',department:'Engineering',phone:'0300-1111004',email:'umar@atexco.pk',salary:60000,joinDate:'2023-11-01',expertise:'Laser Systems',status:'Active'},
       ],
       tasks:[
@@ -3132,6 +3431,7 @@ function seedDemoData(){
         {id:'le1',name:'Kamran Ali',role:'Engineer',department:'Engineering',phone:'0300-2221001',email:'kamran@atexco.pk',salary:62000,joinDate:'2024-01-20',expertise:'Laser Systems',username:'eng_lhr1',password:'lhr123',status:'Active'},
         {id:'le2',name:'Nadia Malik',role:'Salesperson',department:'Sales',phone:'0300-2221002',email:'nadia@atexco.pk',salary:52000,joinDate:'2024-04-01',expertise:'Key Accounts',username:'sales_lhr1',password:'lhr123',status:'Active'},
         {id:'le3',name:'Tariq Mehmood',role:'Engineer',department:'Engineering',phone:'0300-2221003',email:'tariq_lhr@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'CNC Routing',status:'Active'},
+        {id:'le4',name:'Fatima Zahra',role:'Helpline',department:'Operations',phone:'0300-2221004',email:'fatima@atexco.pk',salary:35000,joinDate:'2024-06-10',expertise:'Customer Support',username:'help_lhr1',password:'lhr123',status:'Active'},
       ],
       tasks:[
         {id:'lt1',title:'Laser Calibration — Nishat Linen',assignedTo:'Kamran Ali',assignedId:'le1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Monthly calibration'},
@@ -3159,7 +3459,7 @@ function seedDemoData(){
       employees:[
         {id:'ke1',name:'Zubair Ahmed',role:'Engineer',department:'Engineering',phone:'0300-3331001',email:'zubair@atexco.pk',salary:63000,joinDate:'2024-02-10',expertise:'CNC Routing',username:'eng_khi1',password:'khi123',status:'Active'},
         {id:'ke2',name:'Rabia Noor',role:'Salesperson',department:'Sales',phone:'0300-3331002',email:'rabia@atexco.pk',salary:53000,joinDate:'2024-03-01',expertise:'Corporate Sales',username:'sales_khi1',password:'khi123',status:'Active'},
-        {id:'ke3',name:'Imran Shah',role:'Helpline',department:'Operations',phone:'0300-3331003',email:'imran_khi@atexco.pk',salary:36000,joinDate:'2024-05-01',expertise:'Customer Support',status:'Active'},
+        {id:'ke3',name:'Imran Shah',role:'Helpline',department:'Operations',phone:'0300-3331003',email:'imran_khi@atexco.pk',salary:36000,joinDate:'2024-05-01',expertise:'Customer Support',username:'help_khi1',password:'khi123',status:'Active'},
       ],
       tasks:[
         {id:'kt1',title:'Installation — Interloop Ltd',assignedTo:'Zubair Ahmed',assignedId:'ke1',priority:'High',dueDate:'2026-04-27',status:'Pending',notes:'Full installation + training required'},
@@ -3184,8 +3484,9 @@ function seedDemoData(){
         {id:'ic2',name:'Pakistan Woolens',phone:'051-2801002',email:'pkwool@gmail.com',city:'Rawalpindi',cnic:'37101-2222222-2',machine:'CNC Router',salesperson:'Hira Baig',salespersonId:'ie2',price:650000,advance:0,status:'Prospect',docs:[],notes:'Follow up pending',date:'2026-04-12',isMember:false},
       ],
       employees:[
-        {id:'ie1',name:'Asad Iqbal',role:'Engineer',department:'Engineering',phone:'0300-4441001',email:'asad@atexco.pk',salary:67000,joinDate:'2024-01-05',expertise:'CNC & Automation',status:'Active'},
-        {id:'ie2',name:'Hira Baig',role:'Salesperson',department:'Sales',phone:'0300-4441002',email:'hira@atexco.pk',salary:51000,joinDate:'2024-05-01',expertise:'Government Sector',status:'Active'},
+        {id:'ie1',name:'Asad Iqbal',role:'Engineer',department:'Engineering',phone:'0300-4441001',email:'asad@atexco.pk',salary:67000,joinDate:'2024-01-05',expertise:'CNC & Automation',username:'eng_isl1',password:'isl123',status:'Active'},
+        {id:'ie2',name:'Hira Baig',role:'Salesperson',department:'Sales',phone:'0300-4441002',email:'hira@atexco.pk',salary:51000,joinDate:'2024-05-01',expertise:'Government Sector',username:'sales_isl1',password:'isl123',status:'Active'},
+        {id:'ie3',name:'Ayesha Tariq',role:'Helpline',department:'Operations',phone:'0300-4441003',email:'ayesha@atexco.pk',salary:34000,joinDate:'2024-07-01',expertise:'Customer Support',username:'help_isl1',password:'isl123',status:'Active'},
       ],
       tasks:[
         {id:'it1',title:'Site Visit — Kohinoor Textile',assignedTo:'Asad Iqbal',assignedId:'ie1',priority:'High',dueDate:'2026-04-27',status:'In Progress',notes:'Monthly maintenance visit'},
@@ -3206,8 +3507,9 @@ function seedDemoData(){
         {id:'pc2',name:'Frontier Fabrics',phone:'091-2201002',email:'frontier@gmail.com',city:'Peshawar',cnic:'17301-2222222-2',machine:'CNC Router',salesperson:'Amna Bibi',salespersonId:'pe2',price:650000,advance:0,status:'Prospect',docs:[],notes:'Meeting scheduled',date:'2026-04-15',isMember:false},
       ],
       employees:[
-        {id:'pe1',name:'Waheed Khan',role:'Engineer',department:'Engineering',phone:'0300-5551001',email:'waheed@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'Welding Systems',status:'Active'},
-        {id:'pe2',name:'Amna Bibi',role:'Salesperson',department:'Sales',phone:'0300-5551002',email:'amna@atexco.pk',salary:48000,joinDate:'2024-07-01',expertise:'Regional Sales',status:'Active'},
+        {id:'pe1',name:'Waheed Khan',role:'Engineer',department:'Engineering',phone:'0300-5551001',email:'waheed@atexco.pk',salary:58000,joinDate:'2024-06-01',expertise:'Welding Systems',username:'eng_psh1',password:'psh123',status:'Active'},
+        {id:'pe2',name:'Amna Bibi',role:'Salesperson',department:'Sales',phone:'0300-5551002',email:'amna@atexco.pk',salary:48000,joinDate:'2024-07-01',expertise:'Regional Sales',username:'sales_psh1',password:'psh123',status:'Active'},
+        {id:'pe3',name:'Noman Afridi',role:'Helpline',department:'Operations',phone:'0300-5551003',email:'noman@atexco.pk',salary:32000,joinDate:'2024-08-01',expertise:'Customer Support',username:'help_psh1',password:'psh123',status:'Active'},
       ],
       tasks:[
         {id:'pt1',title:'Welding Machine Service — Gadoon Textile',assignedTo:'Waheed Khan',assignedId:'pe1',priority:'Medium',dueDate:'2026-05-01',status:'Pending',notes:''},
@@ -3277,20 +3579,25 @@ function seedDemoData(){
     {id:'p55',name:'USB Pendant Controller',category:'Accessories',price:8500,stock:20,icon:'🕹️'},
     {id:'p56',name:'Clamp Set T-Slot (12pcs)',category:'Accessories',price:6500,stock:18,icon:'🗜️'},
   ]);
-  lsSave('attendance',        []);
-  lsSave('leaves',            []);
-  lsSave('salary_records',    []);
-  lsSave('installment_plans', []);
+  lsSave('attendance',        d.attendance        || []);
+  lsSave('leaves',            d.leaves            || []);
+  lsSave('salary_records',    d.salary_records    || []);
+  lsSave('installment_plans', d.installment_plans || []);
+  lsSave('company_accounts',  d.company_accounts  || []);
   lsSave(seedKey, ['v10']);
 }
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
-function nav(page, el){
+function nav(page, el, isBack){
   // Hard block — non-admin can only access their allowed pages
   if(!canAccess(page)){
     toast('⛔ Access restricted — you do not have permission to view this page','warning');
     return;
   }
+  // Track navigation history for back button
+  if(!isBack){_navHistory.push(page)}
+  const backBtn=document.getElementById('top-back-btn');
+  if(backBtn) backBtn.style.display=_navHistory.length>1?'flex':'none';
 
   document.querySelectorAll('#sb .sb-row').forEach(r=>r.classList.remove('on'));
   if(el) el.classList.add('on');
@@ -3307,7 +3614,7 @@ function nav(page, el){
     helpline:'Helpline & Complaints', operations:'My Tasks',
     accounts:'Account Management', hr:'HR Management', pos:'Point of Sale',
     reports:'Reports & Analytics', reimbursement:'Reimbursement & Recovery',
-    offices:'🏢 Office Management'
+    offices:'🏢 Office Management', inventory:'📦 Inventory'
   }[page]||page;
   const tcEl=document.getElementById('top-cur');
   if(tcEl) tcEl.textContent=pageTitle;
@@ -3323,6 +3630,7 @@ function nav(page, el){
   if(page==='reports') renderReports();
   if(page==='reimbursement'){try{renderReimbursements();}catch(e){console.error('Reimb render error:',e);toast('Error: '+e.message,'danger');}}
   if(page==='offices') renderOfficesPage();
+  if(page==='inventory') renderInventory();
 }
 
 // ─── DROPDOWN POPULATION ─────────────────────────────────────────────────────
@@ -3421,6 +3729,9 @@ function populateDropdowns(){
     instSP.innerHTML='<option value="">— Select —</option>'+
       spList.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
   }
+
+  // Company account dropdown in reimbursement
+  populateCompanyAccountDropdown();
 }
 
 // ─── SUPER ADMIN GLOBAL DASHBOARD ────────────────────────────────────────────
@@ -3543,53 +3854,58 @@ function _renderSuperAdminDashboard(){
         </div>
       </div>
 
-      <!-- Revenue Bar Chart -->
+      <!-- Employees -->
       <div class="card" style="padding:18px">
-        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">📊 Revenue by Office</div>
-        ${barChart(officeRows.map(r=>({label:r.o.name,val:r.rev,col:r.o.color,display:fmtMoney(r.rev)})),revMax)}
-        <div style="border-top:1px solid var(--line2);margin-top:12px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          ${officeRows.map(r=>`
-            <div style="background:${r.o.color}10;border-radius:8px;padding:8px 10px;border:1px solid ${r.o.color}25">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">👥 Employees</div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
+            ${donut(officeRows.map(r=>({val:r.emps.length,col:r.o.color})),110,16)}
+            <div style="position:absolute;text-align:center">
+              <div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--ink)">${totalEmps}</div>
+            </div>
+          </div>
+          <div style="flex:1">
+            ${barChart(officeRows.map(r=>({label:r.o.city,val:r.emps.length,col:r.o.color,display:String(r.emps.length)})),empMax)}
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line2);margin-top:14px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${officeRows.map(r=>{
+            const engs=r.emps.filter(e=>e.role==='Engineer').length;
+            const slp=r.emps.filter(e=>e.role==='Salesperson').length;
+            const hlp=r.emps.filter(e=>e.role==='Helpline').length;
+            return `<div style="background:${r.o.color}10;border-radius:8px;padding:8px 10px;border:1px solid ${r.o.color}25">
               <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${r.o.city}</div>
-              <div style="font-size:11px;font-weight:700;color:var(--green)">+${fmtMoney(r.rev)}</div>
-              <div style="font-size:10px;color:var(--red)">-${fmtMoney(r.exp)}</div>
-            </div>`).join('')}
+              <div style="font-size:11px;font-weight:700;color:var(--ink)">${r.emps.length} staff</div>
+              <div style="font-size:9px;color:var(--muted)">${engs} eng · ${slp} sales · ${hlp} help</div>
+            </div>`;
+          }).join('')}
         </div>
       </div>
 
-      <!-- Customers + Employees donut column -->
-      <div style="display:flex;flex-direction:column;gap:16px">
-
-        <!-- Customers Donut -->
-        <div class="card" style="padding:16px;flex:1">
-          <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">🤝 Customers</div>
-          <div style="display:flex;align-items:center;gap:14px">
-            <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
-              ${donut(officeRows.map(r=>({val:r.custs.length,col:r.o.color})),90,14)}
-              <div style="position:absolute;text-align:center">
-                <div style="font-family:var(--fh);font-size:14px;font-weight:800;color:var(--ink)">${totalCusts}</div>
-              </div>
+      <!-- Customers -->
+      <div class="card" style="padding:18px">
+        <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px">🤝 Customers</div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
+            ${donut(officeRows.map(r=>({val:r.custs.length,col:r.o.color})),110,16)}
+            <div style="position:absolute;text-align:center">
+              <div style="font-family:var(--fh);font-size:18px;font-weight:800;color:var(--ink)">${totalCusts}</div>
             </div>
-            <div style="flex:1">
-              ${barChart(officeRows.map(r=>({label:r.o.city,val:r.custs.length,col:r.o.color,display:String(r.custs.length)})),custMax)}
-            </div>
+          </div>
+          <div style="flex:1">
+            ${barChart(officeRows.map(r=>({label:r.o.city,val:r.custs.length,col:r.o.color,display:String(r.custs.length)})),custMax)}
           </div>
         </div>
-
-        <!-- Employees Donut -->
-        <div class="card" style="padding:16px;flex:1">
-          <div style="font-family:var(--fh);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">👥 Employees</div>
-          <div style="display:flex;align-items:center;gap:14px">
-            <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
-              ${donut(officeRows.map(r=>({val:r.emps.length,col:r.o.color})),90,14)}
-              <div style="position:absolute;text-align:center">
-                <div style="font-family:var(--fh);font-size:14px;font-weight:800;color:var(--ink)">${totalEmps}</div>
-              </div>
-            </div>
-            <div style="flex:1">
-              ${barChart(officeRows.map(r=>({label:r.o.city,val:r.emps.length,col:r.o.color,display:String(r.emps.length)})),empMax)}
-            </div>
-          </div>
+        <div style="border-top:1px solid var(--line2);margin-top:14px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${officeRows.map(r=>{
+            const members=r.custs.filter(c=>c.isMember).length;
+            const active=r.custs.filter(c=>c.status==='Active').length;
+            return `<div style="background:${r.o.color}10;border-radius:8px;padding:8px 10px;border:1px solid ${r.o.color}25">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${r.o.city}</div>
+              <div style="font-size:11px;font-weight:700;color:var(--ink)">${r.custs.length} clients</div>
+              <div style="font-size:9px;color:var(--muted)">${active} active · ${members} ⭐ members</div>
+            </div>`;
+          }).join('')}
         </div>
       </div>
     </div>
@@ -4735,7 +5051,19 @@ function deleteTask(id){
 
 // ─── ACCOUNTS ────────────────────────────────────────────────────────────────
 function renderAccounts(){
-  const txns=ls('transactions');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  let txns;
+  if(isSuper){
+    txns=[];
+    const offices=getOffices();
+    offices.forEach(o=>{
+      const offTxns=(lsOffice(o.id,'transactions')||[]).map(t=>({...t,_office:o.name,_officeColor:o.color}));
+      txns=txns.concat(offTxns);
+    });
+    txns.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  } else {
+    txns=ls('transactions');
+  }
   const income=txns.filter(t=>t.type==='Income').reduce((a,t)=>a+(t.amount||0),0);
   const expense=txns.filter(t=>t.type==='Expense').reduce((a,t)=>a+(t.amount||0),0);
   const advance=txns.filter(t=>t.category==='Advance Payment').reduce((a,t)=>a+(t.amount||0),0);
@@ -4751,12 +5079,12 @@ function renderAccounts(){
   tbody.innerHTML=txns.map(t=>`
     <tr>
       <td style="font-family:var(--fm);font-size:11.5px">${fmtDate(t.date)}</td>
-      <td><div style="font-weight:600">${t.description}</div></td>
+      <td><div style="font-weight:600">${t.description}</div>${t._office?`<span style="font-size:9px;padding:1px 6px;border-radius:4px;background:${t._officeColor||'var(--brand)'}15;color:${t._officeColor||'var(--brand)'};font-weight:600">${t._office}</span>`:''}</td>
       <td><span class="tag tm">${t.category}</span></td>
       <td><span class="tag ${t.type==='Income'?'tg':'tr'}">${t.type==='Income'?'💚 Income':'🔴 Expense'}</span></td>
       <td style="font-weight:700;color:${t.type==='Income'?'var(--green)':'var(--red)'};font-family:var(--fm)">${t.type==='Income'?'+':'-'}${fmtMoney(t.amount)}</td>
       <td style="font-size:11.5px;color:var(--muted)">${t.ref||'—'}</td>
-      <td><button class="btn bd xs" onclick="deleteTxn('${t.id}')">🗑</button></td>
+      <td>${isSuper?'':'<button class="btn bd xs" onclick="deleteTxn(\''+t.id+'\')">🗑</button>'}</td>
     </tr>`).join('');
 }
 
@@ -4780,11 +5108,12 @@ function deleteTxn(id){
 
 // ─── REPORTS ─────────────────────────────────────────────────────────────────
 function renderReports(){
-  const txns=ls('transactions');
-  const custs=ls('customers');
-  const comps=ls('complaints');
-  const emps=ls('employees');
-  const sales=ls('pos_sales');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  const txns = isSuper ? (()=>{let all=[];getOffices().forEach(o=>{all=all.concat(lsOffice(o.id,'transactions')||[])});return all})() : ls('transactions');
+  const custs = lsAll('customers');
+  const comps = lsAll('complaints');
+  const emps = isSuper ? (()=>{let all=[];getOffices().forEach(o=>{all=all.concat(lsOffice(o.id,'employees')||[])});return all})() : ls('employees');
+  const sales = isSuper ? (()=>{let all=[];getOffices().forEach(o=>{all=all.concat(lsOffice(o.id,'pos_sales')||[])});return all})() : ls('pos_sales');
 
   const income=txns.filter(t=>t.type==='Income').reduce((a,t)=>a+(t.amount||0),0);
   const expense=txns.filter(t=>t.type==='Expense').reduce((a,t)=>a+(t.amount||0),0);
@@ -5257,7 +5586,8 @@ let cart=[];
 let posCategory='';
 
 function renderPOS(){
-  renderProducts();
+  populatePOSProductSelect();
+  renderPOSQuickPicks();
   renderCartUI();
   renderPOSSales();
   // Ensure sale tab is active and installments hidden on entry
@@ -5277,6 +5607,64 @@ function renderPOS(){
   }
 }
 
+function populatePOSProductSelect(){
+  const catFilter = document.getElementById('pos-sel-cat')?.value || '';
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  let prods;
+  if(isSuper){
+    const offices = getOffices();
+    const prodMap = {};
+    offices.forEach(o=>{(lsOffice(o.id,'products')||[]).forEach(p=>{
+      if(!prodMap[p.id]) prodMap[p.id]={...p,_totalStock:p.stock||0};
+      else prodMap[p.id]._totalStock+=(p.stock||0);
+    })});
+    prods = Object.values(prodMap);
+  } else {
+    prods = ls('products');
+  }
+  if(catFilter) prods = prods.filter(p=>p.category===catFilter);
+  prods = prods.filter(p=>(isSuper?p._totalStock:p.stock)>0);
+
+  const sel = document.getElementById('pos-sel-product');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">— Select product —</option>' +
+    prods.map(p=>{
+      const stock = isSuper ? p._totalStock : p.stock;
+      return `<option value="${p.id}">${p.icon||'📦'} ${p.name} — ${fmtMoney(p.price)} (Stock: ${stock})</option>`;
+    }).join('');
+
+  // Show product info on selection
+  sel.onchange = function(){
+    const info = document.getElementById('pos-sel-info');
+    if(!info) return;
+    const prod = prods.find(x=>x.id===sel.value);
+    if(prod){
+      const stock = isSuper ? prod._totalStock : prod.stock;
+      const photo = prod.photos&&prod.photos[0] ? `<img src="${prod.photos[0]}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0">` : `<div style="width:48px;height:48px;border-radius:8px;background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${prod.icon||'📦'}</div>`;
+      info.style.display='flex';
+      info.style.cssText='display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--canvas);border:1px solid var(--line)';
+      info.innerHTML=`${photo}<div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--ink)">${prod.name}</div><div style="font-size:11px;color:var(--muted)">${prod.category}</div></div><div style="text-align:right"><div style="font-weight:800;font-size:15px;color:var(--brand);font-family:var(--fm)">${fmtMoney(prod.price)}</div><div style="font-size:10px;color:${stock<=3?'var(--amber)':'var(--green)'};font-weight:600">Stock: ${stock}</div></div>`;
+    } else {
+      info.style.display='none';
+      info.innerHTML='';
+    }
+  };
+}
+
+function renderPOSQuickPicks(){}
+
+function addSelectedToCart(){
+  const selEl = document.getElementById('pos-sel-product');
+  const qtyEl = document.getElementById('pos-sel-qty');
+  const prodId = selEl?.value;
+  const qty = parseInt(qtyEl?.value)||1;
+  if(!prodId){toast('Select a product first','warning');return}
+  for(let i=0;i<qty;i++) addToCart(prodId);
+  selEl.value='';
+  if(qtyEl) qtyEl.value='1';
+  document.getElementById('pos-sel-info').style.display='none';
+}
+
 function onPaymentMethodChange(){
   const method=document.getElementById('cart-payment').value;
   const details=document.getElementById('cart-payment-details');
@@ -5287,24 +5675,38 @@ function onPaymentMethodChange(){
   if(method==='Cash'){
     details.innerHTML='';
   } else if(method==='Cheque'){
+    const compAccs = ls('company_accounts',[]);
+    const accOpts = compAccs.length
+      ? compAccs.map(a=>`<option value="${a.id}">${a.title} — ${a.bank} (${a.number})</option>`).join('')
+      : '<option value="">No accounts added — go to Accounts → Company Accounts</option>';
     details.innerHTML=`
       <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;margin-bottom:2px">
         <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px">🧾 Cheque Details</div>
         <label style="${labelStyle}">Cheque Number *</label>
         <input id="cart-cheque-no" placeholder="e.g. CHQ-12345" style="${inputStyle}">
-        <label style="${labelStyle}">Bank Name *</label>
+        <label style="${labelStyle}">Client's Bank Name *</label>
         <input id="cart-bank-name" placeholder="e.g. HBL, MCB, UBL, Allied" style="${inputStyle}">
-        <label style="${labelStyle}">Deposit Account / Branch</label>
-        <input id="cart-bank-branch" placeholder="e.g. Main Branch, Account #..." style="${inputStyle}margin-bottom:0">
+        <label style="${labelStyle}">Deposit to Our Account *</label>
+        <select id="cart-cheque-deposit-acc" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;font-size:12px;outline:none;margin-bottom:6px;cursor:pointer">
+          <option value="">— Select company account —</option>
+          ${accOpts}
+        </select>
       </div>`;
   } else if(method==='Bank Transfer'){
+    const compAccs = ls('company_accounts',[]);
+    const accOpts = compAccs.length
+      ? compAccs.map(a=>`<option value="${a.id}">${a.title} — ${a.bank} (${a.number})</option>`).join('')
+      : '<option value="">No accounts added — go to Accounts → Company Accounts</option>';
     details.innerHTML=`
       <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;margin-bottom:2px">
         <div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px">🏦 Transfer Details</div>
-        <label style="${labelStyle}">Customer's Bank *</label>
-        <input id="cart-from-bank" placeholder="Bank customer transferred from" style="${inputStyle}">
-        <label style="${labelStyle}">Deposited to Account *</label>
-        <input id="cart-to-account" placeholder="Our bank account / title" style="${inputStyle}">
+        <label style="${labelStyle}">Customer's Bank / Account *</label>
+        <input id="cart-from-bank" placeholder="Bank & account customer transferred from" style="${inputStyle}">
+        <label style="${labelStyle}">Deposited to Our Account *</label>
+        <select id="cart-to-account" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;font-size:12px;outline:none;margin-bottom:6px;cursor:pointer">
+          <option value="">— Select company account —</option>
+          ${accOpts}
+        </select>
         <label style="${labelStyle}">Transaction / Reference ID</label>
         <input id="cart-trf-ref" placeholder="e.g. TRF-98765" style="${inputStyle}margin-bottom:0">
       </div>`;
@@ -5498,13 +5900,20 @@ function checkoutPOS(){
   if(payMethod==='Cheque'){
     const chequeNo=(document.getElementById('cart-cheque-no')?.value||'').trim();
     const bankName=(document.getElementById('cart-bank-name')?.value||'').trim();
+    const depositAccId=(document.getElementById('cart-cheque-deposit-acc')?.value||'').trim();
     if(!chequeNo||!bankName){toast('Please enter Cheque Number and Bank Name','warning');return;}
-    payDetails={chequeNo, bankName, branch:document.getElementById('cart-bank-branch')?.value||''};
+    if(!depositAccId){toast('Please select which company account this cheque will be deposited to','warning');return;}
+    const depositAcc=ls('company_accounts',[]).find(a=>a.id===depositAccId);
+    const depositAccLabel=depositAcc?`${depositAcc.title} — ${depositAcc.bank} (${depositAcc.number})`:'';
+    payDetails={chequeNo, bankName, depositAccId, depositAccLabel};
   } else if(payMethod==='Bank Transfer'){
     const fromBank=(document.getElementById('cart-from-bank')?.value||'').trim();
-    const toAccount=(document.getElementById('cart-to-account')?.value||'').trim();
-    if(!fromBank||!toAccount){toast('Please enter bank transfer details','warning');return;}
-    payDetails={fromBank, toAccount, trfRef:document.getElementById('cart-trf-ref')?.value||''};
+    const toAccountId=(document.getElementById('cart-to-account')?.value||'').trim();
+    if(!fromBank){toast('Please enter customer\'s bank name','warning');return;}
+    if(!toAccountId){toast('Please select which company account received the payment','warning');return;}
+    const compAcc=ls('company_accounts',[]).find(a=>a.id===toAccountId);
+    const toAccountLabel=compAcc?`${compAcc.title} — ${compAcc.bank} (${compAcc.number})`:'';
+    payDetails={fromBank, toAccountId, toAccountLabel, trfRef:document.getElementById('cart-trf-ref')?.value||''};
   } else if(payMethod==='Installment'){
     const downPay=parseFloat(document.getElementById('cart-down-pay')?.value)||0;
     const instMonths=parseInt(document.getElementById('cart-inst-months')?.value)||12;
@@ -5538,17 +5947,46 @@ function checkoutPOS(){
   const sales=ls('pos_sales');
   sales.unshift({id:saleId,customer:custName,customerId:custId,items:cart.map(i=>`${i.name}(${i.qty})`).join(', '),subtotal,discount,total,payment:payMethod,payDetails,date:saleDate,cartSnapshot:saleItems});
   lsSave('pos_sales',sales);
-  // Add to transactions
-  const txns=ls('transactions');
-  txns.unshift({id:uid(),date:saleDate,description:`POS Sale — ${custName}`,category:'Machine Sale',type:'Income',amount:total,method:payMethod,ref:saleId,notes:''});
-  lsSave('transactions',txns);
+
+  // ── CHEQUE: Auto-create Reimbursement entry (Pending → Super Admin must clear) ──
+  if(payMethod==='Cheque'){
+    const reimbs=ls('reimbursements');
+    const refNo='RMB-'+String(reimbs.length+1).padStart(4,'0');
+    reimbs.unshift({
+      id:uid(), refNo, clientId:custId, clientName:custName, amount:total,
+      paymentType:'Cheque', mode:'Full Payment',
+      ref:payDetails.chequeNo, chequeDate:'', bankName:payDetails.bankName,
+      clientAccount:'', companyAccountId:payDetails.depositAccId||'',
+      receivedBy:currentUser?.name||'', receivedById:currentUser?.engineerId||'',
+      depositedBy:'', depositedById:'',
+      date:saleDate, status:'Pending', clearedDate:'',
+      depositSlip:'',
+      notes:`Auto-created from POS Sale ${saleId}. Cheque ${payDetails.chequeNo} from ${payDetails.bankName}. Deposit to: ${payDetails.depositAccLabel||'—'}. Awaiting Super Admin clearance.`,
+      posSaleId:saleId
+    });
+    lsSave('reimbursements',reimbs);
+    toast('📋 Cheque logged in Reimbursement as Pending — Super Admin will verify & clear','info');
+    // Do NOT add to transactions yet — will be added when Super Admin clears it
+  } else if(payMethod==='Bank Transfer'){
+    // ── BANK TRANSFER: Record against company account + add to transactions immediately ──
+    const compAcc=ls('company_accounts',[]).find(a=>a.id===payDetails.toAccountId);
+    const txns=ls('transactions');
+    txns.unshift({id:uid(),date:saleDate,description:`POS Sale — ${custName} (via ${compAcc?compAcc.bank+' '+compAcc.number:'Bank Transfer'})`,category:'Machine Sale',type:'Income',amount:total,method:'Bank Transfer',ref:saleId+(payDetails.trfRef?' / '+payDetails.trfRef:''),notes:`From: ${payDetails.fromBank} → To: ${compAcc?compAcc.title+' — '+compAcc.bank:''}`,companyAccountId:payDetails.toAccountId});
+    lsSave('transactions',txns);
+  } else {
+    // ── CASH: Add to transactions directly ──
+    const txns=ls('transactions');
+    txns.unshift({id:uid(),date:saleDate,description:`POS Sale — ${custName}`,category:'Machine Sale',type:'Income',amount:total,method:payMethod,ref:saleId,notes:''});
+    lsSave('transactions',txns);
+  }
+
   // Decrement stock
   const prods=ls('products');
   cart.forEach(ci=>{const p=prods.find(x=>x.id===ci.id);if(p&&p.stock>0)p.stock=Math.max(0,p.stock-ci.qty);});
   lsSave('products',prods);
 
   // Show invoice BEFORE clearing cart
-  showInvoice({id:saleId,customer:custName,items:saleItems,subtotal,discount,total,payment:payMethod,date:saleDate});
+  showInvoice({id:saleId,customer:custName,customerId:custId,items:saleItems,subtotal,discount,total,payment:payMethod,payDetails,date:saleDate});
 
   cart=[];
   if(document.getElementById('cart-cust-select')) document.getElementById('cart-cust-select').value='';
@@ -5556,6 +5994,8 @@ function checkoutPOS(){
   if(document.getElementById('cart-discount')) document.getElementById('cart-discount').value='';
   renderCartUI();
   renderPOSSales();
+  populatePOSProductSelect?.();
+  renderPOSQuickPicks?.();
 }
 
 function showInvoice(sale){
@@ -5601,7 +6041,28 @@ function showInvoice(sale){
         <div style="background:#f4f7fb;border-radius:10px;padding:14px 16px;border:1px solid #dde6f0">
           <div style="font-size:10px;font-weight:700;color:#8fa3bc;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Payment Details</div>
           <div style="font-size:13px;font-weight:600;color:#0a1628">Method: ${sale.payment}</div>
-          <div style="font-size:11.5px;color:#5c738f;margin-top:2px">Status: <span style="color:#0a8a5c;font-weight:700">✅ Paid</span></div>
+          ${(()=>{
+            const pd=sale.payDetails||{};
+            if(sale.payment==='Cheque'){
+              return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #dde6f0;font-size:12px;color:#3b4f6b;line-height:2">'
+                +'<div><span style="color:#8fa3bc;font-weight:600">Cheque #:</span> <b>'+( pd.chequeNo||'—')+'</b></div>'
+                +'<div><span style="color:#8fa3bc;font-weight:600">Client Bank:</span> '+(pd.bankName||'—')+'</div>'
+                +'<div><span style="color:#8fa3bc;font-weight:600">Deposit To:</span> <b style="color:#0a8a5c">'+(pd.depositAccLabel||'—')+'</b></div>'
+                +'<div style="margin-top:4px"><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">⏳ Pending Clearance</span></div>'
+                +'</div>';
+            } else if(sale.payment==='Bank Transfer'){
+              return '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #dde6f0;font-size:12px;color:#3b4f6b;line-height:2">'
+                +'<div><span style="color:#8fa3bc;font-weight:600">Client Bank/A.C:</span> '+(pd.fromBank||'—')+'</div>'
+                +'<div><span style="color:#8fa3bc;font-weight:600">Deposited To:</span> <b style="color:#0a8a5c">'+(pd.toAccountLabel||'—')+'</b></div>'
+                +(pd.trfRef?'<div><span style="color:#8fa3bc;font-weight:600">Ref / TRF ID:</span> <b>'+pd.trfRef+'</b></div>':'')
+                +'<div style="margin-top:4px"><span style="background:#dcfce7;color:#065f46;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">✅ Paid</span></div>'
+                +'</div>';
+            } else if(sale.payment==='Cash'){
+              return '<div style="font-size:11.5px;color:#5c738f;margin-top:2px">Status: <span style="color:#0a8a5c;font-weight:700">✅ Paid — Cash</span></div>';
+            } else {
+              return '<div style="font-size:11.5px;color:#5c738f;margin-top:2px">Status: <span style="color:#0a8a5c;font-weight:700">✅ Confirmed</span></div>';
+            }
+          })()}
         </div>
       </div>
 
@@ -5683,24 +6144,44 @@ function viewSaleInvoice(saleId){
   showInvoice({...sale,items});
 }
 
+var _prodPhotos=[];
+function handleProductPhotos(input){
+  const files=Array.from(input.files).slice(0,2);
+  _prodPhotos=[];
+  const preview=document.getElementById('prod-photo-preview');
+  preview.innerHTML='';
+  files.forEach((f,i)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      if(_prodPhotos.length<2) _prodPhotos.push(e.target.result);
+      preview.innerHTML=_prodPhotos.map((p,j)=>`<div style="position:relative"><img src="${p}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--line)"><span onclick="_prodPhotos.splice(${j},1);handleProductPhotos({files:[]})" style="position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;font-weight:700">×</span></div>`).join('');
+    };
+    reader.readAsDataURL(f);
+  });
+  input.value='';
+}
+
 function saveProduct(){
   const name=document.getElementById('prod-name').value.trim();
   const price=parseFloat(document.getElementById('prod-price').value)||0;
   if(!name||!price){toast('Name and price required','warning');return}
   const prods=ls('products');
+  const prodData={name,category:document.getElementById('prod-cat').value,price,stock:parseInt(document.getElementById('prod-stock').value)||0,icon:document.getElementById('prod-icon').value||'📦',photos:_prodPhotos.slice(0,2)};
   if(editingProductId){
     const idx=prods.findIndex(p=>p.id===editingProductId);
-    if(idx>-1) prods[idx]={...prods[idx],name,category:document.getElementById('prod-cat').value,price,stock:parseInt(document.getElementById('prod-stock').value)||0,icon:document.getElementById('prod-icon').value||'📦'};
+    if(idx>-1) prods[idx]={...prods[idx],...prodData};
     editingProductId=null;
   } else {
-    prods.unshift({id:uid(),name,category:document.getElementById('prod-cat').value,price,stock:parseInt(document.getElementById('prod-stock').value)||1,icon:document.getElementById('prod-icon').value||'📦'});
+    prods.unshift({id:uid(),...prodData});
   }
   lsSave('products',prods);
   document.querySelector('#m-add-product .mtit').textContent='📦 Add Product';
   document.querySelector('#m-add-product .mft .btn.bp').textContent='Add Product';
   closeModal('m-add-product');
+  _prodPhotos=[];
   resetForm(['prod-name','prod-price','prod-icon']);
-  renderProducts();toast('Product saved','success');
+  document.getElementById('prod-photo-preview').innerHTML='';
+  renderInventory?.();populatePOSProductSelect?.();renderPOSQuickPicks?.();toast('Product saved','success');
 }
 
 let editingProductId=null;
@@ -5708,11 +6189,14 @@ function editProduct(id){
   const p=ls('products').find(x=>x.id===id);
   if(!p)return;
   editingProductId=id;
-  document.getElementById('prod-name').value=p.name||'';
   document.getElementById('prod-cat').value=p.category||'Machines';
+  document.getElementById('prod-name').value=p.name||'';
   document.getElementById('prod-price').value=p.price||'';
   document.getElementById('prod-stock').value=p.stock||0;
   document.getElementById('prod-icon').value=p.icon||'';
+  _prodPhotos=(p.photos||[]).slice(0,2);
+  const preview=document.getElementById('prod-photo-preview');
+  preview.innerHTML=_prodPhotos.map((ph,j)=>`<div style="position:relative"><img src="${ph}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--line)"><span onclick="_prodPhotos.splice(${j},1);document.getElementById('prod-photo-preview').innerHTML=_prodPhotos.map((p2,k)=>'<img src=\\''+p2+'\\' style=\\'width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--line)\\'>'  ).join('')" style="position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;font-weight:700">×</span></div>`).join('');
   document.querySelector('#m-add-product .mtit').textContent='✏️ Edit Product';
   document.querySelector('#m-add-product .mft .btn.bp').textContent='Update Product';
   openModal('m-add-product');
@@ -5721,7 +6205,7 @@ function editProduct(id){
 function deleteProduct(id){
   if(!confirm('Delete this product?'))return;
   lsSave('products',ls('products').filter(p=>p.id!==id));
-  renderProducts();toast('Product deleted','warning');
+  renderInventory?.();populatePOSProductSelect?.();renderPOSQuickPicks?.();toast('Product deleted','warning');
 }
 
 function renderPOSSales(){
@@ -6083,7 +6567,7 @@ function suggestUsername(){
   if(!e) return;
   // Build suggestion: firstname.role abbreviation
   const first = (e.name||'').split(' ')[0].toLowerCase().replace(/[^a-z]/g,'');
-  const roleMap = {Engineer:'eng',Salesperson:'sales',Helpline:'help',Manager:'mgr',HR:'hr',Accountant:'acc'};
+  const roleMap = {Engineer:'eng',Salesperson:'sales',Helpline:'help',Manager:'mgr','Assignment Authority':'auth',HR:'hr',Accountant:'acc'};
   const roleAbbr = roleMap[e.role]||'user';
   const suggestion = first + '.' + roleAbbr;
   document.getElementById('cred-username').value = suggestion;
@@ -6448,20 +6932,6 @@ function posTab(tab, el){
 function renderReimbursements(){
   const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
   let reimbs = lsAll('reimbursements');
-  if(!reimbs || !reimbs.length){
-    reimbs = [
-      {id:'rmb1',refNo:'RMB-0001',clientName:'Muhammad Arif',amount:150000,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4451',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-04-02',status:'Cleared',clearedDate:'2026-04-03',notes:'First installment cheque for CNC Plasma Cutter'},
-      {id:'rmb2',refNo:'RMB-0002',clientName:'Tariq Hussain',amount:200000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-8821',bankName:'MCB',receivedBy:'Admin User',depositedBy:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Awaiting bank confirmation — CNC Laser Machine final payment'},
-      {id:'rmb3',refNo:'RMB-0003',clientName:'Zubair Steel Works',amount:80000,paymentType:'Cash',mode:'Advance',ref:'',bankName:'',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-28',status:'Cleared',clearedDate:'2026-03-28',notes:'Cash advance collected during site visit for Welding Machine'},
-      {id:'rmb4',refNo:'RMB-0004',clientName:'Muhammad Arif',amount:58333,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4452',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-05',status:'Cleared',clearedDate:'2026-03-06',notes:'2nd installment — Month 2 of 12'},
-      {id:'rmb5',refNo:'RMB-0005',clientName:'Iqbal Brothers',amount:35000,paymentType:'Cheque',mode:'Part Payment',ref:'CHQ-7712',bankName:'UBL',receivedBy:'Usman Malik',depositedBy:'',date:'2026-04-01',status:'Pending',clearedDate:'',notes:'Partial booking amount for CNC Router — cheque pending clearance'},
-      {id:'rmb6',refNo:'RMB-0006',clientName:'Tariq Hussain',amount:62500,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-5001',bankName:'MCB',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-01',status:'Cleared',clearedDate:'2026-03-02',notes:'Month 1 installment — CNC Laser Machine plan'},
-      {id:'rmb7',refNo:'RMB-0007',clientName:'Zubair Steel Works',amount:120000,paymentType:'Bank Transfer',mode:'Full Payment',ref:'TRF-9954',bankName:'Allied Bank',receivedBy:'Admin User',depositedBy:'',date:'2026-04-03',status:'Pending',clearedDate:'',notes:'Remaining balance for Welding Machine — bank transfer initiated'},
-      {id:'rmb8',refNo:'RMB-0008',clientName:'Iqbal Brothers',amount:20000,paymentType:'Cash',mode:'Advance',ref:'',bankName:'',receivedBy:'Usman Malik',depositedBy:'Admin User',date:'2026-03-20',status:'Cleared',clearedDate:'2026-03-20',notes:'Initial token/booking cash advance'},
-      {id:'rmb9',refNo:'RMB-0009',clientName:'Muhammad Arif',amount:58333,paymentType:'Cheque',mode:'Installment Recovery',ref:'CHQ-4453',bankName:'HBL',receivedBy:'Usman Malik',depositedBy:'',date:'2026-04-03',status:'Pending',clearedDate:'',notes:'Month 3 installment cheque — not yet deposited'},
-    ];
-    lsSave('reimbursements', reimbs);
-  }
 
   const qEl = document.getElementById('rb-srch');
   const tEl = document.getElementById('rb-type-filter');
@@ -6514,10 +6984,11 @@ function renderReimbursements(){
       <td style="font-weight:700;color:${r.status==='Cleared'?'var(--green)':'var(--amber)'};font-family:var(--fm)">${fmtMoney(r.amount||0)}</td>
       <td><span class="tag tm">${r.paymentType||'—'}</span></td>
       <td><span class="tag tb">${r.mode||'—'}</span></td>
-      <td style="font-size:11.5px;color:var(--muted)">${r.ref||'—'}${r.bankName?`<div style="font-size:10px;color:var(--muted2)">${r.bankName}</div>`:''}</td>
+      <td style="font-size:11.5px;color:var(--muted)">${r.ref||'—'}${r.bankName?`<div style="font-size:10px;color:var(--muted2)">${r.bankName}</div>`:''}${r.clientAccount?`<div style="font-size:9.5px;color:var(--brand)">Client A/C: ${r.clientAccount}</div>`:''}</td>
       <td>
         <div style="font-weight:600;font-size:12px">${r.receivedBy||'—'}</div>
         <div style="font-size:10.5px;color:var(--muted)">${fmtDate(r.date)}</div>
+        ${r.depositSlip?`<a href="${r.depositSlip}" target="_blank" style="font-size:9.5px;color:var(--brand);text-decoration:none">📎 View Slip</a>`:''}
       </td>
       <td>
         <div style="font-weight:600;font-size:12px">${r.depositedBy||'—'}</div>
@@ -6528,7 +6999,8 @@ function renderReimbursements(){
       <td>
         <div style="display:flex;gap:4px;flex-wrap:wrap">
           <button class="btn bg xs" onclick="openReimbEdit('${safeId}')">✏️</button>
-          ${r.status==='Pending'?`<button class="btn bs xs" onclick="openReimbUpdate('${safeId}')">✅ Clear</button>`:''}
+          ${r.status==='Pending'&&(currentUser?.isSuperAdmin||currentUser?.role==='superadmin')?`<button class="btn bs xs" onclick="openReimbUpdate('${safeId}')">✅ Clear</button>`:''}
+          ${r.status==='Pending'&&!(currentUser?.isSuperAdmin||currentUser?.role==='superadmin')?`<span style="font-size:9px;color:var(--muted);font-style:italic">Only Super Admin can clear</span>`:''}
           <button class="btn bd xs" onclick="deleteReimb('${safeId}')">🗑</button>
         </div>
       </td>
@@ -6566,6 +7038,9 @@ function saveReimbursement(){
         mode: document.getElementById('rb-mode').value,
         ref: document.getElementById('rb-ref').value,
         bankName: document.getElementById('rb-bank').value,
+        clientAccount: document.getElementById('rb-client-account')?.value||reimbs[idx].clientAccount||'',
+        companyAccountId: document.getElementById('rb-company-account')?.value||reimbs[idx].companyAccountId||'',
+        depositSlip: window._reimbSlipData||reimbs[idx].depositSlip||'',
         receivedBy: recvBy&&recvBy.value ? (recvBy.options[recvBy.selectedIndex]?.text||reimbs[idx].receivedBy) : reimbs[idx].receivedBy,
         depositedBy: depBy&&depBy.value ? (depBy.options[depBy.selectedIndex]?.text||reimbs[idx].depositedBy) : reimbs[idx].depositedBy,
         date: document.getElementById('rb-date').value || reimbs[idx].date,
@@ -6593,6 +7068,9 @@ function saveReimbursement(){
       ref: document.getElementById('rb-ref').value,
       chequeDate: document.getElementById('rb-cheque-date')?document.getElementById('rb-cheque-date').value:'',
       bankName: document.getElementById('rb-bank').value,
+      clientAccount: document.getElementById('rb-client-account')?.value||'',
+      companyAccountId: document.getElementById('rb-company-account')?.value||'',
+      depositSlip: window._reimbSlipData||'',
       receivedBy: recvBy.options[recvBy.selectedIndex]?.text || '',
       receivedById: recvBy.value,
       depositedBy: depBy&&depBy.value ? (depBy.options[depBy.selectedIndex]?.text||'') : '',
@@ -6602,6 +7080,7 @@ function saveReimbursement(){
       clearedDate: status==='Cleared' ? (document.getElementById('rb-date').value||today()) : '',
       notes: document.getElementById('rb-notes').value
     };
+    window._reimbSlipData=null;
     reimbs.unshift(rec);
     lsSave('reimbursements', reimbs);
     if(status==='Cleared'){
@@ -6651,7 +7130,9 @@ function confirmReimbUpdate(){
     const txns = ls('transactions');
     const already = txns.find(t=>t.ref===r.refNo);
     if(!already){
-      txns.unshift({id:uid(), date:clearedDate, description:`Payment Cleared — ${r.clientName} (${r.paymentType})`, category:'Client Payment', type:'Income', amount:r.amount, method:r.paymentType, ref:r.refNo, notes:''});
+      const compAcc = r.companyAccountId ? ls('company_accounts',[]).find(a=>a.id===r.companyAccountId) : null;
+      const desc = `Payment Cleared — ${r.clientName} (${r.paymentType})${compAcc?' → '+compAcc.title+' '+compAcc.bank:''}`;
+      txns.unshift({id:uid(), date:clearedDate, description:desc, category:'Client Payment', type:'Income', amount:r.amount, method:r.paymentType, ref:r.refNo, notes:r.clientAccount?'Client A/C: '+r.clientAccount:'', companyAccountId:r.companyAccountId||''});
       lsSave('transactions', txns);
     }
   }
@@ -6786,6 +7267,45 @@ function saveInstallmentPlan(){
     lsSave('transactions', txns);
   }
 
+  // ── If cart has items (came from POS checkout), record sale + decrement stock ──
+  if(cart && cart.length > 0){
+    const subtotal = cart.reduce((a,i)=>a+(i.price*i.qty),0);
+    const discount = parseFloat(document.getElementById('cart-discount')?.value)||0;
+    const total = Math.max(0,subtotal-discount);
+    const saleId = 'POS-'+String(ls('pos_sales').length+1).padStart(4,'0');
+    const saleDate = today();
+    const saleItems = cart.map(i=>({...i}));
+
+    // Record POS sale
+    const sales = ls('pos_sales');
+    sales.unshift({id:saleId, customer:custName, customerId:custId, items:cart.map(i=>`${i.name}(${i.qty})`).join(', '), subtotal, discount, total, payment:'Installment', payDetails:{planId,downPayment:down,months,monthly:Math.round(monthly)}, date:saleDate, cartSnapshot:saleItems, installmentPlanId:plan.id});
+    lsSave('pos_sales', sales);
+
+    // Record full sale value as transaction (income committed via installment)
+    const txns2 = ls('transactions');
+    txns2.unshift({id:uid(), date:saleDate, description:`Installment Sale — ${custName} (${planId})`, category:'Installment Sale', type:'Income', amount:total, method:'Installment', ref:saleId+' / '+planId, notes:`${months}-month plan. Down: ${fmtMoney(down)}. Monthly: ${fmtMoney(Math.round(monthly))}`});
+    lsSave('transactions', txns2);
+
+    // Decrement stock
+    const prods = ls('products');
+    cart.forEach(ci=>{const p=prods.find(x=>x.id===ci.id);if(p&&p.stock>0)p.stock=Math.max(0,p.stock-ci.qty);});
+    lsSave('products', prods);
+
+    // Show invoice
+    showInvoice({id:saleId, customer:custName, customerId:custId, items:saleItems, subtotal, discount, total, payment:'Installment ('+planId+')', date:saleDate});
+
+    // Clear cart
+    cart = [];
+    if(document.getElementById('cart-cust-select')) document.getElementById('cart-cust-select').value='';
+    if(document.getElementById('cart-cust-name')) document.getElementById('cart-cust-name').value='';
+    if(document.getElementById('cart-discount')) document.getElementById('cart-discount').value='';
+    renderCartUI();
+    renderPOSSales();
+    populatePOSProductSelect?.();
+    renderPOSQuickPicks?.();
+    renderInventory?.();
+  }
+
   closeModal('m-add-installment');
   resetForm(['inst-cust-name','inst-price','inst-downpay','inst-months','inst-guarantor','inst-guarantor-phone','inst-notes','inst-start-date','inst-monthly']);
   document.getElementById('inst-cust-sel').value='';
@@ -6795,7 +7315,8 @@ function saveInstallmentPlan(){
 }
 
 function renderInstallments(){
-  const plans = ls('installment_plans');
+  const isSuper = currentUser?.isSuperAdmin && !_activeOfficeId;
+  const plans = isSuper ? lsAll('installment_plans') : ls('installment_plans');
   const q = (document.getElementById('inst-srch').value||'').toLowerCase();
   const sF = document.getElementById('inst-status-filter').value;
 
@@ -7459,6 +7980,311 @@ function confirmDeleteOffice(officeId){
   if(_activeOfficeId===officeId) _activeOfficeId=null;
   renderOfficesPage();
   toast(`Office "${o.name}" deleted`,'warning');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ── INVENTORY PAGE ────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
+var _invCategory='';
+function filterInventory(cat,btn){
+  _invCategory=cat;
+  if(btn){document.querySelectorAll('#inv-cats .pos-cat-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+  renderInventory();
+}
+function renderInventory(){
+  const isSuper=currentUser?.isSuperAdmin&&!_activeOfficeId;
+  let prods;
+  if(isSuper){
+    const offices=getOffices();const prodMap={};
+    offices.forEach(o=>{(lsOffice(o.id,'products')||[]).forEach(p=>{
+      if(!prodMap[p.id]){prodMap[p.id]={...p,_totalStock:p.stock||0,_offices:[{name:o.name,stock:p.stock||0}]}}
+      else{prodMap[p.id]._totalStock+=(p.stock||0);prodMap[p.id]._offices.push({name:o.name,stock:p.stock||0})}
+    })});
+    prods=Object.values(prodMap);
+  } else {prods=ls('products')}
+  const allProds=prods;
+  if(_invCategory) prods=prods.filter(p=>p.category===_invCategory);
+
+  const _s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  _s('inv-kpi-total',allProds.length);
+  _s('inv-kpi-instock',allProds.filter(p=>(isSuper?p._totalStock:p.stock)>3).length);
+  _s('inv-kpi-low',allProds.filter(p=>{const s=isSuper?p._totalStock:p.stock;return s>0&&s<=3}).length);
+  _s('inv-kpi-oos',allProds.filter(p=>(isSuper?p._totalStock:p.stock)<=0).length);
+
+  const tbody=document.getElementById('inv-tbody');
+  if(!tbody)return;
+  if(!prods.length){tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="eico">📦</div><div class="etit">No products found</div></div></td></tr>`;return}
+  tbody.innerHTML=prods.map(p=>{
+    const stock=isSuper?p._totalStock:p.stock;
+    const oos=stock<=0;const low=stock>0&&stock<=3;
+    const photo=p.photos&&p.photos[0]?`<img src="${p.photos[0]}" style="width:40px;height:40px;object-fit:cover;border-radius:8px">`:`<div style="width:40px;height:40px;border-radius:8px;background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:20px">${p.icon||'📦'}</div>`;
+    return `<tr>
+      <td>${photo}</td>
+      <td><div style="font-weight:700">${p.icon||''} ${p.name}</div>${isSuper&&p._offices?`<div style="font-size:10px;color:var(--muted)">${p._offices.map(o=>o.name.split(' ')[0]+':'+o.stock).join(' · ')}</div>`:''}</td>
+      <td><span class="tag tb">${p.category}</span></td>
+      <td>${isSuper?`<span style="font-weight:700;font-family:var(--fm)">${fmtMoney(p.price)}</span>`:`<input type="number" value="${p.price}" onchange="inlineUpdateProduct('${p.id}','price',this.value)" style="width:100px;padding:5px 8px;border:1.5px solid var(--line);border-radius:7px;font-weight:700;font-family:var(--fm);font-size:12px;color:var(--ink);background:#fff;outline:none;transition:border-color .15s" onfocus="this.style.borderColor='var(--brand)'" onblur="this.style.borderColor='var(--line)'">`}</td>
+      <td>${isSuper?`<span style="font-weight:700;color:${oos?'var(--red)':low?'var(--amber)':'var(--green)'}">${stock}</span>`:`<input type="number" value="${p.stock}" min="0" onchange="inlineUpdateProduct('${p.id}','stock',this.value)" style="width:65px;padding:5px 8px;border:1.5px solid var(--line);border-radius:7px;font-weight:700;font-size:12px;color:${oos?'var(--red)':low?'var(--amber)':'var(--green)'};background:#fff;outline:none;text-align:center;transition:border-color .15s" onfocus="this.style.borderColor='var(--brand)'" onblur="this.style.borderColor='var(--line)'">`}</td>
+      <td><span class="tag ${oos?'tr':low?'ta':'tg'}">${oos?'Out of Stock':low?'Low Stock':'In Stock'}</span></td>
+      <td><div style="display:flex;gap:4px">
+        ${isSuper?'':`<button class="btn bg xs" onclick="editProduct('${p.id}')">✏️</button><button class="btn bd xs" onclick="deleteProduct('${p.id}');renderInventory()">🗑</button>`}
+      </div></td>
+    </tr>`}).join('');
+}
+function exportInventory(){
+  const prods=ls('products');
+  let csv='Name,Category,Price,Stock,Icon\n';
+  prods.forEach(p=>{csv+=`"${p.name}","${p.category}",${p.price},${p.stock},"${p.icon||''}"\n`});
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='inventory_'+today()+'.csv';a.click();toast('Inventory exported','success');
+}
+function inlineUpdateProduct(id,field,value){
+  const prods=ls('products');
+  const p=prods.find(x=>x.id===id);
+  if(!p)return;
+  if(field==='price'){
+    const newPrice=parseFloat(value)||0;
+    if(newPrice<=0){toast('Price must be greater than 0','warning');return}
+    p.price=newPrice;
+    toast(`${p.name} price updated to ${fmtMoney(newPrice)}`,'success');
+  } else if(field==='stock'){
+    p.stock=parseInt(value)||0;
+    toast(`${p.name} stock updated to ${p.stock}`,'success');
+  }
+  lsSave('products',prods);
+  populatePOSProductSelect?.();
+  renderPOSQuickPicks?.();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ── COMPANY ACCOUNTS ──────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
+function accTab(tab,el){
+  document.querySelectorAll('#page-accounts .tabs .tbn').forEach(b=>b.classList.remove('on'));
+  if(el) el.classList.add('on');
+  document.getElementById('acc-ledger-view').style.display=tab==='ledger'?'':'none';
+  document.getElementById('acc-company-view').style.display=tab==='company'?'':'none';
+  if(tab==='company') renderCompanyAccounts();
+}
+function saveCompanyAccount(){
+  const title=document.getElementById('ca-title').value.trim();
+  const bank=document.getElementById('ca-bank').value.trim();
+  const number=document.getElementById('ca-number').value.trim();
+  if(!title||!bank||!number){toast('Title, bank, and account number required','warning');return}
+  const accs=ls('company_accounts',[]);
+  accs.push({id:uid(),title,bank,number,iban:document.getElementById('ca-iban').value.trim(),branch:document.getElementById('ca-branch').value.trim(),type:document.getElementById('ca-type').value,createdAt:today()});
+  lsSave('company_accounts',accs);
+  closeModal('m-add-company-acc');
+  resetForm(['ca-title','ca-bank','ca-number','ca-iban','ca-branch']);
+  renderCompanyAccounts();
+  populateCompanyAccountDropdown();
+  toast('Company account added','success');
+}
+function deleteCompanyAccount(id){
+  if(!confirm('Delete this account?'))return;
+  lsSave('company_accounts',ls('company_accounts',[]).filter(a=>a.id!==id));
+  renderCompanyAccounts();populateCompanyAccountDropdown();toast('Account deleted','warning');
+}
+function renderCompanyAccounts(){
+  const isSuper=currentUser?.isSuperAdmin&&!_activeOfficeId;
+  const accs=isSuper?_getAllCompanyAccounts():ls('company_accounts',[]);
+  const list=document.getElementById('company-accounts-list');
+  const cashCard=document.getElementById('ca-cash-card');
+  if(!list)return;
+
+  // ── Gather ALL income transactions + cleared reimbursements ──
+  let allTxns=[], allReimbs=[];
+  if(isSuper){
+    const offices=getOffices();
+    offices.forEach(o=>{
+      const txns=(lsOffice(o.id,'transactions')||[]).map(t=>({...t,_office:o.name}));
+      const reimbs=(lsOffice(o.id,'reimbursements')||[]).filter(r=>r.status==='Cleared').map(r=>({...r,_office:o.name}));
+      allTxns=allTxns.concat(txns);
+      allReimbs=allReimbs.concat(reimbs);
+    });
+  } else {
+    allTxns=ls('transactions');
+    allReimbs=ls('reimbursements').filter(r=>r.status==='Cleared');
+  }
+
+  // ── Calculate per-account balances ──
+  const accBalances={};
+  accs.forEach(a=>{accBalances[a.id]={acc:a,income:0,expense:0,txns:[]}});
+
+  // From transactions that have companyAccountId
+  allTxns.forEach(t=>{
+    if(t.companyAccountId && accBalances[t.companyAccountId]){
+      if(t.type==='Income') accBalances[t.companyAccountId].income+=(t.amount||0);
+      else accBalances[t.companyAccountId].expense+=(t.amount||0);
+      accBalances[t.companyAccountId].txns.push(t);
+    }
+  });
+  // From cleared reimbursements that have companyAccountId
+  allReimbs.forEach(r=>{
+    if(r.companyAccountId && accBalances[r.companyAccountId]){
+      accBalances[r.companyAccountId].income+=(r.amount||0);
+      accBalances[r.companyAccountId].txns.push({date:r.clearedDate||r.date,description:`${r.paymentType} — ${r.clientName}`,amount:r.amount,type:'Income',ref:r.refNo,_office:r._office});
+    }
+  });
+
+  // Also match transactions by method+description if companyAccountId wasn't set (legacy)
+  allTxns.forEach(t=>{
+    if(!t.companyAccountId && t.type==='Income' && (t.method==='Bank Transfer'||t.method==='Cheque')){
+      // Try to match to an account by bank name in description/notes
+      accs.forEach(a=>{
+        if((t.description||'').includes(a.bank)||(t.notes||'').includes(a.bank)||(t.notes||'').includes(a.number)){
+          if(!accBalances[a.id].txns.find(x=>x.id===t.id)){
+            accBalances[a.id].income+=(t.amount||0);
+            accBalances[a.id].txns.push(t);
+          }
+        }
+      });
+    }
+  });
+
+  // ── Calculate CASH balance ──
+  let cashIncome=0, cashExpense=0, cashTxns=[];
+  allTxns.forEach(t=>{
+    if(t.method==='Cash'){
+      if(t.type==='Income'){cashIncome+=(t.amount||0); cashTxns.push(t)}
+      else {cashExpense+=(t.amount||0)}
+    }
+  });
+  allReimbs.forEach(r=>{
+    if(r.paymentType==='Cash'){cashIncome+=(r.amount||0); cashTxns.push({date:r.clearedDate||r.date,description:`Cash — ${r.clientName}`,amount:r.amount,type:'Income',ref:r.refNo,_office:r._office})}
+  });
+  const cashBalance=cashIncome-cashExpense;
+
+  // ── Calculate totals ──
+  const totalBank=Object.values(accBalances).reduce((a,b)=>a+(b.income-b.expense),0);
+  const grandTotal=totalBank+cashBalance;
+
+  // ── Update KPIs ──
+  const _s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  _s('ca-total-bank',fmtMoney(totalBank));
+  _s('ca-total-cash',fmtMoney(cashBalance));
+  _s('ca-grand-total',fmtMoney(grandTotal));
+
+  // ── Render Cash card ──
+  if(cashCard){
+    const recentCash=cashTxns.sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+    cashCard.innerHTML=`<div class="card" style="margin-bottom:16px;border-left:4px solid var(--amber)">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#fef9c3,#fde68a);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">💵</div>
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:15px;color:var(--ink)">Cash in Hand</div>
+          <div style="font-size:11px;color:var(--muted)">Income: ${fmtMoney(cashIncome)} · Expense: ${fmtMoney(cashExpense)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;font-size:22px;color:var(--amber);font-family:var(--fm)">${fmtMoney(cashBalance)}</div>
+          <div style="font-size:10px;color:var(--muted)">Net Balance</div>
+        </div>
+      </div>
+      ${recentCash.length?`<div style="border-top:1px solid var(--line2);padding-top:8px">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Recent Cash Transactions</div>
+        ${recentCash.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line2);font-size:11.5px">
+          <span style="color:var(--green);font-weight:700;font-family:var(--fm);width:90px">+${fmtMoney(t.amount)}</span>
+          <span style="flex:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.description||'Cash payment'}</span>
+          ${t._office?`<span style="font-size:9px;padding:1px 6px;border-radius:4px;background:var(--canvas);color:var(--muted);font-weight:600">${t._office}</span>`:''}
+          <span style="color:var(--muted);font-size:10px;flex-shrink:0">${fmtDate(t.date)}</span>
+        </div>`).join('')}
+      </div>`:''}
+    </div>`;
+  }
+
+  // ── Render account cards ──
+  if(!accs.length){
+    list.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)"><div style="font-size:32px;margin-bottom:8px">🏦</div><div style="font-size:13px">No company accounts yet. Click <b>＋ Add Account</b> to get started.</div></div>';
+    return;
+  }
+
+  list.innerHTML=accs.map(a=>{
+    const bal=accBalances[a.id]||{income:0,expense:0,txns:[]};
+    const balance=bal.income-bal.expense;
+    const recentTxns=bal.txns.sort((x,y)=>(y.date||'').localeCompare(x.date||'')).slice(0,5);
+    return `<div class="card" style="margin-bottom:12px;border-left:4px solid var(--green)">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:${recentTxns.length?'12':'0'}px">
+        <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#dcfce7,#bbf7d0);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🏦</div>
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:14px;color:var(--ink)">${a.title}</div>
+          <div style="font-size:12px;color:var(--muted)">${a.bank} — ${a.number}</div>
+          <div style="font-size:10.5px;color:var(--muted2)">${a.iban?'IBAN: '+a.iban:''}${a.branch?' · '+a.branch:''} · ${a.type}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;font-size:22px;color:${balance>=0?'var(--green)':'var(--red)'};font-family:var(--fm)">${fmtMoney(balance)}</div>
+          <div style="font-size:10px;color:var(--muted)">Balance · ${bal.txns.length} txns</div>
+        </div>
+        <button class="btn bd xs" onclick="deleteCompanyAccount('${a.id}')" style="flex-shrink:0">🗑</button>
+      </div>
+      ${recentTxns.length?`<div style="border-top:1px solid var(--line2);padding-top:8px">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Recent Deposits</div>
+        ${recentTxns.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line2);font-size:11.5px">
+          <span style="color:var(--green);font-weight:700;font-family:var(--fm);width:90px">+${fmtMoney(t.amount)}</span>
+          <span style="flex:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.description||t.ref||'—'}</span>
+          ${t._office?`<span style="font-size:9px;padding:1px 6px;border-radius:4px;background:var(--canvas);color:var(--muted);font-weight:600">${t._office}</span>`:''}
+          <span style="color:var(--muted);font-size:10px;flex-shrink:0">${fmtDate(t.date)}</span>
+        </div>`).join('')}
+      </div>`:`<div style="border-top:1px solid var(--line2);padding-top:8px;text-align:center;color:var(--muted);font-size:11.5px;font-style:italic">No deposits recorded to this account yet</div>`}
+    </div>`;
+  }).join('');
+}
+
+// Helper: get company accounts across all offices for super admin
+function _getAllCompanyAccounts(){
+  if(!currentUser?.isSuperAdmin||_activeOfficeId) return ls('company_accounts',[]);
+  const offices=getOffices();
+  const seen=new Set();
+  const all=[];
+  offices.forEach(o=>{
+    (lsOffice(o.id,'company_accounts')||[]).forEach(a=>{
+      if(!seen.has(a.id)){seen.add(a.id);all.push({...a,_office:o.name})}
+    });
+  });
+  return all;
+}
+function populateCompanyAccountDropdown(){
+  const sel=document.getElementById('rb-company-account');
+  if(!sel)return;
+  const accs=ls('company_accounts',[]);
+  sel.innerHTML='<option value="">— Select company account —</option>'+accs.map(a=>`<option value="${a.id}">${a.title} — ${a.bank} (${a.number})</option>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ── REIMBURSEMENT HELPERS ─────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
+function onReimbTypeChange(){
+  const type=document.getElementById('rb-type').value;
+  const mode=document.getElementById('rb-mode').value;
+  const wrap=document.getElementById('rb-cheque-series-wrap');
+  if(wrap) wrap.style.display=(type==='Cheque'&&(mode==='Installment Recovery'||mode==='Part Payment'))?'block':'none';
+}
+function generateChequeSeries(){
+  const count=parseInt(document.getElementById('rb-cheque-count').value)||0;
+  const prefix=document.getElementById('rb-cheque-prefix').value||'CHQ-';
+  const start=parseInt(document.getElementById('rb-cheque-start').value)||1;
+  if(!count||count<1){toast('Enter number of cheques','warning');return}
+  const listDiv=document.getElementById('rb-cheque-list');
+  listDiv.style.display='block';
+  let html='<div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase">'+count+' Cheques in Series</div>';
+  for(let i=0;i<count;i++){
+    const num=prefix+String(start+i).padStart(4,'0');
+    html+=`<div style="display:flex;align-items:center;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line2);font-size:11.5px">
+      <span style="font-weight:700;color:var(--brand);font-family:var(--fm);width:100px">${num}</span>
+      <span style="color:var(--muted)">Cheque ${i+1} of ${count}</span>
+      <span class="tag ta" style="margin-left:auto;font-size:9px">Pending</span>
+    </div>`;
+  }
+  listDiv.innerHTML=html;
+  toast(count+' cheques generated','success');
+}
+function handleSlipUpload(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    window._reimbSlipData=e.target.result;
+    document.getElementById('rb-slip-label').textContent=file.name;
+    document.getElementById('rb-slip-preview').innerHTML=`<img src="${e.target.result}" style="max-width:120px;max-height:80px;border-radius:8px;border:1px solid var(--line)"> <span onclick="window._reimbSlipData=null;document.getElementById('rb-slip-preview').innerHTML='';document.getElementById('rb-slip-label').textContent='Click to attach slip image'" style="cursor:pointer;font-size:16px;vertical-align:top">❌</span>`;
+  };
+  reader.readAsDataURL(file);
 }
 
 // Keyboard shortcut: Enter on login
