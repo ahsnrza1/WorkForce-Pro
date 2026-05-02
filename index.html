@@ -70,43 +70,37 @@ body{font-family:var(--fn);background:var(--canvas);color:var(--ink);display:fle
   background:#08090f;
   display:flex;align-items:center;justify-content:center;overflow:hidden
 }
-/* Full-window card */
 .atx-card{
   display:flex;width:100vw;height:100vh;position:relative;overflow:hidden
 }
 /* ── LEFT PANEL ── */
 .atx-left{
   flex:0 0 46%;
-  background:radial-gradient(ellipse at 25% 25%,#131240 0%,#09091a 65%,#08090f 100%);
+  background:#0a0b18;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:60px 8% 60px 8%;position:relative;z-index:2
+  padding:60px 8%;position:relative;z-index:5;
 }
-.atx-left::after{
-  content:'';position:absolute;top:0;right:0;bottom:0;width:140px;
-  background:linear-gradient(to right,transparent 0%,#08090f 100%);
-  pointer-events:none;z-index:3
-}
+/* Subtle radial glow in left panel */
 .atx-left::before{
   content:'';position:absolute;bottom:-80px;left:-80px;
   width:340px;height:340px;
-  background:radial-gradient(circle,rgba(120,40,230,.2) 0%,transparent 70%);
-  pointer-events:none
+  background:radial-gradient(circle,rgba(120,40,230,.15) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
 }
 /* ── Logo ── */
-.atx-logo-wrap{text-align:center;margin-bottom:4px;width:100%;animation:atxFadeUp .6s ease both}
+.atx-logo-wrap{text-align:center;margin-bottom:4px;width:100%;position:relative;z-index:1;animation:atxFadeUp .6s ease both}
 .atx-logo-text{
   font-family:'Dancing Script',cursive;
   font-size:clamp(52px,6vw,78px);font-weight:700;
   background:linear-gradient(135deg,#00d4ff 0%,#b044ff 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   background-clip:text;line-height:1;
-  filter:drop-shadow(0 0 20px rgba(0,220,255,.55))
 }
 .atx-logo-line{
   display:block;width:100%;height:2px;
   background:linear-gradient(90deg,#00d4ff 0%,#b044ff 100%);
   border-radius:2px;margin-top:-2px;
-  box-shadow:0 0 10px rgba(0,220,255,.55)
+  box-shadow:0 0 8px rgba(0,220,255,.4)
 }
 .atx-logo-sub{
   font-family:'Rajdhani',sans-serif;
@@ -119,11 +113,12 @@ body{font-family:var(--fn);background:var(--canvas);color:var(--ink);display:fle
   font-family:'Rajdhani',sans-serif;
   font-size:clamp(11px,1.1vw,13.5px);font-weight:700;
   letter-spacing:4.5px;color:#00d4ff;text-transform:uppercase;
-  margin:clamp(18px,2.5vh,30px) 0 clamp(18px,2.5vh,30px);
-  text-align:center;animation:atxFadeUp .6s .1s ease both
+  margin:clamp(18px,2.5vh,30px) 0;
+  text-align:center;position:relative;z-index:1;
+  animation:atxFadeUp .6s .1s ease both;
 }
 /* ── Form ── */
-.atx-form{width:100%;display:flex;flex-direction:column;gap:clamp(12px,1.5vh,16px);animation:atxFadeUp .6s .2s ease both}
+.atx-form{width:100%;max-width:100%;display:flex;flex-direction:column;gap:clamp(12px,1.5vh,16px);position:relative;z-index:1;animation:atxFadeUp .6s .2s ease both}
 .atx-input-wrap{position:relative;display:flex;align-items:center}
 .atx-input-wrap .atx-ico{
   position:absolute;left:15px;width:17px;height:17px;
@@ -174,14 +169,12 @@ body{font-family:var(--fn);background:var(--canvas);color:var(--ink);display:fle
   text-decoration:none;transition:color .2s
 }
 .atx-forgot:hover{color:#00d4ff}
-/* Error message */
 .atx-err{
   background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);
   color:#fca5a5;border-radius:8px;padding:10px 14px;
   font-size:12px;display:none;font-family:'Montserrat',sans-serif;
   margin-bottom:4px
 }
-/* Credentials hint */
 .atx-hint{
   background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);
   border-radius:8px;padding:11px 14px;
@@ -190,7 +183,6 @@ body{font-family:var(--fn);background:var(--canvas);color:var(--ink);display:fle
   margin-bottom:4px
 }
 .atx-hint b{color:rgba(0,212,255,.7)}
-/* ── Login Button ── */
 .atx-btn-login{
   width:100%;padding:clamp(12px,1.5vh,16px);
   background:linear-gradient(90deg,#00cfff 0%,#a040f0 100%);
@@ -211,12 +203,16 @@ body{font-family:var(--fn);background:var(--canvas);color:var(--ink);display:fle
 .atx-right{flex:1;position:relative;overflow:hidden}
 .atx-right img{
   width:100%;height:100%;
-  object-fit:cover;object-position:left center;display:block
+  object-fit:cover;object-position:center center;display:block
 }
 .atx-right::before{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(to right,#08090f 0%,rgba(8,9,15,.8) 6%,rgba(8,9,15,.3) 20%,transparent 42%);
+  background:linear-gradient(to right,#0a0b18 0%,#0a0b18 8%,rgba(10,11,24,.85) 18%,rgba(10,11,24,.4) 35%,transparent 55%);
   z-index:1;pointer-events:none
+}
+.atx-right::after{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:3px;
+  background:#0a0b18;z-index:2;
 }
 @keyframes atxFadeUp{
   from{opacity:0;transform:translateY(18px)}
@@ -226,87 +222,134 @@ body{font-family:var(--fn);background:var(--canvas);color:var(--ink);display:fle
 /* ══ SIDEBAR ══════════════════════════════════════════════════ */
 #sb-wrap{display:flex;flex-shrink:0;position:relative}
 #sb{
-  width:232px;min-width:232px;height:100vh;
-  background:var(--sb);
+  width:250px;min-width:250px;height:100vh;
+  background:linear-gradient(180deg,#1e1b4b 0%,#1a1740 40%,#171332 100%);
   display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
-  border-right:1px solid rgba(255,255,255,.04);
+  border-right:none;
   flex-shrink:0;
-  box-shadow:4px 0 32px rgba(0,0,0,.25)
+  box-shadow:2px 0 24px rgba(0,0,0,.3);
+  transition:width .3s cubic-bezier(.4,0,.2,1), min-width .3s cubic-bezier(.4,0,.2,1);
+  scrollbar-width:none;
 }
+#sb::-webkit-scrollbar{display:none}
+
+/* ── Collapsed state ── */
+#sb.collapsed{width:72px;min-width:72px}
+#sb.collapsed .sb-an,#sb.collapsed .sb-at,#sb.collapsed .sb-un,#sb.collapsed .sb-ur,
+#sb.collapsed .sb-tx,#sb.collapsed .sb-gl,#sb.collapsed .sb-num,#sb.collapsed .sb-stx,
+#sb.collapsed #api-label,#sb.collapsed .sb-collapse-label,#sb.collapsed .sb-usr-info{
+  opacity:0;width:0;overflow:hidden;white-space:nowrap;transition:opacity .2s,width .2s;
+}
+#sb:not(.collapsed) .sb-an,#sb:not(.collapsed) .sb-at,#sb:not(.collapsed) .sb-un,
+#sb:not(.collapsed) .sb-ur,#sb:not(.collapsed) .sb-tx,#sb:not(.collapsed) .sb-gl,
+#sb:not(.collapsed) .sb-num,#sb:not(.collapsed) .sb-stx,#sb:not(.collapsed) #api-label,
+#sb:not(.collapsed) .sb-collapse-label,#sb:not(.collapsed) .sb-usr-info{
+  opacity:1;width:auto;transition:opacity .25s .1s,width .25s;
+}
+#sb.collapsed .sb-top{padding:14px 10px;justify-content:center;gap:0}
+#sb.collapsed .sb-logo-text{display:none}
+#sb.collapsed .sb-usr{padding:10px 0;justify-content:center;gap:0;margin:0 6px}
+#sb.collapsed .sb-row{margin:1px 6px;padding:9px 0;justify-content:center;gap:0}
+#sb.collapsed .sb-grp{padding:10px 0 2px;text-align:center}
+#sb.collapsed .sb-foot{padding:10px 6px;flex-direction:column;align-items:center}
+#sb.collapsed .sb-foot button span:last-child{display:none}
+#sb.collapsed .sb-foot>div:first-child>span:not(.sb-dot){display:none}
+#sb.collapsed .sb-row{position:relative}
+#sb.collapsed .sb-row::after{
+  content:attr(data-tip);position:absolute;left:68px;top:50%;transform:translateY(-50%);
+  background:#7c3aed;color:#fff;font-size:11px;font-weight:600;
+  padding:5px 12px;border-radius:8px;white-space:nowrap;opacity:0;
+  pointer-events:none;z-index:999;box-shadow:0 4px 16px rgba(124,58,237,.4);
+  transition:opacity .15s;
+}
+#sb.collapsed .sb-row:hover::after{opacity:1}
+
+/* ── Toggle button ── */
+.sb-toggle{
+  position:absolute;top:18px;right:12px;z-index:60;
+  width:30px;height:30px;border-radius:8px;
+  background:rgba(255,255,255,.1);
+  border:none;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;
+}
+.sb-toggle:hover{background:rgba(255,255,255,.18)}
+.sb-toggle svg{width:14px;height:14px;stroke:#c4b5fd;stroke-width:2.5;fill:none;stroke-linecap:round;transition:transform .3s}
+#sb.collapsed .sb-toggle svg{transform:rotate(180deg)}
+
 .sb-top{
-  padding:18px 16px 14px;
-  border-bottom:1px solid rgba(255,255,255,.06);
-  display:flex;align-items:center;gap:11px
+  padding:20px 16px 16px;
+  display:flex;align-items:center;gap:11px;
 }
 .sb-logo{
-  width:36px;height:36px;border-radius:11px;
-  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);
   display:flex;align-items:center;justify-content:center;
-  font-size:17px;flex-shrink:0;
-  box-shadow:0 0 0 1px rgba(99,102,241,.4),0 4px 12px rgba(79,70,229,.5);
-  position:relative;overflow:hidden
+  font-size:15px;flex-shrink:0;
+  box-shadow:0 3px 12px rgba(99,102,241,.4);
+  position:relative;overflow:hidden;
 }
-.sb-logo::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent)}
-.sb-an{font-family:var(--fh);font-size:14px;font-weight:800;color:#f8fafc;letter-spacing:-.2px}
-.sb-at{font-size:9px;color:rgba(129,140,248,.5);letter-spacing:1px;text-transform:uppercase;margin-top:2px;font-weight:600}
+.sb-logo::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);border-radius:12px}
+.sb-an{font-family:var(--fh);font-size:16px;font-weight:800;color:#e9e5ff;letter-spacing:-.3px}
+.sb-at{display:none}
 .sb-usr{
-  padding:12px 14px;
-  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:12px 14px;margin:0 12px 4px;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
   display:flex;align-items:center;gap:10px;
-  background:rgba(255,255,255,.03)
+  border:1px solid rgba(255,255,255,.06);
 }
 .sb-av{
-  width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
   display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;color:#fff;flex-shrink:0;
-  box-shadow:0 0 0 2px rgba(99,102,241,.3)
+  font-size:13px;font-weight:700;color:#fff;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(99,102,241,.35);
 }
-.sb-un{font-size:12.5px;font-weight:700;color:#f1f5f9}
-.sb-ur{font-size:10px;color:rgba(148,163,184,.5);margin-top:1px}
-.sb-grp{padding:16px 16px 4px}
-.sb-gl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(100,116,139,.6);font-family:var(--fh)}
+.sb-un{font-size:13px;font-weight:700;color:#e9e5ff}
+.sb-ur{font-size:10.5px;color:#a78bfa;margin-top:1px;font-weight:500}
+.sb-grp{padding:18px 18px 6px}
+.sb-gl{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#7c6bc4;font-family:var(--fh)}
 .sb-row{
   display:flex;align-items:center;gap:10px;
-  padding:8px 10px;cursor:pointer;
-  transition:all .15s;position:relative;
-  margin:1px 8px;border-radius:10px
+  padding:9px 12px;cursor:pointer;
+  transition:all .2s cubic-bezier(.4,0,.2,1);position:relative;
+  margin:2px 10px;border-radius:12px;
 }
-.sb-row:hover{background:rgba(255,255,255,.06)}
-.sb-row.on{background:rgba(99,102,241,.15)}
-.sb-row.on::before{
-  content:'';position:absolute;left:-8px;top:50%;transform:translateY(-50%);
-  width:3px;height:20px;
-  background:linear-gradient(180deg,#818cf8,#a5b4fc);
-  border-radius:0 3px 3px 0;
-  box-shadow:0 0 12px rgba(129,140,248,.7)
+.sb-row:hover{background:rgba(255,255,255,.07)}
+.sb-row.on{
+  background:linear-gradient(135deg,#7c3aed,#6366f1);
+  box-shadow:0 4px 16px rgba(124,58,237,.35);
 }
+.sb-row.on::before{display:none}
 .sb-ic{
-  width:32px;height:32px;border-radius:9px;
+  width:34px;height:34px;border-radius:10px;
   display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;background:rgba(255,255,255,.05);transition:all .15s
+  flex-shrink:0;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.05);
+  transition:all .2s;
 }
-.sb-row:hover .sb-ic{background:rgba(255,255,255,.09)}
-.sb-row.on .sb-ic{background:rgba(99,102,241,.3);box-shadow:0 0 0 1px rgba(99,102,241,.3)}
-.sb-ic svg{width:15px;height:15px;fill:none;stroke:rgba(148,163,184,.5);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
-.sb-row:hover .sb-ic svg{stroke:rgba(203,213,225,.8)}
-.sb-row.on .sb-ic svg{stroke:#a5b4fc}
-.sb-tx{font-size:12.5px;font-weight:500;color:rgba(148,163,184,.7);flex:1;transition:all .15s}
-.sb-row:hover .sb-tx{color:rgba(226,232,240,.9)}
-.sb-row.on .sb-tx{color:#c7d2fe;font-weight:700}
-.sb-num{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;font-family:var(--fm)}
+.sb-row:hover .sb-ic{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}
+.sb-row.on .sb-ic{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.12)}
+.sb-ic svg{width:16px;height:16px;fill:none;stroke:#a78bfa;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:all .2s}
+.sb-row:hover .sb-ic svg{stroke:#c4b5fd}
+.sb-row.on .sb-ic svg{stroke:#fff}
+.sb-tx{font-size:13px;font-weight:600;color:#b0a3d4;flex:1;transition:all .2s}
+.sb-row:hover .sb-tx{color:#ddd6fe}
+.sb-row.on .sb-tx{color:#fff;font-weight:700}
+.sb-num{font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;font-family:var(--fm);letter-spacing:.3px}
 .nr{background:rgba(220,38,38,.2);color:#fca5a5;border:1px solid rgba(220,38,38,.15)}
 .na{background:rgba(217,119,6,.2);color:#fcd34d;border:1px solid rgba(217,119,6,.15)}
-.ng{background:rgba(99,102,241,.2);color:#a5b4fc;border:1px solid rgba(99,102,241,.15)}
+.ng{background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.2)}
+.sb-row.on .nr,.sb-row.on .na,.sb-row.on .ng{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.15)}
 .sb-foot{
   margin-top:auto;padding:14px 16px;
-  border-top:1px solid rgba(255,255,255,.05);
+  border-top:1px solid rgba(255,255,255,.06);
   display:flex;align-items:center;gap:8px;
-  background:rgba(0,0,0,.15)
+  background:rgba(0,0,0,.12);
 }
-.sb-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#34d399,#6ee7b7);box-shadow:0 0 12px rgba(52,211,153,.8),0 0 6px rgba(52,211,153,.5);animation:pulse 2.5s infinite}
+.sb-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#34d399,#6ee7b7);box-shadow:0 0 8px rgba(52,211,153,.6);animation:pulse 2.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.sb-stx{font-size:10px;color:rgba(100,116,139,.5);font-family:var(--fm)}
+.sb-stx{font-size:10px;color:#7c6bc4;font-family:var(--fm)}
 
 /* ══ TOPBAR ══════════════════════════════════════════════════ */
 #main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
@@ -762,86 +805,87 @@ tbody tr:last-child td{border-bottom:none}
 <div id="app" style="display:none;width:100%;height:100%;overflow:hidden">
 <div id="sb-wrap">
 <nav id="sb">
+  <!-- Toggle button -->
+  <div class="sb-toggle" onclick="toggleSidebar()" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </div>
+
   <div class="sb-top">
-    <div class="sb-logo" style="font-size:16px;font-weight:900;color:#fff;font-family:'Inter',sans-serif;letter-spacing:-1px">WP</div>
-    <div><div class="sb-an">WorkForce Pro</div><div class="sb-at">Enterprise Platform</div></div>
+    <div class="sb-logo" style="font-size:15px;font-weight:900;color:#fff;font-family:'Inter',sans-serif;letter-spacing:-1px">WP</div>
+    <div class="sb-logo-text"><div class="sb-an">WorkForce Pro</div></div>
   </div>
   <div class="sb-usr">
     <div class="sb-av" id="sb-av-txt">A</div>
-    <div><div class="sb-un" id="sb-name">Admin User</div><div class="sb-ur" id="sb-role-lbl">Administrator</div></div>
+    <div class="sb-usr-info"><div class="sb-un" id="sb-name">Admin User</div><div class="sb-ur" id="sb-role-lbl">Administrator</div></div>
   </div>
 
   <!-- Always visible to all -->
   <div class="sb-grp" id="sb-grp-main"><span class="sb-gl">Main</span></div>
-  <div class="sb-row on" id="sb-dashboard" onclick="nav('dashboard',this)" data-perm="all">
+  <div class="sb-row on" id="sb-dashboard" data-tip="Dashboard" onclick="nav('dashboard',this)" data-perm="all">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
     <span class="sb-tx">Dashboard</span>
   </div>
-  <div class="sb-row" id="sb-offices" onclick="nav('offices',this)" data-perm="superadmin" style="display:none">
+  <div class="sb-row" id="sb-offices" data-tip="Offices" onclick="nav('offices',this)" data-perm="superadmin" style="display:none">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
     <span class="sb-tx">Offices</span>
   </div>
 
   <div class="sb-grp" id="sb-grp-crm"><span class="sb-gl">CRM</span></div>
-  <div class="sb-row" id="sb-hr" onclick="nav('hr',this)" data-perm="admin">
+  <div class="sb-row" id="sb-hr" data-tip="HR" onclick="nav('hr',this)" data-perm="admin">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
     <span class="sb-tx">HR</span>
   </div>
-  <div class="sb-row" id="sb-customers" onclick="nav('customers',this)" data-perm="admin,sales">
+  <div class="sb-row" id="sb-customers" data-tip="Customers" onclick="nav('customers',this)" data-perm="admin,sales">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
     <span class="sb-tx">Customers</span>
     <span class="sb-num ng" id="nav-cust-count">0</span>
   </div>
-  <div class="sb-row" id="sb-pos" onclick="nav('pos',this)" data-perm="admin,sales">
+  <div class="sb-row" id="sb-pos" data-tip="POS" onclick="nav('pos',this)" data-perm="admin,sales">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
     <span class="sb-tx">POS</span>
   </div>
-  <div class="sb-row" id="sb-members" onclick="nav('members',this)" data-perm="admin,sales">
+  <div class="sb-row" id="sb-members" data-tip="Members" onclick="nav('members',this)" data-perm="admin,sales">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
     <span class="sb-tx">Members</span>
     <span class="sb-num ng" id="nav-mem-count">0</span>
   </div>
 
   <div class="sb-grp" id="sb-grp-ops"><span class="sb-gl">Operations</span></div>
-  <div class="sb-row" id="sb-inventory" onclick="nav('inventory',this)" data-perm="admin">
+  <div class="sb-row" id="sb-inventory" data-tip="Inventory" onclick="nav('inventory',this)" data-perm="admin">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
     <span class="sb-tx">Inventory</span>
   </div>
-  <div class="sb-row" id="sb-operations" onclick="nav('operations',this)" data-perm="admin,engineer,assign_authority">
+  <div class="sb-row" id="sb-operations" data-tip="My Tasks" onclick="nav('operations',this)" data-perm="admin,engineer,assign_authority">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
     <span class="sb-tx">My Tasks</span>
   </div>
-  <div class="sb-row" id="sb-helpline" onclick="nav('helpline',this)" data-perm="admin,helpline,assign_authority">
+  <div class="sb-row" id="sb-helpline" data-tip="Helpline" onclick="nav('helpline',this)" data-perm="admin,helpline,assign_authority">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.5 19.79 19.79 0 0 1 1.61 .91 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg></div>
     <span class="sb-tx">Helpline & Complaints</span>
     <span class="sb-num nr" id="nav-comp-count">0</span>
   </div>
 
   <div class="sb-grp" id="sb-grp-finance"><span class="sb-gl">Finance</span></div>
-  <div class="sb-row" id="sb-accounts" onclick="nav('accounts',this)" data-perm="admin">
+  <div class="sb-row" id="sb-accounts" data-tip="Accounts" onclick="nav('accounts',this)" data-perm="admin">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
     <span class="sb-tx">Accounts</span>
   </div>
-  <div class="sb-row" id="sb-reimbursement" onclick="nav('reimbursement',this)" data-perm="admin">
+  <div class="sb-row" id="sb-reimbursement" data-tip="Reimbursement" onclick="nav('reimbursement',this)" data-perm="admin">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
     <span class="sb-tx">Reimbursement</span>
     <span class="sb-num na" id="nav-reimb-count">0</span>
   </div>
-  <div class="sb-row" id="sb-reports" onclick="nav('reports',this)" data-perm="admin">
+  <div class="sb-row" id="sb-reports" data-tip="Reports" onclick="nav('reports',this)" data-perm="admin">
     <div class="sb-ic"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
     <span class="sb-tx">Reports</span>
   </div>
 
-  <div class="sb-foot" style="flex-direction:column;gap:6px;padding:12px 14px">
-    <div style="display:flex;align-items:center;gap:8px">
+  <div class="sb-foot" style="padding:12px 14px">
+    <div style="display:flex;align-items:center;gap:8px;width:100%">
       <div class="sb-dot"></div>
       <span class="sb-stx" id="sb-ver-txt">v1.0</span>
       <span style="margin-left:auto;font-size:9px;color:rgba(212,168,32,.3);cursor:pointer;font-family:var(--fm)" onclick="if(confirm('Reset all data?')){localStorage.clear();location.reload()}" title="Reset">⟳ reset</span>
     </div>
-    <button onclick="openServerModal()" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(180,190,210,.8);font-size:11px;cursor:pointer;display:flex;align-items:center;gap:7px;font-family:var(--fn);transition:background .15s" onmouseover="this.style.background='rgba(99,102,241,.2)'" onmouseout="this.style.background='rgba(255,255,255,.05)'">
-      <span id="api-dot" style="width:7px;height:7px;border-radius:50%;background:#4b5563;flex-shrink:0;transition:background .3s"></span>
-      <span id="api-label">🖥️ Connect My Server</span>
-    </button>
   </div>
 </nav>
 </div>
@@ -3096,6 +3140,14 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function today(){return new Date().toISOString().split('T')[0]}
 function fmtMoney(n){const v=Number(n)||0;if(_currency==='USDT'){return '$'+(v/_usdtRate).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}return 'Rs.'+(v).toLocaleString()}
 function fmtMoneyShort(n){const v=Number(n)||0;if(_currency==='USDT'){const u=v/_usdtRate;if(u>=1000000)return'$'+(u/1000000).toFixed(1)+'M';if(u>=1000)return'$'+(u/1000).toFixed(1)+'K';return'$'+u.toFixed(2)}if(v>=10000000)return'Rs.'+(v/10000000).toFixed(1)+'Cr';if(v>=100000)return'Rs.'+(v/100000).toFixed(1)+'L';if(v>=1000)return'Rs.'+(v/1000).toFixed(0)+'K';return'Rs.'+v.toLocaleString()}
+// ─── SIDEBAR TOGGLE ─────────────────────────────────────────────────────────
+function toggleSidebar(){
+  const sb=document.getElementById('sb');
+  sb.classList.toggle('collapsed');
+  localStorage.setItem('wfp_sb_collapsed',sb.classList.contains('collapsed')?'1':'');
+}
+(function(){if(localStorage.getItem('wfp_sb_collapsed')==='1'){document.getElementById('sb')?.classList.add('collapsed')}})();
+
 var _currency='PKR';
 var _usdtRate=278.75;
 var _rateLastFetched=0;
@@ -3228,6 +3280,8 @@ function doLogin(){
 }
 
 function _launchApp(){
+  // Save session so user stays logged in on refresh
+  localStorage.setItem('wfp_session', JSON.stringify({user:currentUser, officeId:_activeOfficeId}));
   document.getElementById('login-screen').style.display='none';
   document.getElementById('app').style.display='flex';
   initApp();
@@ -3235,6 +3289,8 @@ function _launchApp(){
 
 function doLogout(){
   currentUser=null; _activeOfficeId=null; _readNotifs.clear();
+  // Clear saved session
+  localStorage.removeItem('wfp_session');
   // Clean up any open panels
   ['notif-panel','calendar-panel','user-menu-drop','search-results-drop','office-chip','office-banner'].forEach(id=>{
     document.getElementById(id)?.remove();
@@ -8290,6 +8346,18 @@ function handleSlipUpload(input){
 // Keyboard shortcut: Enter on login
 document.getElementById('l-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('l-pass').focus()});
 document.getElementById('l-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+// ── Auto-restore session on page load (no re-login needed on refresh) ──
+(function(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('wfp_session'));
+    if(saved && saved.user){
+      currentUser = saved.user;
+      _activeOfficeId = saved.officeId || null;
+      _launchApp();
+    }
+  } catch(e){ localStorage.removeItem('wfp_session'); }
+})();
 </script>
 </body>
 </html>
